@@ -101,9 +101,21 @@ export const servicePages: ServicePageData[] = [
       {
         "q": "Do we keep control of our systems?",
         "a": "Yes. You keep every configuration, runbook and admin access. Credentials are handed over securely at the end of the project."
+      },
+      {
+        "q": "Which Microsoft 365 plan should we choose?",
+        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps — enough for teams that work in the browser. Business Standard (₹860/user/month) adds desktop Word, Excel and Outlook, which most office-based staff need. Business Premium (₹1,830/user/month) includes endpoint security and device management. We recommend based on your roles, not a default plan for everyone."
+      },
+      {
+        "q": "Can you migrate our email from Gmail to Microsoft 365?",
+        "a": "Yes. We set up the tenant and accounts first, run email migration in the background, then switch the MX record once everyone is ready. A clean migration for a 10–20 person team usually takes one to two days with no lost email."
       }
     ],
     "related": [
+      {
+        "label": "Microsoft 365 for Indian businesses",
+        "to": "/blog-microsoft-365-india"
+      },
       {
         "label": "Managed IT Services",
         "to": "/services/managed-it"
@@ -730,6 +742,10 @@ export const servicePages: ServicePageData[] = [
         "a": "For a vendor support contract, purpose-built hardware, a polished console, or compliance features. The licence cost needs to fit your budget."
       },
       {
+        "q": "Which Microsoft 365 plan is right for an Indian business?",
+        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps. Business Standard (₹860/user/month) adds desktop Office apps. Business Premium (₹1,830/user/month) includes endpoint security and device management. We help you match the plan to each role rather than putting everyone on the same tier."
+      },
+      {
         "q": "Can you help us reduce licensing costs?",
         "a": "Yes. We review what you pay for and what you use, and suggest right-sizing or alternatives where they make sense."
       },
@@ -739,6 +755,10 @@ export const servicePages: ServicePageData[] = [
       }
     ],
     "related": [
+      {
+        "label": "Microsoft 365 for Indian businesses",
+        "to": "/blog-microsoft-365-india"
+      },
       {
         "label": "Open-source solutions",
         "to": "/solutions/open-source"

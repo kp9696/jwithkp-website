@@ -1,5 +1,45 @@
 {
  "docs": {
+  "blog-microsoft-365-india": {
+   "meta": {
+    "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration | JwithKP",
+    "description": "Compare Microsoft 365 Business Basic, Standard and Premium for Indian businesses. INR pricing, GST, tenant setup, email migration and security explained.",
+    "image": "/images/office365-collab-800.webp"
+   },
+   "hero": {
+    "badge": "Microsoft 365",
+    "h1": [
+     "Microsoft 365 for Indian Businesses:",
+     "Plans, Setup and Migration"
+    ],
+    "lead": "Which Microsoft 365 plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what Indian businesses should watch for on licensing and compliance.",
+    "meta": "Published December 1, 2026 | 8 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "headline": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
+    "image": "https://www.jwithkp.com/images/office365-collab-800.webp"
+   },
+   "faq": [
+    {
+     "q": "What is the difference between Microsoft 365 Business Basic and Business Standard?",
+     "a": "Basic (₹170/user/month) gives you web and mobile apps, Teams, email and 1 TB OneDrive. Standard (₹860/user/month) adds desktop Word, Excel, Outlook and PowerPoint on up to 5 devices. If your team works in the browser, Basic is usually enough. If they depend on desktop Office, Standard is the right call."
+    },
+    {
+     "q": "How long does a Microsoft 365 migration from Gmail take?",
+     "a": "A clean migration for a 10-20 person team typically takes one to two days: tenant setup and DNS on day one, email migration running overnight, MX record switch on day two. Larger or more complex environments take longer. The risk is not in speed — it is in missing DNS steps or switching the MX record before accounts are ready."
+    },
+    {
+     "q": "Is Microsoft 365 billing in INR for Indian businesses?",
+     "a": "Yes. Microsoft 365 Business plans are billed in INR through Microsoft India. GST is charged on top of the listed price. You can pay by credit or debit card, net banking or UPI through the Microsoft 365 admin centre."
+    },
+    {
+     "q": "Do I need Microsoft 365 Business Premium, or is Standard enough?",
+     "a": "Standard is enough for most small teams whose main need is email and desktop Office. Premium adds Microsoft Defender for Business (endpoint security), Intune (device management) and Azure AD Premium P1 (conditional access). If you handle sensitive client data, need to manage company devices centrally, or want security controls without buying a separate EDR, Premium is worth the step up."
+    }
+   ]
+  },
   "blog-cybersecurity-best-practices-2026": {
    "meta": {
     "title": "10 Cybersecurity Best Practices for 2026 | JwithKP",
@@ -489,6 +529,15 @@
   }
  },
  "cards": [
+  {
+   "slug": "blog-microsoft-365-india",
+   "tag": "Microsoft 365",
+   "meta": "Microsoft 365 December 1, 2026",
+   "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
+   "excerpt": "Which plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what to watch for on licensing and compliance.",
+   "image": "/images/office365-collab-800.webp",
+   "alt": "Microsoft 365 collaboration tools for Indian businesses"
+  },
   {
    "slug": "blog-cybersecurity-best-practices-2026",
    "tag": "Cybersecurity",

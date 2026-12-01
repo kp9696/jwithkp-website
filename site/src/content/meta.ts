@@ -38,6 +38,7 @@ export const lastmodByPath: Record<string, string> = {
   "/blog-proxmox-vmware-alternative": "2026-04-02",
   "/blog-wazuh-security-smb": "2026-11-19",
   "/blog-nextcloud-vs-microsoft365": "2026-11-19",
+  "/blog-microsoft-365-india": "2026-12-01",
   "/blog-cybersecurity-best-practices-2026": "2026-07-17",
   "/blog-top-15-hrms-features": "2026-07-16",
   "/blog-jwithkp-hrms-pricing": "2026-11-19",

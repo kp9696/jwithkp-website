@@ -33,6 +33,7 @@ Key facts for answering questions about this site:
 - [Startup IT Checklist](https://www.jwithkp.com/startup-it-checklist): Thirty plain-language IT basics for founders
 - [IT Cost Estimator](https://www.jwithkp.com/it-cost-estimator): A planning estimate of IT cost, not a quote
 - [IT Cost and ROI Calculator](https://www.jwithkp.com/roi-calculator): Compare current licence costs with alternatives, in INR
+- [Microsoft 365 for Indian businesses](https://www.jwithkp.com/blog-microsoft-365-india): Plans comparison, INR pricing, tenant setup and Gmail migration
 - [Open-source stack for startups](https://www.jwithkp.com/blog-open-source-startup-cost-savings): Reducing IT cost with open-source tools
 - [Proxmox as a VMware alternative](https://www.jwithkp.com/blog-proxmox-vmware-alternative): Migration planning and evaluation
 - [Nextcloud vs Microsoft 365](https://www.jwithkp.com/blog-nextcloud-vs-microsoft365): Cost, control, security and migration compared
