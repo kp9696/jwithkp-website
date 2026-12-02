@@ -88,9 +88,10 @@ export default function Home() {
   const rm = useReducedMotion()
   return (
     <Layout>
+      <div className="home-page">
       {/* Hero */}
       <section className="bg-navy bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.4),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.12),transparent_50%)]">
-        <div className="container grid items-center gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+        <div className="container grid items-center gap-12 py-14 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
           <div>
             <span className="eyebrow eyebrow-dark">IT consulting &amp; solutions · India</span>
             <h1 className="text-4xl text-white sm:text-5xl lg:text-[3.25rem] lg:leading-tight">
@@ -117,29 +118,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What we do — brief intro */}
-      <section className="section bg-white">
+      {/* Worked with */}
+      <div className="border-b border-slate-100 bg-white py-6">
         <div className="container">
-          <SectionHead eyebrow="What we do" title="One IT partner for" accent="everything technology">
-            JwithKP is a founder-led IT consulting and technology solutions company based in Bangalore. We help startups and growing businesses build, manage, secure and maintain their IT infrastructure and digital products.
-          </SectionHead>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {[
-              { icon: 'Handshake', title: 'Full-stack IT coverage', text: 'Infrastructure, networking, security, Microsoft 365 and software — all from one team. No handoff gaps.' },
-              { icon: 'Target', title: 'Business-first approach', text: 'We recommend what your business actually needs. Open-source or commercial, based on requirements and budget.' },
-              { icon: 'FileText', title: 'Fully documented', text: 'Every project ends with configurations, runbooks and admin access handed over to you, not locked with us.' },
-            ].map((p) => (
-              <div key={p.title} className="flex flex-col items-center rounded-2xl border border-slate-100 bg-slate-50/50 p-6 text-center">
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                  <Icon name={p.icon} className="h-6 w-6" />
-                </span>
-                <h3 className="mb-2 font-semibold text-navy">{p.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">{p.text}</p>
-              </div>
-            ))}
+          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">Worked with</p>
+          <div className="flex flex-wrap items-center justify-center gap-10">
+            <img src="/images/client-zhivo.png" alt="Zhivo Consulting" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+            <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Services */}
       <section className="section bg-slate-50">
@@ -173,6 +161,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* IT Assessment CTA */}
+      <section className="bg-brand/5 border-y border-brand/15">
+        <div className="container flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <p className="font-semibold text-navy">Not sure where your IT stands?</p>
+            <p className="mt-1 text-sm text-slate-600">Get a written review of your infrastructure, security, Microsoft 365 and backup — with prioritized recommendations.</p>
+          </div>
+          <Button asChild size="lg" className="shrink-0">
+            <Link to="/it-assessment">Request an IT Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </Button>
+        </div>
+      </section>
+
       {/* Business Challenges */}
       <section className="section bg-white">
         <div className="container">
@@ -182,7 +183,7 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {challenges.map((c) => (
               <div key={c.title} className="rounded-2xl border border-orange-100 bg-orange-50/60 p-6">
-                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
                   <Icon name={c.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mb-2 font-semibold text-navy">{c.title}</h3>
@@ -190,50 +191,45 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-10 rounded-2xl bg-brand/5 border border-brand/15 px-6 py-8 text-center">
-            <p className="text-lg font-semibold text-navy">JwithKP addresses each of these challenges — practically and affordably.</p>
-            <p className="mt-2 text-slate-600">We plan, implement and document IT solutions that work reliably and are ready to scale with your business.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg">
-                <Link to="/contact">Discuss your IT requirements <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link to="/services">See how we help</Link>
-              </Button>
+          <div className="mt-10 border-t border-slate-100 pt-8">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-slate-500">Who we help</p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {whoWeHelp.map((w) => (
+                <div key={w.title} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                    <Icon name={w.icon} className="h-3.5 w-3.5" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-navy">{w.title}</p>
+                    <p className="text-xs leading-relaxed text-slate-500">{w.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <p className="mt-5 text-sm text-slate-500">
-              Not sure where to start?{' '}
-              <Link to="/it-assessment" className="font-semibold text-brand hover:underline">
-                Request an IT Assessment
-              </Link>{' '}
-              — we review your environment and tell you what to prioritize.
+            <p className="mt-6 text-center">
+              <Button asChild variant="secondary">
+                <Link to="/contact">Talk to us about your business <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              </Button>
             </p>
           </div>
         </div>
       </section>
 
-      {/* Who We Help */}
-      <section className="section bg-slate-50">
-        <div className="container">
-          <SectionHead eyebrow="Who we help" title="IT solutions for" accent="businesses of all sizes">
-            From a 5-person startup to a 200-person company with multiple offices — the right IT approach depends on your size, stage and requirements.
-          </SectionHead>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {whoWeHelp.map((w) => (
-              <div key={w.title} className="rounded-2xl border border-slate-200 bg-white p-6">
-                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                  <Icon name={w.icon} className="h-5 w-5" />
-                </span>
-                <h3 className="mb-2 font-semibold text-navy">{w.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">{w.text}</p>
-              </div>
-            ))}
+      {/* IT Assessment CTA — before long sections */}
+      <section className="bg-slate-900">
+        <div className="container flex flex-col items-center gap-5 py-10 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <p className="text-lg font-semibold text-white">Ready to fix your IT — or just find out what needs fixing?</p>
+            <p className="mt-1 text-sm text-slate-400">Free IT Assessment · Scope and price agreed in writing · No lock-in</p>
           </div>
-          <p className="mt-8 text-center">
-            <Button asChild variant="secondary">
-              <Link to="/contact">Talk to us about your business <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <div className="flex shrink-0 flex-wrap justify-center gap-3">
+            <Button asChild size="lg">
+              <Link to="/it-assessment">Start with an Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
-          </p>
+            <Button asChild size="lg" variant="onDark">
+              <Link to="/contact">Talk to us</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -370,6 +366,7 @@ export default function Home() {
       </section>
 
       <CtaBanner />
+      </div>
     </Layout>
   )
 }

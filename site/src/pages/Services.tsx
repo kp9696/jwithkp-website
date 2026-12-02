@@ -3,8 +3,8 @@ import { ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
-import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
-import { homeServices, homeFaq } from '@/content/home'
+import { CtaBanner, PageHero, SectionHead } from '@/components/sections/common'
+import { homeServices } from '@/content/home'
 
 const extras = [
   { icon: 'Zap', title: 'Startup Launch Pack', text: 'Day-1 IT setup for new teams: email, devices, sign-in, backups and the basics done right. Scope and price agreed in writing.', to: '/contact?service=it-infrastructure#enquiry' },
@@ -58,12 +58,6 @@ export default function Services() {
               </Card>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="section bg-slate-50">
-        <div className="container">
-          <SectionHead eyebrow="FAQ" title="Questions we" accent="often hear" />
-          <FaqList items={homeFaq} />
         </div>
       </section>
       <CtaBanner />

@@ -1,11 +1,11 @@
 export const homeServices = [
-  { icon: 'Server', title: 'IT Infrastructure', text: 'Server setup, Windows Server, Linux, Active Directory, DNS and DHCP — your on-premises foundation built to last.', to: '/services/it-infrastructure' },
-  { icon: 'Cloud', title: 'Cloud & Virtualization', text: 'Azure, AWS and Proxmox environments — cloud migration, hybrid infrastructure and virtual machine management.', to: '/services/it-infrastructure' },
-  { icon: 'Network', title: 'Network & Firewall', text: 'pfSense, Fortinet, VLAN segmentation, VPN and WAN failover for secure, reliable connectivity.', to: '/services/network-design' },
-  { icon: 'ShieldCheck', title: 'Cybersecurity', text: 'Wazuh SIEM, security monitoring, file integrity monitoring, vulnerability hardening and endpoint protection.', to: '/services/cybersecurity' },
-  { icon: 'Mail', title: 'Microsoft 365', text: 'M365 tenant setup, Exchange Online, Teams, SharePoint, Entra ID, MFA, Intune and Conditional Access.', to: '/services/it-infrastructure' },
-  { icon: 'HardDrive', title: 'Backup & Disaster Recovery', text: '3-2-1 backup strategy, Proxmox Backup Server, Veeam, DR planning and restore testing.', to: '/services/it-infrastructure' },
-  { icon: 'AppWindow', title: 'Software Development', text: 'Custom web applications, ERP, CRM, HRMS and SaaS platforms built to your exact requirements.', to: '/services/software-development' },
+  { icon: 'Server', title: 'IT Infrastructure', text: 'Server setup, Windows Server, Linux, Active Directory, DNS and DHCP.', to: '/services/it-infrastructure' },
+  { icon: 'Cloud', title: 'Cloud & Virtualization', text: 'Azure, AWS and Proxmox — cloud migration, hybrid infrastructure and VM management.', to: '/services/it-infrastructure' },
+  { icon: 'Network', title: 'Network & Firewall', text: 'pfSense, Fortinet, VLAN segmentation, VPN and WAN failover.', to: '/services/network-design' },
+  { icon: 'ShieldCheck', title: 'Cybersecurity', text: 'Wazuh SIEM, security monitoring, hardening, file integrity and endpoint protection.', to: '/services/cybersecurity' },
+  { icon: 'Mail', title: 'Microsoft 365', text: 'Tenant setup, Exchange, Teams, SharePoint, Entra ID, MFA and Intune.', to: '/services/it-infrastructure' },
+  { icon: 'HardDrive', title: 'Backup & Disaster Recovery', text: '3-2-1 strategy, Proxmox Backup Server, Veeam, DR planning and restore testing.', to: '/services/it-infrastructure' },
+  { icon: 'AppWindow', title: 'Software Development', text: 'Custom web applications, ERP, CRM, HRMS and SaaS platforms.', to: '/services/software-development' },
   { icon: 'Headset', title: 'Managed IT & Monitoring', text: 'Zabbix monitoring, infrastructure management, IT support and ongoing consulting.', to: '/services/managed-it' },
 ]
 
@@ -16,12 +16,12 @@ export const pillars = [
 ]
 
 export const why = [
-  { icon: 'Handshake', title: 'One Technology Partner', text: 'Infrastructure, networking, security and software from a single team, so issues do not fall between providers.' },
-  { icon: 'Wallet', title: 'Practical Cost Planning', text: 'Open-source and commercial options recommended based on what your business actually needs, not what is fashionable.' },
-  { icon: 'Target', title: 'Business-First Mindset', text: 'Every recommendation starts with your business requirements. We do not sell technology for its own sake.' },
-  { icon: 'Lock', title: 'Security Built In', text: 'Security and backup are part of every infrastructure and application project, not added as an afterthought.' },
+  { icon: 'Handshake', title: 'One Technology Partner', text: 'Infrastructure, networking, security and software from one team — no gaps between providers.' },
+  { icon: 'Wallet', title: 'Practical Cost Planning', text: 'Open-source or commercial — recommended based on what you need, not what is fashionable.' },
+  { icon: 'Target', title: 'Business-First Mindset', text: 'Every recommendation starts with your business requirements, not with our preferred tools.' },
+  { icon: 'Lock', title: 'Security Built In', text: 'Security and backup built into every infrastructure and application project from the start.' },
   { icon: 'FileText', title: 'Fully Documented', text: 'Configurations, runbooks and admin access handed over at the end of every engagement.' },
-  { icon: 'LifeBuoy', title: 'Continued Support', text: 'Ongoing maintenance, monitoring and IT consulting as your business and technology needs evolve.' },
+  { icon: 'LifeBuoy', title: 'Continued Support', text: 'Ongoing maintenance, monitoring and consulting as your business and technology needs evolve.' },
 ]
 
 export const whoWeHelp = [

@@ -17,6 +17,16 @@
   .lead { @apply text-lg leading-relaxed text-slate-600; }
 }
 
+/* Keep the homepage denser than inner conversion pages. */
+.home-page .section {
+  @apply py-12 sm:py-16;
+}
+
+.home-page .section > .container > .mb-10,
+.home-page .section > .container > .mx-auto.mb-10 {
+  margin-bottom: 2rem;
+}
+
 /* Converted long-form content (blog posts, projects, legal pages ...): typography plus a few card/grid helpers. */
 @layer components {
   .legacy { @apply prose prose-lg prose-slate max-w-none prose-headings:scroll-mt-24 prose-headings:text-navy prose-a:text-brand prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-th:text-navy; }

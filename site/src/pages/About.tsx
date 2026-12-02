@@ -26,33 +26,6 @@ const values = [
   },
 ]
 
-const steps = [
-  {
-    num: '01',
-    icon: 'SearchCheck',
-    title: 'Assess & Prioritize',
-    text: 'Review your current setup, identify single points of failure and quick wins, and map out what needs attention first.',
-  },
-  {
-    num: '02',
-    icon: 'Workflow',
-    title: 'Architect & Implement',
-    text: 'Build, migrate, or modernize infrastructure, networks, cloud environments, or applications with minimal disruption.',
-  },
-  {
-    num: '03',
-    icon: 'Activity',
-    title: 'Operate & Evolve',
-    text: 'Keep systems healthy through proactive monitoring, structured backups, and responsive support as your business scales.',
-  },
-]
-
-const pillars = [
-  { icon: 'Server', title: 'Infrastructure', text: 'Servers, cloud, virtualization, networks and backup, built and managed.', to: '/services/it-infrastructure' },
-  { icon: 'ShieldCheck', title: 'Security', text: 'Firewalls, monitoring, access control and data protection.', to: '/services/cybersecurity' },
-  { icon: 'Terminal', title: 'Development', text: 'Custom applications, websites, ERP and HRMS.', to: '/services/software-development' },
-  { icon: 'Headset', title: 'Support', text: 'Managed IT, AMC and ongoing technical assistance.', to: '/services/managed-it' },
-]
 
 const promises = [
   { icon: 'Lock', title: 'No lock-in', text: 'You keep every configuration, runbook and admin access. Credentials are handed over securely at the end of the project.' },
@@ -104,7 +77,6 @@ function TechLayersVisual() {
 }
 
 export default function About() {
-  const rm = useReducedMotion()
   return (
     <Layout>
       {/* ── 1. Hero ── */}
@@ -160,68 +132,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 4. What We Do ── */}
-      <section className="section">
-        <div className="container">
-          <SectionHead eyebrow="What we do" title="Build. Secure." accent="Innovate." />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((p) => (
-              <Card key={p.title}>
-                <CardContent>
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                    <Icon name={p.icon} className="h-6 w-6" />
-                  </span>
-                  <CardTitle>{p.title}</CardTitle>
-                  <p className="mt-2 text-slate-600">{p.text}</p>
-                  <Link to={p.to} className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
-                    Learn more<span className="sr-only"> about {p.title}</span>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. How We Work ── */}
-      <section className="section bg-slate-50">
-        <div className="container">
-          <SectionHead eyebrow="How we work" title="A Practical Approach" accent="to Better IT" />
-          <div className="grid gap-8 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <motion.div
-                key={s.num}
-                initial={{ opacity: 0, y: rm ? 0 : 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={rm ? { duration: 0.15 } : { delay: i * 0.12, duration: 0.5, ease: 'easeOut' }}
-                className="relative"
-              >
-                {/* Connector line on desktop */}
-                {i < steps.length - 1 && (
-                  <span className="absolute left-full top-6 hidden h-px w-8 -translate-y-px bg-slate-200 md:block" aria-hidden="true" />
-                )}
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
-                    <span className="text-sm font-bold">{s.num}</span>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-navy">{s.title}</h3>
-                    <p className="mt-2 text-slate-600">{s.text}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Button asChild size="lg">
-              <Link to="/it-assessment">Start with an Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Who We Serve ── */}
+      {/* ── 4. Who We Serve ── */}
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="Who we serve" title="Built for Growing Businesses" accent="and Operational Teams">

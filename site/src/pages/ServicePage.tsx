@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
-import { process } from '@/content/home'
 import type { ServicePageData } from '@/content/servicePages'
 
 function Chips({ title, icon, items }: { title: string; icon: string; items: string[] }) {
@@ -67,21 +66,6 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
       )}
 
       <section className={`section ${hasTech ? 'bg-slate-50' : ''}`}>
-        <div className="container">
-          <SectionHead eyebrow="How we work" title="From requirements" accent="to handover" />
-          <ol className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            {process.map((p, i) => (
-              <li key={p.title} className="text-center">
-                <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand bg-white text-lg font-bold text-brand">{i + 1}</span>
-                <h3 className="text-base font-semibold">{p.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{p.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className={`section ${hasTech ? '' : 'bg-slate-50'}`}>
         <div className="container">
           <SectionHead eyebrow="FAQ" title="Common" accent="questions" />
           <FaqList items={page.faq} />
