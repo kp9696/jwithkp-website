@@ -1,8 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
-import { ENQUIRY_ENDPOINT } from '@/lib/enquiry'
 
-/** Footer newsletter signup. Same service and behaviour as the previous site (FormSubmit, with consent). */
+const NEWSLETTER_ENDPOINT = 'https://formsubmit.co/ajax/info@jwithkp.com'
+
+/** Footer newsletter signup via FormSubmit (interim — not yet migrated to the Cloudflare function). */
 export function Newsletter() {
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
@@ -16,7 +17,7 @@ export function Newsletter() {
     if (Date.now() - loaded.current < 2500) return setState('fast')
     setState('sending')
     try {
-      const res = await fetch(ENQUIRY_ENDPOINT, {
+      const res = await fetch(NEWSLETTER_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email, consent: 'yes', _subject: 'New Newsletter Subscription - JwithKP', _captcha: 'false', page: window.location.pathname }),
