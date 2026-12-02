@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 
@@ -49,6 +49,8 @@ function loadGtmLater() {
 
 export function Analytics() {
   const [open, setOpen] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const prevFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     initConsentDefaults()
@@ -62,20 +64,54 @@ export function Analytics() {
     return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen)
   }, [])
 
-  if (!open) return null
-  const choose = (granted: boolean) => {
+  const choose = useCallback((granted: boolean) => {
     store.set(granted ? 'granted' : 'denied')
     pushConsent(granted)
     setOpen(false)
-  }
+    // Restore focus to where it was before the dialog opened
+    setTimeout(() => prevFocusRef.current?.focus(), 0)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    prevFocusRef.current = document.activeElement as HTMLElement
+    // Focus the dialog container so screen readers announce the dialog before its contents
+    dialogRef.current?.focus()
+    const trap = (e: KeyboardEvent) => {
+      // Escape is treated as "Necessary Only" — explicit dismissal with no analytics consent
+      if (e.key === 'Escape') { choose(false); return }
+      if (e.key !== 'Tab') return
+      const el = dialogRef.current
+      if (!el) return
+      const focusable = [...el.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      // When focus is on the container itself (just opened), Tab goes to first element
+      if (document.activeElement === el) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener('keydown', trap)
+    return () => document.removeEventListener('keydown', trap)
+  }, [open, choose])
+
+  if (!open) return null
   return (
-    <div role="dialog" aria-label="Cookie consent" aria-live="polite" className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-200 bg-white/98 p-4 shadow-[0_-8px_30px_rgba(11,20,40,0.12)] backdrop-blur">
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-label="Cookie consent"
+      aria-modal="true"
+      tabIndex={-1}
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-200 bg-white/98 p-4 shadow-[0_-8px_30px_rgba(11,20,40,0.12)] backdrop-blur outline-none"
+    >
       <div className="container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-700">
           We use analytics cookies to understand how visitors use our site and improve your experience. See our <Link to="/privacy-policy" className="font-semibold text-brand underline">Privacy Policy</Link> for details.
         </p>
         <div className="flex shrink-0 gap-2">
-          <Button size="sm" onClick={() => choose(true)} autoFocus>Accept All</Button>
+          <Button size="sm" onClick={() => choose(true)}>Accept All</Button>
           <Button size="sm" variant="secondary" onClick={() => choose(false)}>Necessary Only</Button>
         </div>
       </div>

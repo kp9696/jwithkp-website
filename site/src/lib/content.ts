@@ -26,8 +26,15 @@ export function preloadHtml(slug: string): Promise<string> {
 export function useHtml(slug: string): string | null {
   const [html, setHtml] = useState<string | null>(cache.get(slug) ?? null)
   useEffect(() => {
-    if (cache.has(slug)) setHtml(cache.get(slug)!)
-    else preloadHtml(slug).then(setHtml)
+    const cached = cache.get(slug)
+    if (cached !== undefined) {
+      // Slug changed and new value is already cached; skip update if state already matches.
+      setHtml((prev) => (prev === cached ? prev : cached))
+      return
+    }
+    let mounted = true
+    preloadHtml(slug).then((h) => { if (mounted) setHtml(h) })
+    return () => { mounted = false }
   }, [slug])
   return cache.get(slug) ?? html
 }

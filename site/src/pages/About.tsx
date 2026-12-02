@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Briefcase, Building2, Cloud, Network, Rocket, Settings, ShieldCheck, Terminal, TrendingUp } from 'lucide-react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
@@ -77,15 +77,16 @@ const techLayers = [
 ]
 
 function TechLayersVisual() {
+  const rm = useReducedMotion()
   return (
     <div className="space-y-3">
       {techLayers.map((item, i) => (
         <motion.div
           key={item.label}
-          initial={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: rm ? 0 : 24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: i * 0.1, duration: 0.5, ease: 'easeOut' }}
+          transition={rm ? { duration: 0.15 } : { delay: i * 0.1, duration: 0.5, ease: 'easeOut' }}
           className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-card"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
@@ -103,6 +104,7 @@ function TechLayersVisual() {
 }
 
 export default function About() {
+  const rm = useReducedMotion()
   return (
     <Layout>
       {/* ── 1. Hero ── */}
@@ -189,10 +191,10 @@ export default function About() {
             {steps.map((s, i) => (
               <motion.div
                 key={s.num}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: rm ? 0 : 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5, ease: 'easeOut' }}
+                transition={rm ? { duration: 0.15 } : { delay: i * 0.12, duration: 0.5, ease: 'easeOut' }}
                 className="relative"
               >
                 {/* Connector line on desktop */}

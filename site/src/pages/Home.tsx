@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
@@ -23,12 +23,13 @@ const recentActivity = [
 ]
 
 function HeroDashboard() {
+  const rm = useReducedMotion()
   return (
     <div className="relative">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: rm ? 0 : 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35, duration: 0.6, ease: 'easeOut' }}
+        transition={rm ? { duration: 0.15 } : { delay: 0.35, duration: 0.6, ease: 'easeOut' }}
         className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
       >
         <div className="mb-5 flex items-center justify-between">
@@ -64,9 +65,9 @@ function HeroDashboard() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, x: 20 }}
+        initial={{ opacity: 0, x: rm ? 0 : 20 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.6, duration: 0.5, ease: 'easeOut' }}
+        transition={rm ? { duration: 0.15 } : { delay: 0.6, duration: 0.5, ease: 'easeOut' }}
         className="absolute -bottom-10 right-0 w-52 rounded-xl border border-white/10 bg-navy/95 p-4 shadow-xl backdrop-blur-sm"
       >
         <p className="mb-2.5 text-xs font-semibold text-slate-300">Recent Activity</p>
@@ -84,6 +85,7 @@ function HeroDashboard() {
 }
 
 export default function Home() {
+  const rm = useReducedMotion()
   return (
     <Layout>
       {/* Hero */}
@@ -147,7 +149,7 @@ export default function Home() {
           </SectionHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {homeServices.map((s) => (
-              <motion.div key={s.title} whileHover={{ y: -4 }} transition={{ duration: 0.15 }}>
+              <motion.div key={s.title} whileHover={rm ? {} : { y: -4 }} transition={{ duration: 0.15 }}>
                 <Card className="h-full">
                   <CardContent className="flex h-full flex-col">
                     <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand">

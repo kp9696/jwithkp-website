@@ -38,8 +38,12 @@ export async function sha256Hex(input: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-/** IP addresses are never stored in clear: only a salted hash, used for rate limiting and abuse review. */
-export const hashIp = (request: Request, env: Env) => sha256Hex(`${env.IP_SALT ?? 'jwithkp'}|${clientIp(request)}`)
+/** IP addresses are never stored in clear: only a salted hash, used for rate limiting and abuse review.
+ *  Throws if IP_SALT is not configured so callers receive a 500 rather than silently using a known constant. */
+export async function hashIp(request: Request, env: Env): Promise<string> {
+  if (!env.IP_SALT) throw new Error('IP_SALT is not configured; set it as a secret in Cloudflare Pages settings')
+  return sha256Hex(`${env.IP_SALT}|${clientIp(request)}`)
+}
 
 /** Fixed-window counter. Returns true while the caller is still within the limit. */
 export async function withinLimit(db: D1Database, key: string, limit: number, windowSec: number): Promise<boolean> {

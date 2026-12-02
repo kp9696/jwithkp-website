@@ -111,7 +111,20 @@ const icons: Record<string, LucideIcon> = {
   Zap,
 }
 
+/** Valid registered icon names. Use this type in content files for compile-time safety. */
+export type IconName = keyof typeof icons
+
+// Module-level set so each unknown name warns only once per page load; null in production (tree-shaken).
+const warned: Set<string> | null = import.meta.env.DEV ? new Set() : null
+
 export function Icon({ name, className }: { name: string; className?: string }) {
-  const C = icons[name] ?? Server
+  const C = icons[name]
+  if (!C) {
+    if (import.meta.env.DEV && warned && !warned.has(name)) {
+      warned.add(name)
+      console.warn(`[Icon] Unknown icon name "${name}". Add it to src/components/Icon.tsx.`)
+    }
+    return <Server className={className} aria-hidden="true" />
+  }
   return <C className={className} aria-hidden="true" />
 }

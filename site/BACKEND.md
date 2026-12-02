@@ -31,6 +31,8 @@ Without a key nothing is emailed, but enquiries are still saved and visible in t
 ## 4. IP hashing secret
 `npx wrangler pages secret put IP_SALT --project-name jwithkp-site` with any long random string. Visitor IPs are stored only as salted hashes.
 
+**Required.** If `IP_SALT` is missing the Worker throws on any enquiry submission or admin login attempt, returning a 500. For local development add `IP_SALT=<any-test-string>` to `site/.dev.vars` (create the file if it does not exist; it is gitignored).
+
 ## 5. Create dashboard users
 ```bash
 npm run create-admin -- you@jwithkp.com "Your Name" admin
@@ -53,6 +55,12 @@ environment variable `NODE_VERSION` = `22`. The D1 binding (`DB`) and variables 
 Cloudflare Zero Trust -> Access -> Applications: protect `www.jwithkp.com/admin*` and `www.jwithkp.com/api/admin/*` with a one-time-PIN policy for your team emails. Free for up to 50 users, and adds a second sign-in in front of the dashboard's own.
 
 ## Local development
+Create `site/.dev.vars` (gitignored) with the secrets Wrangler needs locally:
+```
+IP_SALT=local-dev-test-value
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA   # Cloudflare test secret; always passes
+```
+
 ```bash
 npm run build
 npm run db:migrate:local

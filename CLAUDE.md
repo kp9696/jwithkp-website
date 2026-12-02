@@ -15,6 +15,8 @@ React + Vite + TypeScript + Tailwind site in `site/`, prerendered to static HTML
 - Keep every existing URL (extensionless). Renames are 301s in `public/_redirects`: `/blog`, `/technology-stack`, `/case-studies`. Blog posts stay `/blog-*`. `public/_headers` holds security headers and cache rules.
 - Backend: `site/functions/` (enquiries API, Turnstile, Resend email, D1, admin dashboard at `/admin`). Database migration in `site/migrations/`. Setup and secrets: `site/BACKEND.md`.
 - Tools: `src/pages/Estimator.tsx` uses `src/lib/estimatorEngine.ts` (vendor prices and exchange rate live there; refresh them), `Roi.tsx`, `Checklist.tsx`.
+- Enquiry forms: shared field component `src/components/ui/form-field.tsx` (FormField + formFieldClass) and hook `src/lib/useEnquiryForm.ts`. Contact prefills `service` from `?service=`/`?intent=call` URL params. Assessment hardcodes `service: 'it-assessment'` and prepends an area prefix to the message. Each page fires its own analytics event (`enquiry_submitted` / `it_assessment_submitted`) via the `onTracked` callback.
+- Animations: `motion/react` (Framer Motion). All animated components call `useReducedMotion()` and skip positional transforms when the OS preference is set. The global CSS rule in `index.css` covers CSS animations and transitions; `useReducedMotion()` covers WAAPI/JS-driven animations. Motion is split into its own chunk (`manualChunks` in `vite.config.ts`) for cache efficiency; MobileMenu is lazy-loaded so it does not block the initial parse.
 
 ## Assets
 - Images in `public/images` are cached for a year: add a new filename, never replace one in place. Logo files: `jk-mark.webp` (light backgrounds), `jk-mark-on-dark.webp` (navy header/footer).

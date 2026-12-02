@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ArrowDown, CheckCircle2, Server, Network, ShieldCheck, Mail, HardDrive, Cloud } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { FormField, formFieldClass } from '@/components/ui/form-field'
 import { Turnstile } from '@/components/Turnstile'
-import { submitEnquiry, validate, type EnquiryErrors, type EnquiryInput } from '@/lib/enquiry'
+import { type EnquiryInput } from '@/lib/enquiry'
 import { pushEvent } from '@/lib/analytics'
+import { useEnquiryForm } from '@/lib/useEnquiryForm'
 import { site } from '@/content/site'
 
 const assessmentAreas = [
@@ -28,61 +30,18 @@ const coverageItems = [
 ]
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: 'it-assessment', budget: '', message: '', website: '', startedAt: 0 }
-const field = 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-slate-400 focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-brand'
-
-function Field({ id, label, error, optional, children }: { id: string; label: string; error?: string; optional?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={id} className="text-sm font-semibold text-navy">
-        {label} {optional && <span className="font-normal text-slate-500">(optional)</span>}
-      </label>
-      {children}
-      {error && <p id={`${id}-error`} role="alert" className="mt-1 text-sm text-red-600">{error}</p>}
-    </div>
-  )
-}
 
 export default function Assessment() {
-  const [data, setData] = useState<EnquiryInput>(empty)
   const [area, setArea] = useState('')
-  const [errors, setErrors] = useState<EnquiryErrors>({})
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
-  const [reference, setReference] = useState('')
-  const [serverMessage, setServerMessage] = useState('')
-  const [token, setToken] = useState('')
-  const started = useRef(0)
-  const tracked = useRef(false)
-
-  useEffect(() => { started.current = Date.now() }, [])
-
-  const set = (k: keyof EnquiryInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setData((d) => ({ ...d, [k]: e.target.value }))
+  const form = useEnquiryForm(empty, () => {
+    pushEvent({ event: 'it_assessment_submitted', form_type: 'assessment', page_path: window.location.pathname, submission_status: 'success' })
+  })
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     const areaPrefix = area ? `Assessment focus: ${area}\n\n` : ''
-    const payload: EnquiryInput = { ...data, service: 'it-assessment', message: areaPrefix + data.message, startedAt: started.current }
-    const errs = validate(payload)
-    setErrors(errs)
-    if (Object.keys(errs).length) return
-    setStatus('sending')
-    setServerMessage('')
-    const r = await submitEnquiry(payload, token)
-    if (r.status === 'ok') {
-      setReference(r.reference ?? '')
-      setStatus('sent')
-      if (!tracked.current) {
-        tracked.current = true
-        pushEvent({ event: 'it_assessment_submitted', form_type: 'assessment', page_path: window.location.pathname, submission_status: 'success' })
-      }
-    } else if (r.status === 'invalid') {
-      if (r.fields) setErrors(r.fields)
-      setServerMessage(r.message)
-      setStatus('idle')
-    } else setStatus('failed')
+    await form.submit({ ...form.data, service: 'it-assessment', message: areaPrefix + form.data.message })
   }
-
-  const err = (k: keyof EnquiryErrors) => (errors[k] ? { 'aria-invalid': true, 'aria-describedby': `${k}-error` } : {})
 
   return (
     <Layout>
@@ -168,67 +127,67 @@ export default function Assessment() {
 
             <Card>
               <CardContent className="p-6 sm:p-8">
-                {status === 'sent' ? (
+                {form.status === 'sent' ? (
                   <div role="status" className="py-10 text-center">
                     <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
                     <h2 className="mt-4 text-2xl">Thank you for your enquiry.</h2>
-                    {reference && <p className="mt-3 inline-block rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-navy">Your reference: {reference}</p>}
+                    {form.reference && <p className="mt-3 inline-block rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-navy">Your reference: {form.reference}</p>}
                     <p className="lead mt-3">Your assessment request has been received. We will review your requirements and reply within 24 business hours.</p>
                   </div>
                 ) : (
                   <form onSubmit={onSubmit} noValidate aria-label="IT Assessment request form" className="grid gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field id="name" label="Full name" error={errors.name}>
-                        <input id="name" className={field} autoComplete="name" value={data.name} onChange={set('name')} required {...err('name')} />
-                      </Field>
-                      <Field id="company" label="Company name">
-                        <input id="company" className={field} autoComplete="organization" value={data.company} onChange={set('company')} />
-                      </Field>
-                      <Field id="email" label="Business email" error={errors.email}>
-                        <input id="email" type="email" className={field} autoComplete="email" value={data.email} onChange={set('email')} required {...err('email')} />
-                      </Field>
-                      <Field id="phone" label="Phone number" optional error={errors.phone}>
-                        <input id="phone" type="tel" className={field} autoComplete="tel" value={data.phone} onChange={set('phone')} {...err('phone')} />
-                      </Field>
+                      <FormField id="name" label="Full name" error={form.errors.name}>
+                        <input id="name" className={formFieldClass} autoComplete="name" value={form.data.name} onChange={form.set('name')} required {...form.err('name')} />
+                      </FormField>
+                      <FormField id="company" label="Company name">
+                        <input id="company" className={formFieldClass} autoComplete="organization" value={form.data.company} onChange={form.set('company')} />
+                      </FormField>
+                      <FormField id="email" label="Business email" error={form.errors.email}>
+                        <input id="email" type="email" className={formFieldClass} autoComplete="email" value={form.data.email} onChange={form.set('email')} required {...form.err('email')} />
+                      </FormField>
+                      <FormField id="phone" label="Phone number" optional error={form.errors.phone}>
+                        <input id="phone" type="tel" className={formFieldClass} autoComplete="tel" value={form.data.phone} onChange={form.set('phone')} {...form.err('phone')} />
+                      </FormField>
                     </div>
 
-                    <Field id="area" label="Area of focus" optional>
-                      <select id="area" className={field} value={area} onChange={(e) => setArea(e.target.value)}>
+                    <FormField id="area" label="Area of focus" optional>
+                      <select id="area" className={formFieldClass} value={area} onChange={(e) => setArea(e.target.value)}>
                         <option value="">Choose an area (or leave for overall review)</option>
                         {assessmentAreas.map((a) => <option key={a} value={a}>{a}</option>)}
                       </select>
-                    </Field>
+                    </FormField>
 
-                    <Field id="message" label="Tell us about your environment" error={errors.message}>
+                    <FormField id="message" label="Tell us about your environment" error={form.errors.message}>
                       <textarea
                         id="message"
                         rows={5}
-                        className={field}
+                        className={formFieldClass}
                         placeholder="For example: a 15-person office with an on-premises server, Fortinet firewall and Microsoft 365. We have no documentation and are not sure about our backup situation."
-                        value={data.message}
-                        onChange={set('message')}
+                        value={form.data.message}
+                        onChange={form.set('message')}
                         required
-                        {...err('message')}
+                        {...form.err('message')}
                       />
-                    </Field>
+                    </FormField>
 
                     {/* Honeypot */}
                     <div className="absolute -left-[9999px]" aria-hidden="true">
-                      <label>Website<input tabIndex={-1} autoComplete="off" value={data.website} onChange={set('website')} /></label>
+                      <label>Website<input tabIndex={-1} autoComplete="off" value={form.data.website} onChange={form.set('website')} /></label>
                     </div>
 
                     <p className="text-xs text-slate-500">
                       We use your details only to reply to this enquiry. See our <a className="underline" href="/privacy-policy">Privacy Policy</a>.
                     </p>
-                    <Turnstile onToken={setToken} />
-                    {serverMessage && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{serverMessage}</p>}
-                    {status === 'failed' && (
+                    <Turnstile onToken={form.setToken} />
+                    {form.serverMessage && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{form.serverMessage}</p>}
+                    {form.status === 'failed' && (
                       <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
                         Sorry, something went wrong. Please email {site.email} or call {site.phone}.
                       </p>
                     )}
-                    <Button type="submit" size="lg" disabled={status === 'sending'}>
-                      {status === 'sending' ? 'Sending…' : 'Request an Assessment'}
+                    <Button type="submit" size="lg" disabled={form.status === 'sending'}>
+                      {form.status === 'sending' ? 'Sending…' : 'Request an Assessment'}
                     </Button>
                   </form>
                 )}
