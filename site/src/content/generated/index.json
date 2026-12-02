@@ -1,5 +1,49 @@
 {
  "docs": {
+  "blog-microsoft-365-vs-google-workspace": {
+   "meta": {
+    "title": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business? | JwithKP",
+    "description": "Compare Microsoft 365 and Google Workspace on email, documents, security and administration — with an honest guide to choosing the right platform for your business.",
+    "image": "/images/office365-collab-800.webp"
+   },
+   "hero": {
+    "badge": "Productivity",
+    "h1": [
+     "Microsoft 365 vs Google Workspace:",
+     "Which Is Right for Your Business?"
+    ],
+    "lead": "Both platforms give your team email, documents, cloud storage and meetings. The right choice depends on how your team works, your existing IT environment, and what matters more: desktop applications, browser-based simplicity, or security controls.",
+    "meta": "Published December 2, 2026 | 7 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "headline": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business?",
+    "image": "https://www.jwithkp.com/images/office365-collab-800.webp"
+   },
+   "faq": [
+    {
+     "q": "Can Microsoft 365 and Google Workspace be used together?",
+     "a": "Yes. Some businesses keep Microsoft 365 for email and desktop Office while using Google Drive or Meet for specific workflows. It is not uncommon, though managing two platforms adds administration overhead. Most businesses eventually standardize on one."
+    },
+    {
+     "q": "Which is easier to administer for a small business without a dedicated IT team?",
+     "a": "Google Workspace is generally considered simpler to administer for smaller teams — the Admin Console is straightforward and there are fewer configuration layers. Microsoft 365 has more options and power, which can mean more complexity for a first-time administrator."
+    },
+    {
+     "q": "Does Google Workspace have desktop applications like Word and Excel?",
+     "a": "Google Workspace is primarily browser-based. It offers Docs, Sheets and Slides online, with limited offline capability. It does not include Microsoft Word or Excel. If your business depends on the full desktop Office suite, Microsoft 365 is the better fit."
+    },
+    {
+     "q": "How difficult is it to migrate email from Gmail to Microsoft 365?",
+     "a": "A clean migration for a small team is usually straightforward using Microsoft's migration tools. The critical steps are verifying your domain, preparing all accounts before switching DNS, and migrating existing email before the MX record change. Rushing the DNS cutover is the most common source of problems."
+    },
+    {
+     "q": "Which platform is more secure?",
+     "a": "Both platforms can provide strong security. The actual level depends on correct configuration, MFA enforcement, access policies and device management — not on the platform alone. Simply purchasing either subscription does not make your business secure."
+    }
+   ]
+  },
   "blog-microsoft-365-india": {
    "meta": {
     "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration | JwithKP",
@@ -529,6 +573,15 @@
   }
  },
  "cards": [
+  {
+   "slug": "blog-microsoft-365-vs-google-workspace",
+   "tag": "Productivity",
+   "meta": "Productivity December 2, 2026",
+   "title": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business?",
+   "excerpt": "A practical comparison of email, documents, security and administration — with an honest guide to choosing the right platform for your team.",
+   "image": "/images/office365-collab-800.webp",
+   "alt": "Microsoft 365 and Google Workspace productivity platform comparison"
+  },
   {
    "slug": "blog-microsoft-365-india",
    "tag": "Microsoft 365",
