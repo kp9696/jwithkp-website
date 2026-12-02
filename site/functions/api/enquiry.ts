@@ -17,6 +17,11 @@ export const onRequestPost = async (ctx: Ctx) => {
   const parsed = parseEnquiry(raw)
   if (!parsed.ok) return fail(400, 'Please check the highlighted fields.', { fields: parsed.errors })
 
+  if (!env.IP_SALT) {
+    console.error('Enquiry submission unavailable: IP_SALT is not configured')
+    return fail(503, 'The enquiry service is temporarily unavailable. Please email info@jwithkp.com.')
+  }
+
   const ipHash = await hashIp(request, env)
   if (!(await withinLimit(env.DB, `enq:${ipHash}`, 5, 3600))) return fail(429, 'Too many enquiries from this connection. Please email info@jwithkp.com instead.')
 

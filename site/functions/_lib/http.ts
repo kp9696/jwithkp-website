@@ -39,7 +39,7 @@ export async function sha256Hex(input: string): Promise<string> {
 }
 
 /** IP addresses are never stored in clear: only a salted hash, used for rate limiting and abuse review.
- *  Throws if IP_SALT is not configured so callers receive a 500 rather than silently using a known constant. */
+ *  Throws if IP_SALT is missing; callers must not silently fall back to a known constant. */
 export async function hashIp(request: Request, env: Env): Promise<string> {
   if (!env.IP_SALT) throw new Error('IP_SALT is not configured; set it as a secret in Cloudflare Pages settings')
   return sha256Hex(`${env.IP_SALT}|${clientIp(request)}`)
@@ -50,7 +50,7 @@ export async function withinLimit(db: D1Database, key: string, limit: number, wi
   const now = Math.floor(Date.now() / 1000)
   const row = await db
     .prepare(
-      `INSERT INTO rate_limits (key, count, reset_at) VALUES (?1, 1, ?2)
+      `INSERT INTO jwithkp_website_rate_limits (key, count, reset_at) VALUES (?1, 1, ?2)
        ON CONFLICT(key) DO UPDATE SET
          count = CASE WHEN reset_at < ?3 THEN 1 ELSE count + 1 END,
          reset_at = CASE WHEN reset_at < ?3 THEN ?2 ELSE reset_at END

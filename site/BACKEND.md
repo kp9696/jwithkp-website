@@ -17,21 +17,23 @@ npm run db:migrate
 ## 2. Turnstile (spam protection)
 Cloudflare dashboard -> Turnstile -> Add widget for `www.jwithkp.com` (managed mode). You get a **site key** and a **secret key**.
 - Site key: Pages project -> Settings -> Environment variables -> `VITE_TURNSTILE_SITE_KEY` (Production). It is read at build time, so redeploy after adding it.
-- Secret key: `npx wrangler pages secret put TURNSTILE_SECRET --project-name jwithkp-site`
+- Secret key: `npx wrangler pages secret put TURNSTILE_SECRET --project-name jwithkp-website`
 
 Until both are set the form still works; it just skips the Turnstile check (honeypot, speed check and rate limits stay on).
 
 ## 3. Email (Resend)
 1. Create an account at resend.com, add the domain `jwithkp.com`, and add the DNS records it shows (SPF and DKIM). Wait for "Verified".
-2. Create an API key, then: `npx wrangler pages secret put RESEND_API_KEY --project-name jwithkp-site`
+2. Create an API key, then: `npx wrangler pages secret put RESEND_API_KEY --project-name jwithkp-website`
 3. Check `NOTIFY_EMAIL` (who receives new enquiries) and `FROM_EMAIL` in `wrangler.toml`. `FROM_EMAIL` must use the verified domain.
 
 Without a key nothing is emailed, but enquiries are still saved and visible in the dashboard. A failed email never fails an enquiry.
 
 ## 4. IP hashing secret
-`npx wrangler pages secret put IP_SALT --project-name jwithkp-site` with any long random string. Visitor IPs are stored only as salted hashes.
+`npx wrangler pages secret put IP_SALT --project-name jwithkp-website` with any long random string. Visitor IPs are stored only as salted hashes.
 
-**Required.** If `IP_SALT` is missing the Worker throws on any enquiry submission or admin login attempt, returning a 500. For local development add `IP_SALT=<any-test-string>` to `site/.dev.vars` (create the file if it does not exist; it is gitignored).
+**Required.** If `IP_SALT` is missing, enquiry submissions return 503 and admin login attempts fail. Configure it for the production Pages project before testing forms. For local development add `IP_SALT=<any-test-string>` to `site/.dev.vars` (create the file if it does not exist; it is gitignored).
+
+Rate limits use the website-specific `jwithkp_website_rate_limits` table so they do not conflict with other applications sharing the D1 database. Apply pending migrations before deploying code that uses a new table: `npm run db:migrate`.
 
 ## 5. Create dashboard users
 ```bash
@@ -47,7 +49,7 @@ Settings for the Git-connected project: **Root directory** `site`, **Build comma
 environment variable `NODE_VERSION` = `22`. The D1 binding (`DB`) and variables come from `wrangler.toml`.
 
 ## 7. Test after the first deploy
-- Open `/contact`, send an enquiry: you get a reference number, and (with email set up) two emails.
+- Open `/contact`, send an enquiry: a saved D1 record returns a reference number, and (with email set up) two emails. A 5xx from `/api/enquiry` is shown as a failure instead of being hidden by the legacy email fallback.
 - Open `/admin`, sign in, find the enquiry, change its status.
 - `curl -i https://www.jwithkp.com/api/enquiry` should answer 405 (GET not allowed).
 

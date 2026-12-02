@@ -1,5 +1,5 @@
 # Cloudflare Pages project configuration (read by `wrangler pages dev` and by Pages when deploying).
-name = "jwithkp-site"
+name = "jwithkp-website"
 compatibility_date = "2024-11-01"
 pages_build_output_dir = "dist"
 

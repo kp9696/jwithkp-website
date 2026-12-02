@@ -74,10 +74,11 @@ export async function submitEnquiry(d: EnquiryInput, turnstileToken = ''): Promi
     })
     const data = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; error?: string; fields?: EnquiryErrors }
     if (res.ok && data.ok) return { status: 'ok', reference: data.reference }
-    // The visitor can fix these: show the message. Anything else falls through to the fallback below.
     if (res.status === 400 || res.status === 403 || res.status === 429) return { status: 'invalid', message: data.error ?? 'Please check the form and try again.', fields: data.fields }
+    // A response from the API means it was reachable; do not hide server failures with a second submission.
+    if (res.status !== 404) return { status: 'failed' }
   } catch {
-    /* network error: use the fallback */
+    // Network failure: use the fallback.
   }
   // Honeypot and speed checks already ran on the server; a bot would not reach here with real values.
   if (d.website) return { status: 'ok' }
