@@ -16,6 +16,7 @@ import Estimator from '@/pages/Estimator'
 import Roi from '@/pages/Roi'
 import Checklist from '@/pages/Checklist'
 import Admin from '@/pages/Admin'
+import Assessment from '@/pages/Assessment'
 import { docs, postSlugs } from '@/content/docs'
 import { lastmodByPath, pageMeta } from '@/content/meta'
 
@@ -49,6 +50,11 @@ const base: RouteDef[] = [
     meta: { path: '/contact', title: 'Book a Free 30-Minute Call | JwithKP', description: 'Book a free 30-minute call with the engineer who would do the work. Tell us what you are starting or working on; first response within 24 business hours.', breadcrumbs: [{ name: 'Contact', path: '/contact' }] },
     element: <Contact />,
     lastmod: TODAY,
+  },
+  {
+    meta: { path: '/it-assessment', title: 'IT Infrastructure Assessment | JwithKP', description: 'A written review of your IT environment: infrastructure, network, security, Microsoft 365, backup and cloud — with prioritized recommendations.', breadcrumbs: [{ name: 'IT Assessment', path: '/it-assessment' }] },
+    element: <Assessment />,
+    lastmod: '2026-12-02',
   },
 ]
 

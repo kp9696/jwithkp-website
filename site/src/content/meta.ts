@@ -51,6 +51,7 @@ export const lastmodByPath: Record<string, string> = {
   "/services/it-infrastructure": "2026-12-01",
   "/services/managed-it": "2026-12-02",
   "/services/network-design": "2026-12-02",
+  "/it-assessment": "2026-12-02",
   "/services/software-development": "2026-11-19",
   "/services/website-development": "2026-11-19",
   "/solutions/commercial": "2026-11-19",

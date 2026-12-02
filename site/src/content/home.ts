@@ -24,6 +24,15 @@ export const why = [
   { icon: 'LifeBuoy', title: 'Continued Support', text: 'Ongoing maintenance, monitoring and IT consulting as your business and technology needs evolve.' },
 ]
 
+export const whoWeHelp = [
+  { icon: 'Briefcase', title: 'Small & Medium Businesses', text: 'Need reliable IT without the cost of a full-time IT team. JwithKP covers infrastructure, security and support.' },
+  { icon: 'Zap', title: 'Startups', text: 'Setting up IT for the first time: email, cloud, devices, Microsoft 365, networking and security from day one.' },
+  { icon: 'TrendingUp', title: 'Growing Companies', text: 'Adding offices, employees and infrastructure as the business scales. We plan and build IT that grows with you.' },
+  { icon: 'RefreshCw', title: 'Businesses Modernizing IT', text: 'Moving off legacy systems, migrating to cloud, upgrading security or replacing an ageing firewall or server.' },
+  { icon: 'Network', title: 'Multi-site Organizations', text: 'Multiple offices needing connected networks, centralized management, VPN and consistent security across locations.' },
+  { icon: 'Headset', title: 'Businesses Without IT Teams', text: 'No dedicated IT function. We act as your external IT team, covering everything from daily support to infrastructure planning.' },
+]
+
 export const challenges = [
   { icon: 'AlertTriangle', title: 'Unreliable infrastructure', text: 'Servers, switches or firewalls running without monitoring — until they fail at exactly the wrong moment.' },
   { icon: 'Eye', title: 'Security blind spots', text: 'No visibility into what is happening on your network, endpoints or in your email environment.' },

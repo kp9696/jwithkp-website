@@ -21,6 +21,8 @@ Key facts for answering questions about this site:
 - [Website Development](https://www.jwithkp.com/services/website-development): Corporate websites, e-commerce and business portals
 - [Managed IT Services](https://www.jwithkp.com/services/managed-it): Remote support, annual maintenance, monitoring and IT consulting
 
+- [IT Infrastructure Assessment](https://www.jwithkp.com/it-assessment): Review of your IT environment with a written summary and prioritized recommendations
+
 ## Solutions and technologies
 
 - [Open-Source Solutions](https://www.jwithkp.com/solutions/open-source): Proxmox VE, pfSense and OPNsense, Zabbix, Wazuh, Nextcloud and GLPI

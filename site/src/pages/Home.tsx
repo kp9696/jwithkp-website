@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
 import { CtaBanner, FaqList, SectionHead } from '@/components/sections/common'
-import { challenges, ecosystem, homeFaq, homeServices, process, projectCategories, why } from '@/content/home'
+import { challenges, ecosystem, homeFaq, homeServices, process, projectCategories, whoWeHelp, why } from '@/content/home'
 
 const statusItems = [
   { label: 'Server Infrastructure', value: 'Normal', ok: true },
@@ -200,6 +200,31 @@ export default function Home() {
               </Button>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Who We Help */}
+      <section className="section bg-slate-50">
+        <div className="container">
+          <SectionHead eyebrow="Who we help" title="IT solutions for" accent="businesses of all sizes">
+            From a 5-person startup to a 200-person company with multiple offices — the right IT approach depends on your size, stage and requirements.
+          </SectionHead>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {whoWeHelp.map((w) => (
+              <div key={w.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                  <Icon name={w.icon} className="h-5 w-5" />
+                </span>
+                <h3 className="mb-2 font-semibold text-navy">{w.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{w.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-center">
+            <Button asChild variant="secondary">
+              <Link to="/contact">Talk to us about your business <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </Button>
+          </p>
         </div>
       </section>
 

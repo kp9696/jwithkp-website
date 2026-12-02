@@ -4,14 +4,19 @@ export const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/info@jwithkp.com'
 
 export const serviceOptions = [
   { value: 'call', label: 'A free 30-minute call (not sure yet)' },
-  { value: 'it-infrastructure', label: 'IT Infrastructure' },
-  { value: 'network-design', label: 'Network Design' },
-  { value: 'cybersecurity', label: 'Cybersecurity' },
-  { value: 'open-source', label: 'Open-Source Solutions' },
-  { value: 'commercial', label: 'Commercial IT Solutions' },
+  { value: 'it-assessment', label: 'IT Assessment' },
+  { value: 'it-infrastructure', label: 'IT Infrastructure & Server Management' },
+  { value: 'cloud', label: 'Cloud Solutions (Azure / AWS)' },
+  { value: 'network-design', label: 'Network & Firewall Security' },
+  { value: 'cybersecurity', label: 'Cybersecurity & Security Monitoring' },
+  { value: 'virtualization', label: 'Virtualization & Private Cloud (Proxmox / VMware)' },
+  { value: 'backup-dr', label: 'Backup & Disaster Recovery' },
+  { value: 'microsoft-365', label: 'Microsoft 365' },
+  { value: 'managed-it', label: 'IT Monitoring & Managed Support' },
   { value: 'software-development', label: 'Web Application Development' },
   { value: 'website-development', label: 'Website Development' },
-  { value: 'managed-it', label: 'Managed IT Services' },
+  { value: 'open-source', label: 'Open-Source Solutions' },
+  { value: 'commercial', label: 'Commercial IT Solutions' },
 ]
 
 export const budgetOptions = ['Not sure yet', 'Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 – ₹10 lakh', 'Above ₹10 lakh']
