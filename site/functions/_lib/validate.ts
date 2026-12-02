@@ -1,14 +1,34 @@
-export const SERVICES = ['call', 'it-infrastructure', 'network-design', 'cybersecurity', 'open-source', 'commercial', 'software-development', 'website-development', 'managed-it'] as const
+export const SERVICES = [
+  'call',
+  'it-assessment',
+  'it-infrastructure',
+  'cloud',
+  'network-design',
+  'cybersecurity',
+  'virtualization',
+  'backup-dr',
+  'microsoft-365',
+  'managed-it',
+  'software-development',
+  'website-development',
+  'open-source',
+  'commercial',
+] as const
 export const SERVICE_LABELS: Record<string, string> = {
   call: 'A free 30-minute call',
-  'it-infrastructure': 'IT Infrastructure',
-  'network-design': 'Network Design',
-  cybersecurity: 'Cybersecurity',
-  'open-source': 'Open-Source Solutions',
-  commercial: 'Commercial IT Solutions',
+  'it-assessment': 'IT Assessment',
+  'it-infrastructure': 'IT Infrastructure & Server Management',
+  cloud: 'Cloud Solutions (Azure / AWS)',
+  'network-design': 'Network & Firewall Security',
+  cybersecurity: 'Cybersecurity & Security Monitoring',
+  virtualization: 'Virtualization & Private Cloud (Proxmox / VMware)',
+  'backup-dr': 'Backup & Disaster Recovery',
+  'microsoft-365': 'Microsoft 365',
+  'managed-it': 'IT Monitoring & Managed Support',
   'software-development': 'Web Application Development',
   'website-development': 'Website Development',
-  'managed-it': 'Managed IT Services',
+  'open-source': 'Open-Source Solutions',
+  commercial: 'Commercial IT Solutions',
 }
 export const BUDGETS = ['', 'Not sure yet', 'Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 – ₹10 lakh', 'Above ₹10 lakh']
 

@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { PageHero } from '@/components/sections/common'
 import { Turnstile } from '@/components/Turnstile'
 import { budgetOptions, serviceOptions, submitEnquiry, validate, type EnquiryErrors, type EnquiryInput } from '@/lib/enquiry'
+import { pushEvent } from '@/lib/analytics'
 import { site } from '@/content/site'
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: '', budget: '', message: '', website: '', startedAt: 0 }
@@ -31,6 +32,7 @@ export default function Contact() {
   const [serverMessage, setServerMessage] = useState('')
   const [token, setToken] = useState('')
   const started = useRef(0)
+  const tracked = useRef(false)
 
   useEffect(() => {
     started.current = Date.now()
@@ -54,6 +56,10 @@ export default function Contact() {
     if (r.status === 'ok') {
       setReference(r.reference ?? '')
       setStatus('sent')
+      if (!tracked.current) {
+        tracked.current = true
+        pushEvent({ event: 'enquiry_submitted', service: data.service, form_type: 'contact', page_path: window.location.pathname, submission_status: 'success' })
+      }
     } else if (r.status === 'invalid') {
       if (r.fields) setErrors(r.fields)
       setServerMessage(r.message)

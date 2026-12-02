@@ -7,6 +7,7 @@ import { serviceLinks, solutionLinks } from '@/content/nav'
 import { site } from '@/content/site'
 
 const resources = [
+  { label: 'IT Assessment', to: '/it-assessment' },
   { label: 'Insights', to: '/insights' },
   { label: 'Guides', to: '/guides' },
   { label: 'Projects', to: '/projects' },

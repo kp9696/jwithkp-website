@@ -39,7 +39,7 @@ function HeroDashboard() {
             </span>
             <span className="text-sm font-semibold text-white">System Status</span>
           </div>
-          <span className="text-xs text-slate-400">Updated just now</span>
+          <span className="text-xs italic text-slate-400">Illustrative</span>
         </div>
 
         <ul className="space-y-3">
@@ -199,6 +199,13 @@ export default function Home() {
                 <Link to="/services">See how we help</Link>
               </Button>
             </div>
+            <p className="mt-5 text-sm text-slate-500">
+              Not sure where to start?{' '}
+              <Link to="/it-assessment" className="font-semibold text-brand hover:underline">
+                Request an IT Assessment
+              </Link>{' '}
+              — we review your environment and tell you what to prioritize.
+            </p>
           </div>
         </div>
       </section>

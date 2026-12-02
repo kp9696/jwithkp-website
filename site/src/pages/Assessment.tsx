@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Turnstile } from '@/components/Turnstile'
 import { submitEnquiry, validate, type EnquiryErrors, type EnquiryInput } from '@/lib/enquiry'
+import { pushEvent } from '@/lib/analytics'
 import { site } from '@/content/site'
 
 const assessmentAreas = [
@@ -50,6 +51,7 @@ export default function Assessment() {
   const [serverMessage, setServerMessage] = useState('')
   const [token, setToken] = useState('')
   const started = useRef(0)
+  const tracked = useRef(false)
 
   useEffect(() => { started.current = Date.now() }, [])
 
@@ -69,6 +71,10 @@ export default function Assessment() {
     if (r.status === 'ok') {
       setReference(r.reference ?? '')
       setStatus('sent')
+      if (!tracked.current) {
+        tracked.current = true
+        pushEvent({ event: 'it_assessment_submitted', form_type: 'assessment', page_path: window.location.pathname, submission_status: 'success' })
+      }
     } else if (r.status === 'invalid') {
       if (r.fields) setErrors(r.fields)
       setServerMessage(r.message)

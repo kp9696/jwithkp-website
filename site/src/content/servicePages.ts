@@ -619,6 +619,10 @@ export const servicePages: ServicePageData[] = [
     ],
     "related": [
       {
+        "label": "IT Infrastructure Assessment",
+        "to": "/it-assessment"
+      },
+      {
         "label": "IT infrastructure",
         "to": "/services/it-infrastructure"
       },

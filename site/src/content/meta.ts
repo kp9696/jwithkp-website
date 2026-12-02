@@ -23,10 +23,10 @@ export const pageMeta = {
 } as const
 
 export const lastmodByPath: Record<string, string> = {
-  "/": "2026-11-19",
+  "/": "2026-12-02",
   "/about": "2026-10-26",
   "/industries": "2026-10-26",
-  "/services": "2026-11-19",
+  "/services": "2026-12-02",
   "/technologies": "2026-10-26",
   "/roi-calculator": "2026-11-19",
   "/contact": "2026-10-26",

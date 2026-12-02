@@ -10,6 +10,10 @@ export interface PageMeta {
   faq?: { q: string; a: string }[]
   /** Extra schema.org nodes for this page (Service, Article, ItemList ...). */
   jsonLd?: Record<string, unknown>[]
+  /** og:type override — defaults to 'website'. Pass 'article' for blog posts. */
+  ogType?: string
+  /** Article-specific Open Graph dates. Only used when ogType is 'article'. */
+  ogArticle?: { publishedTime: string; modifiedTime?: string }
 }
 
 export const fullTitle = (t: string) => (t.includes('JwithKP') ? t : `${t} | JwithKP`)
@@ -84,7 +88,11 @@ export function headTags(m: PageMeta): string {
       `<link rel="alternate" hreflang="x-default" href="${url}" />`,
       `<meta property="og:title" content="${esc(title)}" />`,
       `<meta property="og:description" content="${esc(m.description)}" />`,
-      `<meta property="og:type" content="website" />`,
+      `<meta property="og:type" content="${m.ogType ?? 'website'}" />`,
+      ...(m.ogArticle ? [
+        `<meta property="article:published_time" content="${m.ogArticle.publishedTime}" />`,
+        ...(m.ogArticle.modifiedTime ? [`<meta property="article:modified_time" content="${m.ogArticle.modifiedTime}" />`] : []),
+      ] : []),
       `<meta property="og:locale" content="en_IN" />`,
       `<meta property="og:site_name" content="${site.short}" />`,
       `<meta property="og:url" content="${url}" />`,

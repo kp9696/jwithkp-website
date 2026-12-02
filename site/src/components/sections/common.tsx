@@ -72,7 +72,7 @@ export function CtaBanner({ text = "Whether you need IT infrastructure support, 
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">{text}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">
-              <Link to={ctaLink}>Start Your Project <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to={ctaLink}>Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
             <Button asChild size="lg" variant="onDark">
               <Link to="/it-cost-estimator"><Calculator className="h-4 w-4" aria-hidden="true" /> Estimate my IT cost</Link>

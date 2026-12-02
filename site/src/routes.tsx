@@ -28,33 +28,35 @@ export interface RouteDef {
   content?: string[]
 }
 
-const TODAY = '2026-11-20'
+const TODAY = '2026-12-02'
+
+const lm = (path: string) => lastmodByPath[path] ?? TODAY
 
 const base: RouteDef[] = [
   {
     meta: { path: '/', title: 'JwithKP Technology | IT Consulting & Software Solutions', description: 'IT consulting, network infrastructure, cybersecurity, open-source and commercial solutions, web apps and websites for startups and growing businesses in India.' },
     element: <Home />,
-    lastmod: TODAY,
+    lastmod: lm('/'),
   },
   {
     meta: { path: '/about', title: 'About JwithKP Technology | IT Consulting & Solutions', description: 'JwithKP Technology is a founder-led IT consulting company in Bangalore: infrastructure, cybersecurity, software and websites for startups and growing teams.', breadcrumbs: [{ name: 'About', path: '/about' }] },
     element: <About />,
-    lastmod: TODAY,
+    lastmod: lm('/about'),
   },
   {
     meta: { path: '/services', title: 'IT Services: Infrastructure, Security & Software | JwithKP', description: 'IT infrastructure, network design, cybersecurity, software and website development, plus managed IT for startups and growing businesses. Book a free call.', breadcrumbs: [{ name: 'Services', path: '/services' }] },
     element: <Services />,
-    lastmod: TODAY,
+    lastmod: lm('/services'),
   },
   {
     meta: { path: '/contact', title: 'Book a Free 30-Minute Call | JwithKP', description: 'Book a free 30-minute call with the engineer who would do the work. Tell us what you are starting or working on; first response within 24 business hours.', breadcrumbs: [{ name: 'Contact', path: '/contact' }] },
     element: <Contact />,
-    lastmod: TODAY,
+    lastmod: lm('/contact'),
   },
   {
     meta: { path: '/it-assessment', title: 'IT Infrastructure Assessment | JwithKP', description: 'A written review of your IT environment: infrastructure, network, security, Microsoft 365, backup and cloud — with prioritized recommendations.', breadcrumbs: [{ name: 'IT Assessment', path: '/it-assessment' }] },
     element: <Assessment />,
-    lastmod: '2026-12-02',
+    lastmod: lm('/it-assessment'),
   },
 ]
 
@@ -68,10 +70,8 @@ const service: RouteDef[] = servicePages.map((p) => ({
     jsonLd: [{ '@type': 'Service', name: p.badge, serviceType: p.badge, description: p.description, provider: { '@id': `${site.origin}/#organization` }, areaServed: { '@type': 'Country', name: 'India' }, url: `${site.origin}${p.path}` }],
   },
   element: <ServicePage page={p} />,
-  lastmod: TODAY,
+  lastmod: lm(p.path),
 }))
-
-const lm = (path: string) => lastmodByPath[path] ?? TODAY
 
 const tools: RouteDef[] = [
   { meta: { path: '/guides', ...pageMeta.guides, breadcrumbs: [{ name: 'Guides', path: '/guides' }] }, element: <Guides />, lastmod: TODAY },
@@ -112,6 +112,11 @@ const postRoutes: RouteDef[] = postSlugs.map((slug) => {
       title: d.meta.title,
       description: d.meta.description,
       image: d.meta.image || undefined,
+      ogType: 'article',
+      ogArticle: {
+        publishedTime: d.article.datePublished ?? '',
+        ...(d.article.dateModified ? { modifiedTime: d.article.dateModified } : {}),
+      },
       breadcrumbs: [{ name: 'Insights', path: '/insights' }, { name: d.article.headline ?? d.meta.title, path }],
       faq: d.faq,
       jsonLd: [{

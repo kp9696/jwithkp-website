@@ -6,6 +6,7 @@ import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections
 import { DATA, compute, inr, money, range, verdict } from '@/lib/estimatorEngine'
 
 const asOf = new Date(`${DATA.asOf}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+const dataAgeDays = Math.floor((Date.now() - new Date(`${DATA.asOf}T00:00:00`).getTime()) / 86400000)
 const sizes: [string, string][] = [['just-me', 'Just me'], ['2-10', '2–10'], ['11-25', '11–25'], ['26-50', '26–50'], ['51-200', '51–200'], ['200+', '200+']]
 const select = 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-navy focus-visible:border-brand'
 
@@ -122,6 +123,11 @@ export default function Estimator() {
       <section className="section">
         <div className="container">
           <h2 className="text-2xl">Where the numbers come from</h2>
+          {dataAgeDays > 30 && (
+            <p className="mt-3 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+              Prices and exchange rate were last updated {dataAgeDays} days ago. Verify figures on vendor pages before making purchasing decisions.
+            </p>
+          )}
           <p className="mt-3 max-w-3xl text-slate-600">Every price below was read from the vendor’s own page on {asOf}. Vendors change prices, so check before you buy. Microsoft 365 prices are the standard with-Teams plans, paid yearly and excluding GST; Copilot is only included if you tick that option. Items priced in US dollars are converted at {DATA.fx.label}.</p>
           <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
             <table className="w-full min-w-[760px] text-left text-sm">
