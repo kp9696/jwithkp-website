@@ -1,16 +1,36 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { HtmlContent } from '@/components/HtmlContent'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { CtaBanner, PageHero } from '@/components/sections/common'
+import { CtaBanner, FaqList, PageHero } from '@/components/sections/common'
 import { docs, postCards, postSlugs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
+
+function ArticleSkeleton() {
+  return (
+    <div className="animate-pulse space-y-4 py-4" aria-busy="true" aria-label="Loading article">
+      {[3, 4, 2.5, 4, 3.5, 2, 4, 3].map((w, i) => (
+        <div key={i} className="h-4 rounded bg-slate-200" style={{ width: `${w / 4 * 100}%` }} />
+      ))}
+      <div className="mt-8 space-y-4">
+        {[3.5, 4, 2.5, 4].map((w, i) => (
+          <div key={i} className="h-4 rounded bg-slate-200" style={{ width: `${w / 4 * 100}%` }} />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function BlogPost({ slug }: { slug: string }) {
   const d = docs[slug]
   const html = useHtml(slug)
-  const related = postCards.filter((c) => c.slug !== slug && postSlugs.includes(c.slug)).slice(0, 3)
+
+  // Related: same tag first, then fill with others
+  const sameTag = postCards.filter((c) => c.slug !== slug && c.tag === d.hero.badge && postSlugs.includes(c.slug))
+  const others = postCards.filter((c) => c.slug !== slug && c.tag !== d.hero.badge && postSlugs.includes(c.slug))
+  const related = [...sameTag, ...others].slice(0, 3)
+
   const h1 = d.hero.h1 ?? [d.article.headline ?? d.meta.title, '']
   return (
     <Layout>
@@ -18,7 +38,23 @@ export default function BlogPost({ slug }: { slug: string }) {
         {d.hero.meta && <p className="text-sm text-slate-400">{d.hero.meta}</p>}
       </PageHero>
       <article className="section">
-        <div className="container max-w-3xl">{html ? <HtmlContent html={html} /> : <div className="min-h-[40vh]" aria-busy="true" />}</div>
+        <div className="container max-w-3xl">
+          <Link to="/insights" className="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All articles
+          </Link>
+          {html ? (
+            <>
+              <HtmlContent html={html} />
+              {d.faq.length > 0 && (
+                <div className="mt-8">
+                  <FaqList items={d.faq} />
+                </div>
+              )}
+            </>
+          ) : (
+            <ArticleSkeleton />
+          )}
+        </div>
       </article>
       {related.length > 0 && (
         <section className="section bg-slate-50">
@@ -26,7 +62,7 @@ export default function BlogPost({ slug }: { slug: string }) {
             <h2 className="mb-8 text-center text-2xl">Keep reading</h2>
             <div className="grid gap-6 md:grid-cols-3">
               {related.map((r) => (
-                <Card key={r.slug}>
+                <Card key={r.slug} className="transition-shadow hover:shadow-lg">
                   <CardContent>
                     <span className="text-xs font-semibold uppercase tracking-wider text-brand">{r.tag}</span>
                     <CardTitle className="mt-2 text-base"><Link to={`/${r.slug}`} className="hover:underline">{r.title}</Link></CardTitle>
