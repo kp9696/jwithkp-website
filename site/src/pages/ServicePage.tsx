@@ -54,10 +54,8 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
       {hasTech && (
         <section className="section">
           <div className="container">
-            <SectionHead eyebrow="Technology" title="Tools we" accent="work with">
-              We recommend based on your requirements, security, scalability and budget, not on what is fashionable. Licensing and support costs depend on the product and deployment.
-            </SectionHead>
-            <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+            <SectionHead eyebrow="Technology" title="Tools we" accent="work with" />
+            <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
               {page.open && <Chips title="Open source" icon="GitMerge" items={page.open} />}
               {page.comm && <Chips title="Commercial" icon="Building2" items={page.comm} />}
             </div>
