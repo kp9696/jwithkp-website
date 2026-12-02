@@ -20,10 +20,15 @@ export async function sendMail(env: Env, mail: Mail): Promise<boolean> {
   }
 }
 
-export function acknowledgement(e: EnquiryInput, reference: string): Mail {
+export function acknowledgement(env: Env, e: EnquiryInput, reference: string): Mail {
   const service = SERVICE_LABELS[e.service] ?? e.service
-  const text = `Hello ${e.name},\n\nThank you for contacting JwithKP Technology. We have received your enquiry and will reply by email, usually within 24 business hours.\n\nYour reference: ${reference}\nService: ${service}\n\nYou can reply to this email if you want to add anything.\n\nJwithKP Technology\nTechnology That Builds Your Business.\nhttps://www.jwithkp.com`
-  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;color:#172B4D"><h2 style="color:#0B1428">Thank you, ${esc(e.name)}.</h2><p>We have received your enquiry and will reply by email, usually within 24 business hours.</p><p style="background:#f1f5f9;padding:12px 16px;border-radius:8px"><strong>Reference:</strong> ${esc(reference)}<br><strong>Service:</strong> ${esc(service)}</p><p>You can reply to this email if you want to add anything.</p><p style="color:#64748b;font-size:13px">JwithKP Technology &middot; Technology That Builds Your Business.<br><a href="https://www.jwithkp.com">www.jwithkp.com</a></p></div>`
+  const siteOrigin = (env.SITE_ORIGIN ?? 'https://www.jwithkp.com').replace(/\/+$/, '')
+  const logoUrl = `${siteOrigin}/images/jk-mark.webp`
+
+  const text = `Hello ${e.name},\n\nThank you for contacting JwithKP Technology.\n\nYour reference: ${reference}\nService: ${service}\n\nWhat happens next?\n\nOur team will review your enquiry and the information you've shared. We'll get back to you to discuss your requirements and the best way forward.\n\nIf you have any additional information, reply to this email.\n\nJwithKP Technology\nTechnology That Builds Your Business.\nhttps://www.jwithkp.com`
+
+  const html = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family:Arial,sans-serif;color:#172B4D;max-width:560px;"><tr><td style="padding:20px 0;"><h2 style="margin:0 0 20px;color:#0B1428;font-size:21px;">Thank you, ${esc(e.name)}.</h2><p style="margin:0 0 20px;line-height:1.6;">Thank you for contacting JwithKP Technology.</p><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f1f5f9;border-radius:8px;"><tr><td style="padding:14px 16px;line-height:1.7;"><strong>Reference:</strong> ${esc(reference)}<br><strong>Service:</strong> ${esc(service)}</td></tr></table><h3 style="margin:24px 0 10px;color:#0B1428;font-size:16px;">What happens next?</h3><p style="margin:0 0 14px;line-height:1.6;">Our team will review your enquiry and the information you've shared. We'll get back to you to discuss your requirements and the best way forward.</p><p style="margin:0 0 24px;line-height:1.6;">If you have any additional information, reply to this email.</p><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle" style="padding-right:10px;"><img src="${esc(logoUrl)}" alt="JwithKP Technology" height="36" style="display:block;height:36px;width:auto;border:0;"></td><td valign="middle" style="font-size:14px;font-weight:bold;color:#172B4D;">JwithKP Technology</td></tr></table><p style="margin:8px 0 4px;font-size:13px;color:#64748b;">Technology That Builds Your Business.</p><p style="margin:0;font-size:13px;"><a href="https://www.jwithkp.com" style="color:#2563eb;text-decoration:underline;">www.jwithkp.com</a></p></td></tr></table>`
+
   return { to: e.email, subject: `We received your enquiry (${reference})`, text, html }
 }
 

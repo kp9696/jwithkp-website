@@ -49,6 +49,6 @@ export const onRequestPost = async (ctx: Ctx) => {
   if (!reference) return fail(500, 'Could not save your enquiry. Please email info@jwithkp.com.')
 
   // The enquiry is saved. Emails go out in the background and can never fail the request.
-  ctx.waitUntil(Promise.all([sendMail(env, acknowledgement(e, reference)), sendMail(env, salesNotice(env, e, reference))]))
+  ctx.waitUntil(Promise.all([sendMail(env, acknowledgement(env, e, reference)), sendMail(env, salesNotice(env, e, reference))]))
   return json({ ok: true, reference })
 }
