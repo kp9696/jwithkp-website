@@ -53,7 +53,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to={ctaLink}>
-              Get a Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
           <button
@@ -100,7 +100,7 @@ export function Header() {
               ))}
               <Button asChild className="mt-4 w-full" size="lg">
                 <Link to={ctaLink}>
-                  Get a Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
             </nav>

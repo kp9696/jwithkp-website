@@ -1,10 +1,12 @@
 export const homeServices = [
-  { icon: 'Server', title: 'IT Infrastructure & Cloud', text: 'Server management, cloud infrastructure, virtualization, Microsoft 365 and backup.', to: '/services/it-infrastructure' },
-  { icon: 'Network', title: 'Network Design & Security', text: 'LAN, WAN, Wi-Fi, firewall, VPN, VLAN and enterprise network architecture.', to: '/services/network-design' },
-  { icon: 'AppWindow', title: 'Web Application Development', text: 'Custom web applications, ERP, CRM, HRMS and SaaS platforms.', to: '/services/software-development' },
-  { icon: 'Globe', title: 'Website Development', text: 'Corporate websites, e-commerce platforms and business portals.', to: '/services/website-development' },
-  { icon: 'ShieldCheck', title: 'Cybersecurity Solutions', text: 'Endpoint security, SIEM, access control, vulnerability assessment and data protection.', to: '/services/cybersecurity' },
-  { icon: 'Headset', title: 'Managed IT Services', text: 'Remote support, AMC, monitoring, maintenance and IT consulting.', to: '/services/managed-it' },
+  { icon: 'Server', title: 'IT Infrastructure', text: 'Server setup, Windows Server, Linux, Active Directory, DNS and DHCP — your on-premises foundation built to last.', to: '/services/it-infrastructure' },
+  { icon: 'Cloud', title: 'Cloud & Virtualization', text: 'Azure, AWS and Proxmox environments — cloud migration, hybrid infrastructure and virtual machine management.', to: '/services/it-infrastructure' },
+  { icon: 'Network', title: 'Network & Firewall', text: 'pfSense, Fortinet, VLAN segmentation, VPN and WAN failover for secure, reliable connectivity.', to: '/services/network-design' },
+  { icon: 'ShieldCheck', title: 'Cybersecurity', text: 'Wazuh SIEM, security monitoring, file integrity monitoring, vulnerability hardening and endpoint protection.', to: '/services/cybersecurity' },
+  { icon: 'Mail', title: 'Microsoft 365', text: 'M365 tenant setup, Exchange Online, Teams, SharePoint, Entra ID, MFA, Intune and Conditional Access.', to: '/services/it-infrastructure' },
+  { icon: 'HardDrive', title: 'Backup & Disaster Recovery', text: '3-2-1 backup strategy, Proxmox Backup Server, Veeam, DR planning and restore testing.', to: '/services/it-infrastructure' },
+  { icon: 'AppWindow', title: 'Software Development', text: 'Custom web applications, ERP, CRM, HRMS and SaaS platforms built to your exact requirements.', to: '/services/software-development' },
+  { icon: 'Headset', title: 'Managed IT & Monitoring', text: 'Zabbix monitoring, infrastructure management, IT support and ongoing consulting.', to: '/services/managed-it' },
 ]
 
 export const pillars = [
@@ -14,12 +16,21 @@ export const pillars = [
 ]
 
 export const why = [
-  { icon: 'Handshake', title: 'One Technology Partner', text: 'Infrastructure, networking, security and software under one roof.' },
-  { icon: 'Wallet', title: 'Budget-Friendly Solutions', text: 'Open-source and commercial options to fit your budget.' },
-  { icon: 'Target', title: 'Business-Focused Approach', text: 'Solutions designed around your actual business needs.' },
-  { icon: 'Lock', title: 'Security First', text: 'Security built into infrastructure and applications.' },
-  { icon: 'TrendingUp', title: 'Scalable Architecture', text: 'Technology that can grow with your business.' },
-  { icon: 'LifeBuoy', title: 'Ongoing Support', text: 'Continued maintenance and technical assistance.' },
+  { icon: 'Handshake', title: 'One Technology Partner', text: 'Infrastructure, networking, security and software from a single team, so issues do not fall between providers.' },
+  { icon: 'Wallet', title: 'Practical Cost Planning', text: 'Open-source and commercial options recommended based on what your business actually needs, not what is fashionable.' },
+  { icon: 'Target', title: 'Business-First Mindset', text: 'Every recommendation starts with your business requirements. We do not sell technology for its own sake.' },
+  { icon: 'Lock', title: 'Security Built In', text: 'Security and backup are part of every infrastructure and application project, not added as an afterthought.' },
+  { icon: 'FileText', title: 'Fully Documented', text: 'Configurations, runbooks and admin access handed over at the end of every engagement.' },
+  { icon: 'LifeBuoy', title: 'Continued Support', text: 'Ongoing maintenance, monitoring and IT consulting as your business and technology needs evolve.' },
+]
+
+export const challenges = [
+  { icon: 'AlertTriangle', title: 'Unreliable infrastructure', text: 'Servers, switches or firewalls running without monitoring — until they fail at exactly the wrong moment.' },
+  { icon: 'Eye', title: 'Security blind spots', text: 'No visibility into what is happening on your network, endpoints or in your email environment.' },
+  { icon: 'FileX', title: 'No IT documentation', text: 'IT set up by a previous provider or a team member who left — no runbooks, no admin access, no handover.' },
+  { icon: 'TrendingUp', title: 'Rising cloud costs', text: 'Cloud spend growing without a clear picture of what is running and whether it is sized correctly.' },
+  { icon: 'HardDrive', title: 'Backup uncertainty', text: 'Backups that have never been restore-tested — the difference between recovery and permanent data loss.' },
+  { icon: 'Clock', title: 'IT support gaps', text: 'Support that is hard to reach, slow to respond or limited to break-fix without any proactive oversight.' },
 ]
 
 export const ecosystem = [
@@ -29,11 +40,12 @@ export const ecosystem = [
 ]
 
 export const process = [
-  { title: 'Understand', text: 'We understand your business requirements, challenges and goals.' },
+  { title: 'Assess', text: 'We understand your current state, business goals and IT requirements.' },
   { title: 'Plan', text: 'We recommend the right technology, architecture and implementation approach.' },
-  { title: 'Implement', text: 'We design, configure, develop and deploy your solution.' },
-  { title: 'Secure & Test', text: 'We validate performance, functionality and security.' },
-  { title: 'Support & Grow', text: 'We provide ongoing support and help your business scale.' },
+  { title: 'Implement', text: 'We configure, deploy and migrate your infrastructure or application.' },
+  { title: 'Secure', text: 'We harden configuration, enforce access controls and test backup recovery.' },
+  { title: 'Monitor', text: 'We set up monitoring and alerting so issues are caught before they cause outages.' },
+  { title: 'Support', text: 'We provide ongoing support and help your business adapt and scale.' },
 ]
 
 export const projectCategories = [

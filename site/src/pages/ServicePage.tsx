@@ -69,7 +69,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
       <section className={`section ${hasTech ? 'bg-slate-50' : ''}`}>
         <div className="container">
           <SectionHead eyebrow="How we work" title="From requirements" accent="to handover" />
-          <ol className="grid gap-6 md:grid-cols-5">
+          <ol className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             {process.map((p, i) => (
               <li key={p.title} className="text-center">
                 <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand bg-white text-lg font-bold text-brand">{i + 1}</span>

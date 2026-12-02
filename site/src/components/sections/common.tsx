@@ -63,12 +63,12 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   )
 }
 
-export function CtaBanner({ text = 'Starting a new business? Need reliable IT infrastructure? Planning a custom application? Let’s discuss your requirements.' }: { text?: string }) {
+export function CtaBanner({ text = "Whether you need IT infrastructure support, cloud migration, network security, server deployment, Microsoft 365 management, or a new business application, let’s discuss your requirements." }: { text?: string }) {
   return (
     <section className="section">
       <div className="container">
         <div className="rounded-3xl bg-navy bg-[radial-gradient(ellipse_at_top_left,rgba(34,211,238,0.22),transparent_50%)] px-6 py-14 text-center sm:px-12">
-          <h2 className="text-3xl text-white sm:text-4xl">Let’s Build Something Great Together.</h2>
+          <h2 className="text-3xl text-white sm:text-4xl">Let’s Make Your IT Work Better for Your Business.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">{text}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">

@@ -30,44 +30,49 @@ export const servicePages: ServicePageData[] = [
     "key": "it-infrastructure",
     "crumb": "IT Infrastructure",
     "icon": "Server",
-    "title": "IT Infrastructure & Cloud Services",
-    "description": "Server management, cloud infrastructure, virtualization, Microsoft 365 and backup for startups and growing businesses in India. Book a free consultation.",
+    "title": "IT Infrastructure, Cloud & Server Management",
+    "description": "Server setup, virtualization, cloud, Microsoft 365, backup and monitoring for startups and growing businesses in India. Book a free consultation.",
     "badge": "IT Infrastructure & Cloud",
     "h1": [
       "IT infrastructure",
       "built to last"
     ],
-    "lede": "Servers, cloud, virtualization, Microsoft 365 and backup, set up around how your business works and documented so you are never dependent on us to understand it.",
+    "lede": "Servers, virtualization, cloud, Microsoft 365, backup and monitoring — set up around how your business works and documented so you are never dependent on us to understand it.",
     "h2": [
       "Infrastructure that",
       "runs without drama"
     ],
-    "sub": "From a first office setup to moving off an expensive hypervisor, we plan it, build it in stages and hand it over.",
+    "sub": "From a first server setup to moving off VMware, we plan it, build it in stages and hand it over with full documentation.",
     "cards": [
       {
         "icon": "Server",
-        "title": "Server management",
-        "text": "Physical and virtual servers installed, hardened, patched and documented."
-      },
-      {
-        "icon": "Cloud",
-        "title": "Cloud infrastructure",
-        "text": "Workloads on AWS or Azure when pay-as-you-go suits you, or on your own servers when costs should stay flat."
+        "title": "Servers & Infrastructure",
+        "text": "Windows Server and Linux installation, administration and hardening. Active Directory, DNS, DHCP and identity infrastructure. Infrastructure modernization and consolidation."
       },
       {
         "icon": "Layers",
-        "title": "Virtualization",
-        "text": "Proxmox or VMware environments designed, built and migrated, including VMware to Proxmox moves."
+        "title": "Virtualization & Private Cloud",
+        "text": "Proxmox VE implementation, VMware to Proxmox migration, VM deployment and management, high availability where appropriate, and virtualization cost optimization."
       },
       {
-        "icon": "Mail",
-        "title": "Microsoft 365 & email",
-        "text": "Tenant setup, mailboxes, identity, device management and migration from existing email."
+        "icon": "Cloud",
+        "title": "Cloud Solutions",
+        "text": "Microsoft Azure and AWS workloads, cloud migration and deployment, hybrid cloud infrastructure, and ongoing cloud resource optimization."
       },
       {
         "icon": "HardDrive",
-        "title": "Backup & recovery",
-        "text": "Backup design with restore tests, so you know recovery works before you need it."
+        "title": "Backup & Disaster Recovery",
+        "text": "3-2-1 backup strategy, Proxmox Backup Server, Veeam and other suitable tools, ransomware-resilient backup architecture, DR planning and restore testing."
+      },
+      {
+        "icon": "Mail",
+        "title": "Microsoft 365 & Business IT",
+        "text": "Microsoft 365 administration, Exchange Online, Teams, SharePoint and OneDrive, Microsoft Entra ID, MFA and Conditional Access, Intune device management and Microsoft 365 security configuration."
+      },
+      {
+        "icon": "Activity",
+        "title": "Infrastructure Monitoring",
+        "text": "Zabbix monitoring, ntopng network traffic analysis, server health and performance monitoring, uptime monitoring, and operational alerts so issues are found before they become outages."
       },
       {
         "icon": "FileText",
@@ -79,6 +84,8 @@ export const servicePages: ServicePageData[] = [
       "Proxmox VE",
       "Proxmox Backup Server",
       "Linux",
+      "Zabbix",
+      "ntopng",
       "Nextcloud"
     ],
     "comm": [
@@ -87,7 +94,8 @@ export const servicePages: ServicePageData[] = [
       "AWS",
       "VMware",
       "Windows Server",
-      "Hyper-V"
+      "Hyper-V",
+      "Veeam"
     ],
     "faq": [
       {
@@ -138,14 +146,14 @@ export const servicePages: ServicePageData[] = [
     "key": "network-design",
     "crumb": "Network Design",
     "icon": "Network",
-    "title": "Network Design & Security Services",
-    "description": "LAN, WAN, Wi-Fi, firewall, VPN and VLAN design and implementation for offices and branches. Planned, staged and documented. Book a free consultation.",
+    "title": "Network Design, Firewall & Security",
+    "description": "LAN, WAN, Wi-Fi, firewall, VPN, VLAN and WAN failover for offices and multi-site businesses. Planned, staged and documented. Book a free consultation.",
     "badge": "Network Design & Security",
     "h1": [
       "Networks and firewalls",
-      "planned properly"
+      "planned and secured"
     ],
-    "lede": "Wired and wireless networks, firewalls, VPN and links between sites, designed around your layout and team, built in stages and documented.",
+    "lede": "Wired and wireless networks, firewalls, VPN, WAN failover and links between sites, designed around your layout and team, built in stages and fully documented.",
     "h2": [
       "Secure networks for",
       "offices and branches"
@@ -154,33 +162,33 @@ export const servicePages: ServicePageData[] = [
     "cards": [
       {
         "icon": "Network",
-        "title": "LAN & WAN design",
-        "text": "Network architecture for offices and multiple sites, including links between them."
-      },
-      {
-        "icon": "Wifi",
-        "title": "Wi-Fi",
-        "text": "Coverage planning and controlled, secure wireless for staff and guests."
+        "title": "Network Architecture",
+        "text": "LAN and WAN design for offices and multi-site environments. Network documentation, structured cabling planning and infrastructure modernization."
       },
       {
         "icon": "Flame",
-        "title": "Firewall setup & review",
-        "text": "Firewalls chosen with you, configured, with the rules written down."
-      },
-      {
-        "icon": "Lock",
-        "title": "VPN & secure access",
-        "text": "Site-to-site and remote-access VPN for branches and remote staff."
+        "title": "Firewall Installation & Management",
+        "text": "pfSense, OPNsense, Fortinet and Sophos firewall installation, configuration and management. Firewall rules documented and reviewed regularly."
       },
       {
         "icon": "Workflow",
-        "title": "VLANs & segmentation",
-        "text": "Separating staff, guest, server and device traffic to limit the damage of any one problem."
+        "title": "VLAN & Network Segmentation",
+        "text": "Separating staff, guest, server, IoT and management traffic on logical networks to limit the impact of any one compromise or failure."
+      },
+      {
+        "icon": "Lock",
+        "title": "VPN & Secure Connectivity",
+        "text": "Site-to-site VPN for branch offices and remote-access VPN for staff working from home or on the road."
+      },
+      {
+        "icon": "Wifi",
+        "title": "WAN Failover & Optimization",
+        "text": "Dual-ISP and 4G/5G failover, WAN link balancing and optimization so your business keeps running when the primary internet line fails."
       },
       {
         "icon": "LineChart",
-        "title": "Monitoring",
-        "text": "Visibility into traffic and device health so problems are found early."
+        "title": "Network Monitoring & Traffic Analysis",
+        "text": "Zabbix monitoring for network devices, ntopng for traffic visibility, uptime monitoring and operational alerts for early detection of issues."
       }
     ],
     "open": [
@@ -199,15 +207,19 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "Which firewall should we choose?",
-        "a": "Fortinet or Sophos suit teams that want a vendor support contract and a polished console. pfSense or OPNsense suit hands-on teams that want flexibility without per-device licences. We help you pick on your requirements and budget."
+        "a": "Fortinet or Sophos suit teams that want a vendor support contract and a polished management console. pfSense or OPNsense suit teams that want flexibility without per-device licences. We recommend based on your requirements and budget."
+      },
+      {
+        "q": "Can you set up WAN failover so we stay online if our ISP fails?",
+        "a": "Yes. We configure dual-ISP or 4G failover on firewalls that support it. When the primary line drops, traffic shifts to the backup automatically, usually within seconds."
       },
       {
         "q": "Can you secure our branch offices and remote staff?",
-        "a": "Yes. We design site-to-site links and remote-access VPN, then document how each is configured."
+        "a": "Yes. We design site-to-site VPN links and remote-access VPN, then document how each connection is configured and what traffic it carries."
       },
       {
         "q": "Will the cutover disrupt work?",
-        "a": "We plan cutovers to avoid business-hours downtime and agree a rollback plan first."
+        "a": "We plan cutovers to avoid business-hours downtime and agree a rollback plan before any production change."
       }
     ],
     "related": [
@@ -224,7 +236,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/solutions/commercial"
       }
     ],
-    "cta": "Setting up a new office or replacing an ageing firewall? Let’s discuss your requirements."
+    "cta": "Setting up a new office, replacing an ageing firewall, or need WAN failover? Let’s discuss your requirements."
   },
   {
     "kind": "services",
@@ -233,49 +245,54 @@ export const servicePages: ServicePageData[] = [
     "key": "cybersecurity",
     "crumb": "Cybersecurity",
     "icon": "ShieldCheck",
-    "title": "Cybersecurity Solutions for Businesses",
-    "description": "Endpoint security, SIEM, access control, vulnerability assessment and data protection for startups and growing businesses in India. Start with a free call.",
+    "title": "Cybersecurity & Security Monitoring Services",
+    "description": "Wazuh SIEM, endpoint security, file integrity monitoring, vulnerability hardening and access control for growing businesses in India. Start with a free call.",
     "badge": "Cybersecurity",
     "h1": [
       "Security built in,",
       "not bolted on"
     ],
-    "lede": "Endpoint security, monitoring, access control and data protection that fit a small team’s budget and are honest about what they do and do not cover.",
+    "lede": "Endpoint security, Wazuh SIEM, file integrity monitoring, vulnerability hardening and access control — practical controls that reduce real risk and are honest about what they do and do not cover.",
     "h2": [
       "Practical security for",
       "growing businesses"
     ],
-    "sub": "We focus on the controls that reduce real risk first, and tell you plainly what is out of scope.",
+    "sub": "We focus on the controls that reduce real risk first, and tell you plainly what each one does and does not cover.",
     "cards": [
       {
         "icon": "Laptop",
-        "title": "Endpoint security",
-        "text": "Protection and management for laptops, desktops and servers."
+        "title": "Endpoint Security",
+        "text": "Endpoint protection, management and hardening for laptops, desktops and servers. Microsoft Defender configuration and device security baseline."
       },
       {
         "icon": "Eye",
-        "title": "SIEM & monitoring",
-        "text": "Centralised log monitoring and alerting with Wazuh, without the cost of larger SIEM platforms."
+        "title": "Wazuh SIEM Deployment",
+        "text": "Wazuh SIEM installation, configuration and tuning. Centralised log collection, security event correlation, alerting and dashboards across your environment."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "File Integrity Monitoring",
+        "text": "Detecting unauthorized changes to critical system files, configurations and audit logs — an early warning for intrusion attempts or insider activity."
       },
       {
         "icon": "KeyRound",
-        "title": "Access control",
-        "text": "Multi-factor sign-in, least-privilege access and sensible admin practices."
+        "title": "Access Control & Identity",
+        "text": "Multi-factor authentication, least-privilege access, privileged account controls and sensible admin practices across on-premises and cloud systems."
       },
       {
         "icon": "SearchCheck",
-        "title": "Vulnerability assessment",
-        "text": "Finding and prioritising weaknesses in your systems so fixes go to the right place first."
-      },
-      {
-        "icon": "Database",
-        "title": "Data protection",
-        "text": "Backups, encryption and access rules for the data that matters most."
+        "title": "Vulnerability Assessment & Hardening",
+        "text": "Identifying and prioritising weaknesses in your systems. CIS benchmark hardening, OS and application patching review, and security configuration improvements."
       },
       {
         "icon": "ClipboardList",
-        "title": "Policies & guidance",
-        "text": "Plain-language security practices your team can actually follow."
+        "title": "Security Event Investigation",
+        "text": "Review and triage of security events from your SIEM, endpoint tools or network devices. Investigation, response workflow documentation and after-action notes."
+      },
+      {
+        "icon": "Database",
+        "title": "Security Policies & Baseline",
+        "text": "Plain-language security policies, acceptable use guidelines and a documented security baseline your team can follow and audit against."
       }
     ],
     "open": [
@@ -292,11 +309,15 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "Do you guarantee we will not be breached?",
-        "a": "No. No one can. We reduce risk, improve visibility and help you respond, and we are clear about what each control does and does not cover."
+        "a": "No. No one can. We reduce risk, improve visibility and help you respond faster. We are clear about what each control does and does not cover."
+      },
+      {
+        "q": "What is File Integrity Monitoring and do we need it?",
+        "a": "FIM watches critical system files and configurations for unauthorized changes — a sign of intrusion, misconfiguration or insider activity. For teams running servers, it is a high-value, low-cost control. Wazuh includes FIM as part of its agent."
       },
       {
         "q": "Is Wazuh enough for a small business?",
-        "a": "For many small teams it is a strong, affordable start for visibility and alerting. It needs to be set up and tuned properly, which is where we help."
+        "a": "For many small teams it is a strong, affordable start for visibility and alerting. It needs to be set up and tuned properly to be useful, which is where we help."
       },
       {
         "q": "Do you hold security certifications?",
@@ -307,6 +328,10 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Network design",
         "to": "/services/network-design"
+      },
+      {
+        "label": "Wazuh for small businesses",
+        "to": "/blog-wazuh-security-smb"
       },
       {
         "label": "Security practices",
@@ -513,14 +538,14 @@ export const servicePages: ServicePageData[] = [
     "key": "managed-it",
     "crumb": "Managed IT Services",
     "icon": "Headset",
-    "title": "Managed IT Services & Support",
-    "description": "Remote support, AMC, monitoring, maintenance and IT consulting for startups and growing teams, with a first response within 24 business hours.",
+    "title": "Managed IT Services, Monitoring & Consulting",
+    "description": "IT assessment, remote support, Zabbix monitoring, AMC, maintenance and IT consulting for startups and growing teams. First response within 24 business hours.",
     "badge": "Managed IT Services",
     "h1": [
       "Ongoing IT support,",
       "without a full-time team"
     ],
-    "lede": "Remote support, annual maintenance, monitoring and IT consulting, so your team has someone to call and your systems stay healthy.",
+    "lede": "IT assessment, remote support, Zabbix monitoring, annual maintenance and IT consulting — so your team has someone to call and your systems are actively watched.",
     "h2": [
       "Support that keeps",
       "your business moving"
@@ -528,38 +553,44 @@ export const servicePages: ServicePageData[] = [
     "sub": "Support terms are agreed in writing: what is covered, how to reach us and how quickly we respond.",
     "cards": [
       {
+        "icon": "Search",
+        "title": "IT Infrastructure Assessment",
+        "text": "An audit of your current IT environment: what is working, what is a risk, what is undocumented and what to prioritize. The starting point for any engagement."
+      },
+      {
         "icon": "Headset",
-        "title": "Remote support",
-        "text": "Help for your team with everyday IT problems, by phone, email or remote session."
+        "title": "Remote Support",
+        "text": "Help for your team with everyday IT problems by phone, email or remote session, with response within agreed terms."
       },
       {
         "icon": "ScrollText",
-        "title": "AMC",
-        "text": "Annual maintenance contracts for your infrastructure, with scope and response terms agreed in writing."
+        "title": "Annual Maintenance",
+        "text": "Annual maintenance contracts with clearly agreed scope, covered systems, response times and what is included — no surprises."
       },
       {
-        "icon": "HeartPulse",
-        "title": "Monitoring",
-        "text": "Visibility into servers, network and security so issues are caught early."
+        "icon": "Activity",
+        "title": "Monitoring & Alerting",
+        "text": "Zabbix server and network monitoring, ntopng traffic analysis, uptime monitoring and operational alerts so issues are found before they cause outages."
       },
       {
         "icon": "RefreshCw",
-        "title": "Maintenance",
-        "text": "Patching, updates and backup checks on a regular schedule."
+        "title": "Patching & Maintenance",
+        "text": "Regular OS and application patching, backup verification and infrastructure health checks on a defined schedule."
       },
       {
         "icon": "Briefcase",
-        "title": "IT consulting",
-        "text": "A part-time IT head for planning, vendor choices and budgets."
+        "title": "IT Consulting & Migration Planning",
+        "text": "Technology planning, vendor evaluation, migration planning, security and configuration reviews. A part-time IT head for teams that do not need a full-time one."
       },
       {
         "icon": "Users",
-        "title": "Onboarding & offboarding",
-        "text": "Accounts, devices and access set up and removed properly as people join and leave."
+        "title": "Onboarding & Offboarding",
+        "text": "User accounts, device setup and access provisioning when people join, and clean removal of access when they leave."
       }
     ],
     "open": [
       "Zabbix",
+      "ntopng",
       "GLPI",
       "Wazuh"
     ],
@@ -571,15 +602,19 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "How fast do you respond?",
-        "a": "Support terms include a first response within 24 business hours. Exact hours, escalation and response targets are set out in your support agreement."
+        "a": "Support terms include a first response within 24 business hours. Exact hours, escalation paths and response targets are set out in your support agreement."
+      },
+      {
+        "q": "What does an IT infrastructure assessment cover?",
+        "a": "We review your servers, network, security posture, backup configuration, documentation and access management. We produce a written findings report with prioritized recommendations, which also serves as the starting point for any ongoing engagement."
       },
       {
         "q": "Can you act as our part-time IT head?",
-        "a": "Yes. Our retainer covers ongoing help and planning without hiring a full-time IT team."
+        "a": "Yes. Our retainer covers ongoing help, planning, vendor evaluation and security reviews without the cost of hiring a full-time IT team."
       },
       {
         "q": "What is covered under AMC?",
-        "a": "The scope is agreed in writing before you sign: which systems, what is included and how requests are handled."
+        "a": "The scope is agreed in writing before you sign: which systems are covered, what maintenance is included, response time targets and how requests are handled."
       }
     ],
     "related": [
@@ -596,7 +631,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/services"
       }
     ],
-    "cta": "Want someone reliable to look after your IT? Let’s talk about what you need covered."
+    "cta": "Want someone reliable to look after your IT and keep your systems actively monitored? Let’s talk about what you need covered."
   },
   {
     "kind": "solutions",
