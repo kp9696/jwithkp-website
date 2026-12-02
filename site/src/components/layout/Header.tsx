@@ -1,17 +1,34 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { Logo } from './Logo'
+import { MobileMenu } from './MobileMenu'
 import { Button } from '@/components/ui/button'
 import { ctaLink, mainNav } from '@/content/nav'
 import { cn } from '@/lib/utils'
 
-const MobileMenu = lazy(() => import('./MobileMenu').then((m) => ({ default: m.MobileMenu })))
-
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const navRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
-  useEffect(() => setOpen(false), [pathname])
+
+  useEffect(() => { setOpen(false); setOpenDropdown(null) }, [pathname])
+
+  // Close on Escape or pointer-down outside the nav
+  useEffect(() => {
+    if (!openDropdown) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenDropdown(null) }
+    const onPointer = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpenDropdown(null)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+    }
+  }, [openDropdown])
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn('rounded-md px-3 py-2 text-sm font-medium transition-colors', isActive ? 'text-cyan2' : 'text-slate-200 hover:text-white')
@@ -24,24 +41,42 @@ export function Header() {
       <div className="container flex h-16 items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+        <nav ref={navRef} aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {mainNav.map((item) =>
             item.children ? (
-              <div key={item.label} className="group relative">
-                <NavLink to={item.to} end={false} className={(s) => cn(linkClass(s), 'inline-flex items-center gap-1')}>
+              <div key={item.label} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={openDropdown === item.label}
+                  aria-haspopup="true"
+                  onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
+                  className={cn(
+                    'inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                    pathname.startsWith(item.to) ? 'text-cyan2' : 'text-slate-200 hover:text-white',
+                  )}
+                >
                   {item.label}
-                  <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
-                </NavLink>
-                <div className="invisible absolute left-1/2 top-full z-50 w-[28rem] -translate-x-1/2 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
-                    {item.children.map((c) => (
-                      <Link key={c.to} to={c.to} className="rounded-xl px-4 py-3 hover:bg-slate-50">
-                        <span className="block text-sm font-semibold text-navy">{c.label}</span>
-                        {c.description && <span className="mt-0.5 block text-xs text-slate-500">{c.description}</span>}
-                      </Link>
-                    ))}
+                  <ChevronDown
+                    className={cn('h-3.5 w-3.5 transition-transform', openDropdown === item.label && 'rotate-180')}
+                    aria-hidden="true"
+                  />
+                </button>
+                {openDropdown === item.label && (
+                  <div className="absolute left-1/2 top-full z-50 w-[28rem] -translate-x-1/2 pt-2">
+                    <div className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                      {item.children.map((c) => (
+                        <Link
+                          key={c.to}
+                          to={c.to}
+                          className="rounded-xl px-4 py-3 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-brand"
+                        >
+                          <span className="block text-sm font-semibold text-navy">{c.label}</span>
+                          {c.description && <span className="mt-0.5 block text-xs text-slate-500">{c.description}</span>}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             ) : (
               <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkClass}>
@@ -70,9 +105,7 @@ export function Header() {
         </div>
       </div>
 
-      <Suspense fallback={null}>
-        <MobileMenu open={open} />
-      </Suspense>
+      <MobileMenu open={open} />
     </header>
   )
 }
