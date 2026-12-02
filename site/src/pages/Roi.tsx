@@ -94,7 +94,7 @@ export default function Roi() {
         </div>
       </section>
 
-      <section className="section bg-slate-50">
+      <section id="how-we-calculate" className="section bg-slate-50">
         <div className="container grid gap-6 md:grid-cols-2">
           <Card><CardContent>
             <CardTitle>How we calculate it</CardTitle>
