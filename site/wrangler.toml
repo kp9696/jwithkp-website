@@ -15,6 +15,7 @@ migrations_dir = "migrations"
 SITE_ORIGIN = "https://www.jwithkp.com"
 NOTIFY_EMAIL = "info@jwithkp.com"
 FROM_EMAIL = "JwithKP Technology <enquiries@jwithkp.com>"
+VITE_TURNSTILE_SITE_KEY = "0x4AAAAAADGM7artg-8fLqGC"
 
 # Secrets (set with `wrangler pages secret put NAME`, never committed):
 #   TURNSTILE_SECRET  Cloudflare Turnstile secret key
