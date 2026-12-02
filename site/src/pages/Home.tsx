@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
 import { CtaBanner, FaqList, SectionHead } from '@/components/sections/common'
-import { challenges, ecosystem, homeFaq, homeServices, process, projectCategories, whoWeHelp, why } from '@/content/home'
+import { challenges, homeFaq, homeServices, whoWeHelp, why } from '@/content/home'
 
 const statusItems = [
   { label: 'Server Infrastructure', value: 'Normal', ok: true },
@@ -251,27 +251,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Process */}
-      <section className="section bg-slate-50">
-        <div className="container">
-          <SectionHead eyebrow="How we work" title="Six steps from" accent="assessment to support" />
-          <ol className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            {process.map((p, i) => (
-              <li key={p.title} className="relative text-center">
-                {i < process.length - 1 && (
-                  <span className="absolute left-[calc(50%+1.5rem)] top-6 hidden h-px w-[calc(100%-3rem)] bg-brand/20 lg:block" aria-hidden="true" />
-                )}
-                <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand bg-white text-lg font-bold text-brand">
-                  {i + 1}
-                </span>
-                <h3 className="text-base font-semibold">{p.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{p.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Open source vs commercial */}
       <section className="section bg-white">
         <div className="container">
@@ -305,53 +284,6 @@ export default function Home() {
               </Card>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Technology Ecosystem */}
-      <section className="section bg-slate-50">
-        <div className="container">
-          <SectionHead eyebrow="Technology ecosystem" title="Platforms we" accent="implement and support">
-            Grouped by category. <Link to="/technologies" className="font-semibold text-brand hover:underline">See the full technology overview</Link>.
-          </SectionHead>
-          <div className="grid gap-6 md:grid-cols-3">
-            {ecosystem.map((g) => (
-              <Card key={g.title}>
-                <CardContent>
-                  <CardTitle>{g.title}</CardTitle>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {g.items.map((i) => <li key={i} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-700">{i}</li>)}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section className="section bg-white">
-        <div className="container">
-          <SectionHead eyebrow="Projects" title="The kind of work" accent="we take on">
-            Project categories we deliver. Our projects page shows illustrative scenarios; verified client projects will be added as they are published with permission.
-          </SectionHead>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {projectCategories.map((p) => (
-              <Card key={p.title}>
-                <CardContent className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                    <Icon name={p.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="font-semibold text-navy">{p.title}</span>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <p className="mt-8 text-center">
-            <Button asChild variant="secondary">
-              <Link to="/projects">See projects <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </Button>
-          </p>
         </div>
       </section>
 
