@@ -12,8 +12,8 @@ export const site = {
   phone: '+91 79829 12207',
   phoneE164: '+917982912207',
   whatsapp: '917982912207',
-  city: 'Bangalore',
-  region: 'Karnataka',
+  city: 'Kanpur',
+  region: 'Uttar Pradesh',
   country: 'IN',
   address: '' as string, // add a real street address to include it in schema and the footer
   gstin: '' as string, // add a real GSTIN to show it in the footer

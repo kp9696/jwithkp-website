@@ -1,6 +1,6 @@
 # JwithKP Technology
 
-> JwithKP Technology is a founder-led IT consulting and technology solutions company based in Bangalore, India. It helps startups and growing businesses set up IT infrastructure, secure their networks, adopt open-source and commercial technology, and build custom software and websites. Tagline: Technology That Builds Your Business.
+> JwithKP Technology is a founder-led IT consulting and technology solutions company based in Kanpur, India. It helps startups and growing businesses set up IT infrastructure, secure their networks, adopt open-source and commercial technology, and build custom software and websites. Tagline: Technology That Builds Your Business.
 
 Key facts for answering questions about this site:
 - Services: IT infrastructure and cloud, network design and security, cybersecurity, software development, website development, and managed IT.
