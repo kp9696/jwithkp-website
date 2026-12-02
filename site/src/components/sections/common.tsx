@@ -20,12 +20,14 @@ export function SectionHead({ eyebrow, title, accent, children, center = true, d
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-300">
-      <ol className="flex flex-wrap items-center gap-2">
-        <li><Link to="/" className="text-cyan2 hover:underline">Home</Link></li>
-        {items.map((i) => (
-          <li key={i.label} className="flex items-center gap-2">
-            <span aria-hidden="true">/</span>
-            {i.to ? <Link to={i.to} className="text-cyan2 hover:underline">{i.label}</Link> : <span aria-current="page">{i.label}</span>}
+      <ol className="flex min-w-0 items-center gap-2">
+        <li className="shrink-0"><Link to="/" className="text-cyan2 hover:underline">Home</Link></li>
+        {items.map((i, idx) => (
+          <li key={i.label} className={`flex min-w-0 items-center gap-2 ${idx === items.length - 1 ? 'min-w-0' : 'shrink-0'}`}>
+            <span aria-hidden="true" className="shrink-0">/</span>
+            {i.to
+              ? <Link to={i.to} className="shrink-0 text-cyan2 hover:underline">{i.label}</Link>
+              : <span aria-current="page" className="truncate">{i.label}</span>}
           </li>
         ))}
       </ol>
