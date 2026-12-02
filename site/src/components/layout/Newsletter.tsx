@@ -1,9 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 
-const NEWSLETTER_ENDPOINT = 'https://formsubmit.co/ajax/info@jwithkp.com'
-
-/** Footer newsletter signup via FormSubmit (interim — not yet migrated to the Cloudflare function). */
 export function Newsletter() {
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
@@ -17,13 +14,13 @@ export function Newsletter() {
     if (Date.now() - loaded.current < 2500) return setState('fast')
     setState('sending')
     try {
-      const res = await fetch(NEWSLETTER_ENDPOINT, {
+      const res = await fetch('/api/newsletter', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, consent: 'yes', _subject: 'New Newsletter Subscription - JwithKP', _captcha: 'false', page: window.location.pathname }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, consent: 'yes', trap, elapsedMs: Date.now() - loaded.current }),
       })
-      const data = (await res.json().catch(() => ({}))) as { success?: boolean | string }
-      if (!res.ok || data.success === false || data.success === 'false') throw new Error('not accepted')
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean }
+      if (!res.ok || !data.ok) throw new Error('not accepted')
       setEmail('')
       setConsent(false)
       setState('ok')

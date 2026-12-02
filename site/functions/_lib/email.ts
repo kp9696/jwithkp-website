@@ -32,6 +32,18 @@ export function acknowledgement(env: Env, e: EnquiryInput, reference: string): M
   return { to: e.email, subject: `We received your enquiry (${reference})`, text, html }
 }
 
+export function newsletterConfirmation(env: Env, email: string): Mail {
+  const siteOrigin = (env.SITE_ORIGIN ?? 'https://www.jwithkp.com').replace(/\/+$/, '')
+  const logoUrl = `${siteOrigin}/images/jk-mark.webp`
+  const unsubEmail = env.NOTIFY_EMAIL ?? 'info@jwithkp.com'
+
+  const text = `Hello,\n\nYou are subscribed to the JwithKP Technology newsletter.\n\nYou will receive practical IT and security tips for founders and small teams, about once a month.\n\nTo unsubscribe at any time, reply to this email or write to ${unsubEmail}.\n\nJwithKP Technology\nTechnology That Builds Your Business.\nhttps://www.jwithkp.com`
+
+  const html = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family:Arial,sans-serif;color:#172B4D;max-width:560px;"><tr><td style="padding:20px 0;"><h2 style="margin:0 0 20px;color:#0B1428;font-size:21px;">You are subscribed.</h2><p style="margin:0 0 20px;line-height:1.6;">You will receive practical IT and security tips for founders and small teams, about once a month.</p><p style="margin:0 0 24px;line-height:1.6;">To unsubscribe at any time, reply to this email or write to <a href="mailto:${esc(unsubEmail)}" style="color:#2563eb;">${esc(unsubEmail)}</a>.</p><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle" style="padding-right:10px;"><img src="${esc(logoUrl)}" alt="JwithKP Technology" height="36" style="display:block;height:36px;width:auto;border:0;"></td><td valign="middle" style="font-size:14px;font-weight:bold;color:#172B4D;">JwithKP Technology</td></tr></table><p style="margin:8px 0 4px;font-size:13px;color:#64748b;">Technology That Builds Your Business.</p><p style="margin:0;font-size:13px;"><a href="https://www.jwithkp.com" style="color:#2563eb;text-decoration:underline;">www.jwithkp.com</a></p></td></tr></table>`
+
+  return { to: email, subject: 'You are subscribed to the JwithKP newsletter', text, html }
+}
+
 export function salesNotice(env: Env, e: EnquiryInput, reference: string): Mail {
   const service = SERVICE_LABELS[e.service] ?? e.service
   const admin = `${env.SITE_ORIGIN ?? 'https://www.jwithkp.com'}/admin`
