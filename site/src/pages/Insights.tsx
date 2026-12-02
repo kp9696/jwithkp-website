@@ -78,7 +78,7 @@ export default function Insights() {
                       )}
                     </div>
                     <CardTitle className="mt-3"><Link to={`/${c.slug}`} className="hover:underline">{c.title}</Link></CardTitle>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{c.excerpt}</p>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{c.excerpt}</p>
                     <Link to={`/${c.slug}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                       Read article<span className="sr-only"> {c.title}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
