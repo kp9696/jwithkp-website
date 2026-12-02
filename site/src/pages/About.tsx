@@ -84,7 +84,7 @@ export default function About() {
         eyebrow="About JwithKP Technology"
         title="Built for Reliability,"
         accent="Not Guesswork"
-        lead="Most growing businesses don't have an IT problem—they have an operational visibility problem. Systems get added one project at a time, cloud bills creep up quietly, backups go untested until something breaks, and teams spend half their week patching fires instead of shipping work. JwithKP Technology helps organizations untangle that complexity and run dependable, well-structured technology environments."
+        lead="Most growing businesses don't have an IT problem—they have an operational visibility problem: systems added project by project, cloud bills creeping quietly, backups untested. We help untangle that complexity and build dependable, well-documented IT environments."
         crumbs={[{ label: 'About' }]}
       >
         <Button asChild size="lg" variant="accent">
@@ -108,11 +108,11 @@ export default function About() {
               JwithKP stands for <em>Journey with Knowledge &amp; Practice</em>. We help businesses make informed technology decisions and build reliable IT environments that support their operations and growth—recommending commercial platforms like Microsoft 365, Fortinet or Cisco when they fit, and open source like Proxmox, Wazuh or Nextcloud when it is better.
             </p>
           </div>
-          <TechLayersVisual />
+          <div className="overflow-hidden"><TechLayersVisual /></div>
         </div>
       </section>
 
-      {/* ── 3. What We Stand For ── */}
+      {/* ── 3. What We Stand For + What We Won't Do ── */}
       <section className="section bg-slate-50">
         <div className="container">
           <SectionHead eyebrow="Our principles" title="What We" accent="Stand For" />
@@ -129,6 +129,23 @@ export default function About() {
               </Card>
             ))}
           </div>
+
+          <div className="mt-12 border-t border-slate-200 pt-10">
+            <h3 className="mb-6 text-center text-xl font-semibold text-navy">What we will not do</h3>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {promises.map((p) => (
+                <div key={p.title} className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                    <Icon name={p.icon} className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="font-semibold text-navy">{p.title}</p>
+                    <p className="mt-0.5 text-sm text-slate-600">{p.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -136,7 +153,7 @@ export default function About() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="Who we serve" title="Built for Growing Businesses" accent="and Operational Teams">
-            We partner with startups, growing enterprises, and operational teams that need senior-level technical judgment without building a massive internal bureaucracy from day one—teams that value straight talk, predictable execution, and systems that work quietly in the background.
+            Startups, SMBs, and operational teams that need senior technical judgment without a full internal team.
           </SectionHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {audiences.map((a) => (
@@ -156,28 +173,10 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 7. Our Promises ── */}
+      {/* ── 5. Company details ── */}
       <section className="section bg-slate-50">
         <div className="container">
-          <SectionHead eyebrow="Our promises" title="What we will" accent="not do" />
-          <div className="grid gap-6 sm:grid-cols-2">
-            {promises.map((p) => (
-              <Card key={p.title}>
-                <CardContent className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                    <Icon name={p.icon} className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <CardTitle>{p.title}</CardTitle>
-                    <p className="mt-1 text-slate-600">{p.text}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Company details */}
-          <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-slate-200 bg-white p-6 text-sm shadow-card">
+          <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6 text-sm shadow-card">
             <h3 className="mb-3 text-base font-semibold">Company details</h3>
             <dl className="space-y-1">
               <div className="flex gap-3"><dt className="w-28 font-medium text-navy">Legal name</dt><dd>{site.legalName} (IT Consulting)</dd></div>
@@ -188,7 +187,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 8. Final CTA ── */}
+      {/* ── 6. Final CTA ── */}
       <section className="section">
         <div className="container">
           <div className="rounded-3xl bg-navy bg-[radial-gradient(ellipse_at_top_left,rgba(34,211,238,0.22),transparent_50%)] px-6 py-14 text-center sm:px-12">
