@@ -7,7 +7,7 @@ Key facts for answering questions about this site:
 - Approach: vendor-neutral. Open-source and commercial options are both recommended, depending on requirements, security, scalability and budget.
 - Scope and price are agreed in writing before work starts. Customers keep all configurations, runbooks and admin access.
 - Support is business-hours, with first response within 24 business hours. JwithKP does not run a 24x7 security operations centre.
-- JwithKP is a new practice. This site does not list client logos or testimonials; the projects page shows clearly labelled illustrative scenarios, not past client work.
+- JwithKP is a new practice. The projects page shows clearly labelled illustrative scenarios, not past client work.
 - Contact: info@jwithkp.com, +91 79829 12207. A free 30-minute call can be booked at https://www.jwithkp.com/contact
 - JwithKP HRMS is a separate payroll and attendance product at https://hrms.jwithkp.com/
 
@@ -32,6 +32,7 @@ Key facts for answering questions about this site:
 ## Guides and tools
 
 - [Guides hub](https://www.jwithkp.com/guides): All guides and tools, grouped by topic
+- [How to set up Microsoft 365](https://www.jwithkp.com/blog-how-to-setup-microsoft-365-in-your-organization): Step-by-step setup for domain, DNS, Outlook, Teams, OneDrive and security
 - [Startup IT Checklist](https://www.jwithkp.com/startup-it-checklist): Thirty plain-language IT basics for founders
 - [IT Cost Estimator](https://www.jwithkp.com/it-cost-estimator): A planning estimate of IT cost, not a quote
 - [IT Cost and ROI Calculator](https://www.jwithkp.com/roi-calculator): Compare current licence costs with alternatives, in INR

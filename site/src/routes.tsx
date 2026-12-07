@@ -39,7 +39,7 @@ const base: RouteDef[] = [
     lastmod: lm('/'),
   },
   {
-    meta: { path: '/about', title: 'About JwithKP Technology | Your Trusted IT Partner', description: 'Learn how JwithKP Technology helps businesses build reliable IT infrastructure, manage cloud environments, strengthen security and develop practical technology solutions.', breadcrumbs: [{ name: 'About', path: '/about' }] },
+    meta: { path: '/about', title: 'About JwithKP Technology | Your Trusted IT Partner', description: 'Learn how JwithKP Technology helps businesses build reliable IT infrastructure, manage cloud environments, strengthen security and build custom software.', breadcrumbs: [{ name: 'About', path: '/about' }] },
     element: <About />,
     lastmod: lm('/about'),
   },
