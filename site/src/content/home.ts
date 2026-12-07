@@ -1,5 +1,6 @@
 export const homeServices = [
   { icon: 'Server', title: 'IT Infrastructure', text: 'Server setup, Windows Server, Linux, Active Directory, DNS and DHCP.', to: '/services/it-infrastructure' },
+  { icon: 'Cloud', title: 'Cloud & Microsoft 365', text: 'Microsoft Azure, Microsoft 365, Google Workspace, business email, cloud migration and cloud infrastructure management.', to: '/solutions/commercial' },
   { icon: 'Cloud', title: 'Cloud & Virtualization', text: 'Azure, AWS and Proxmox — cloud migration, hybrid infrastructure and VM management.', to: '/services/it-infrastructure' },
   { icon: 'Network', title: 'Network & Firewall', text: 'pfSense, Fortinet, VLAN segmentation, VPN and WAN failover.', to: '/services/network-design' },
   { icon: 'ShieldCheck', title: 'Cybersecurity', text: 'Wazuh SIEM, security monitoring, hardening, file integrity and endpoint protection.', to: '/services/cybersecurity' },

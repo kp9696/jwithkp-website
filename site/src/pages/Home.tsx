@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { trackCtaClick } from '@/lib/analytics'
+import { ArrowRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
 import { FaqList, SectionHead } from '@/components/sections/common'
+import { TechnologyEcosystemAnimation } from '@/components/sections/TechnologyEcosystemAnimation'
 import { challenges, homeFaq, homeServices, whoWeHelp, why } from '@/content/home'
 
 const featuredServices = homeServices.filter(({ title }) =>
-  ['IT Infrastructure', 'Network & Firewall', 'Cybersecurity', 'Software Development'].includes(title),
+  ['IT Infrastructure', 'Cloud & Microsoft 365', 'Network & Firewall', 'Cybersecurity', 'Software Development'].includes(title),
 )
 
 const featuredChallenges = challenges.filter(({ title }) =>
@@ -23,82 +25,6 @@ const featuredAudiences = whoWeHelp.filter(({ title }) =>
 const featuredWhy = why.filter(({ title }) =>
   ['One Technology Partner', 'Practical Cost Planning', 'Security Built In', 'Fully Documented'].includes(title),
 )
-
-const statusItems = [
-  { label: 'Server Infrastructure', value: 'Normal', ok: true },
-  { label: 'Network & Firewall', value: 'Protected', ok: true },
-  { label: 'Security Monitoring', value: 'Active', ok: true },
-  { label: 'Backup & Recovery', value: 'Completed', ok: true },
-  { label: 'Microsoft 365', value: '28 users', ok: true },
-]
-
-const recentActivity = [
-  'Zabbix alert resolved',
-  'Nightly backup complete',
-  'M365 user onboarded',
-]
-
-function HeroDashboard() {
-  const rm = useReducedMotion()
-  return (
-    <div className="relative">
-      <motion.div
-        initial={{ opacity: 0, y: rm ? 0 : 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={rm ? { duration: 0.15 } : { delay: 0.35, duration: 0.6, ease: 'easeOut' }}
-        className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
-      >
-        <div className="mb-5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
-            </span>
-            <span className="text-sm font-semibold text-white">System Status</span>
-          </div>
-          <span className="text-xs italic text-slate-400">Illustrative</span>
-        </div>
-
-        <ul className="space-y-3">
-          {statusItems.map((s) => (
-            <li key={s.label} className="flex items-center gap-3">
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${s.ok ? 'bg-green-400' : 'bg-orange-400'}`} />
-              <span className="flex-1 text-xs text-slate-300">{s.label}</span>
-              <span className={`text-xs font-medium ${s.ok ? 'text-green-400' : 'text-orange-400'}`}>{s.value}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5 border-t border-white/10 pt-4">
-          <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Infrastructure Health</span>
-            <span className="font-medium text-slate-200">94%</span>
-          </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-[94%] rounded-full bg-brand" />
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, x: rm ? 0 : 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={rm ? { duration: 0.15 } : { delay: 0.6, duration: 0.5, ease: 'easeOut' }}
-        className="absolute -bottom-10 right-0 w-52 rounded-xl border border-white/10 bg-navy/95 p-4 shadow-xl backdrop-blur-sm"
-      >
-        <p className="mb-2.5 text-xs font-semibold text-slate-300">Recent Activity</p>
-        <ul className="space-y-2">
-          {recentActivity.map((item) => (
-            <li key={item} className="flex items-center gap-2 text-xs text-slate-400">
-              <CheckCircle2 className="h-3 w-3 shrink-0 text-green-400" aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </motion.div>
-    </div>
-  )
-}
 
 export default function Home() {
   const rm = useReducedMotion()
@@ -119,17 +45,17 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/services">Explore Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </Button>
               <Button asChild size="lg" variant="onDark">
-                <Link to="/contact">Let's Talk IT</Link>
+                <Link to="/contact" onClick={() => trackCtaClick('hero', "Let's Talk IT")}>Let's Talk IT</Link>
               </Button>
             </div>
             <p className="mt-4 text-sm text-slate-400">Free consultation · No obligation · Scope and price agreed in writing</p>
           </div>
 
-          <div className="hidden pb-12 lg:block">
-            <HeroDashboard />
+          <div>
+            <TechnologyEcosystemAnimation />
           </div>
         </div>
       </section>
@@ -138,14 +64,16 @@ export default function Home() {
       <div className="border-b border-slate-100 bg-white py-6">
         <div className="container">
           <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">Worked with</p>
-          <div className="flex flex-wrap items-center justify-center gap-10">
-            <div className="flex flex-col items-center gap-1.5 text-center">
-              <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-              <span className="text-xs text-slate-500">Website development, Microsoft 365 &amp; business email setup</span>
+          <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
+            <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
+              <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+              <p className="text-xs font-semibold text-navy">Zhivo Consulting</p>
+              <span className="text-xs text-slate-600">Website development, Microsoft 365 &amp; business email setup</span>
             </div>
-            <div className="flex flex-col items-center gap-1.5 text-center">
-              <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-              <span className="text-xs text-slate-500">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
+            <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
+              <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+              <p className="text-xs font-semibold text-navy">ZeroBS Products</p>
+              <span className="text-xs text-slate-600">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
             </div>
           </div>
           <p className="mt-4 text-center text-xs">
@@ -162,7 +90,7 @@ export default function Home() {
           <SectionHead eyebrow="Services" title="Complete IT solutions" accent="for your business">
             From setting up your first server to deploying enterprise security monitoring — we provide the technology services your business needs to run reliably.
           </SectionHead>
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
             {featuredServices.map((s) => (
               <motion.div key={s.title} whileHover={rm ? {} : { y: -4 }} transition={{ duration: 0.15 }}>
                 <Card className="h-full">
@@ -180,6 +108,12 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Facing any of these IT challenges?{' '}
+            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
           <p className="mt-8 text-center">
             <Button asChild variant="secondary">
               <Link to="/services">View all services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -218,6 +152,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Facing any of these IT challenges?{' '}
+            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
           <div className="mt-10 border-t border-slate-100 pt-8">
             <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Who we help</p>
             <div className="flex flex-wrap gap-2">
@@ -240,7 +180,7 @@ export default function Home() {
       <section className="section bg-navy text-slate-300">
         <div className="container">
           <SectionHead dark eyebrow="Why JwithKP Technology" title="Technology should solve business problems," accent="not create new ones" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
             {featuredWhy.map((w) => (
               <div key={w.title} className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan2/15 text-cyan2 sm:mb-4 sm:h-11 sm:w-11">
@@ -251,6 +191,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Facing any of these IT challenges?{' '}
+            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -263,7 +209,7 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-2">
             {[
               { icon: 'GitMerge', title: 'Open-source solutions', sub: 'Flexible & cost-effective', items: ['Proxmox VE', 'pfSense / OPNsense', 'Zabbix', 'Wazuh', 'Nextcloud', 'GLPI'], note: 'Licensing and support costs depend on the selected product and deployment.', to: '/solutions/open-source', cta: 'Explore open-source solutions' },
-              { icon: 'Building2', title: 'Commercial solutions', sub: 'Enterprise support', items: ['Microsoft Azure', 'Microsoft 365', 'VMware', 'Fortinet', 'Sophos', 'Cisco'], note: 'Licensed platforms with vendor support and enterprise capabilities.', to: '/solutions/commercial', cta: 'Explore commercial solutions' },
+              { icon: 'Building2', title: 'Commercial solutions', sub: 'Enterprise support', items: ['Microsoft Azure', 'Microsoft 365', 'Google Workspace', 'VMware', 'Fortinet', 'Sophos', 'Cisco'], note: 'Licensed platforms with vendor support and enterprise capabilities.', to: '/solutions/commercial', cta: 'Explore commercial solutions' },
             ].map((c) => (
               <Card key={c.title}>
                 <CardContent>
@@ -287,6 +233,12 @@ export default function Home() {
               </Card>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Facing any of these IT challenges?{' '}
+            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -297,6 +249,12 @@ export default function Home() {
             Short, honest answers. If yours is not here, ask on a free call.
           </SectionHead>
           <FaqList items={homeFaq} />
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Still have questions?{' '}
+            <Link to="/contact" onClick={() => trackCtaClick('faq', "Let's talk IT")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+              Let&apos;s talk IT <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -308,10 +266,10 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">
-              <Link to="/contact">Let&apos;s Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/contact" onClick={() => trackCtaClick('bottom_cta', "Let's Talk IT")}>Let&apos;s Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
             <Button asChild size="lg" variant="onDark">
-              <Link to="/it-cost-estimator">Estimate IT cost</Link>
+              <Link to="/it-cost-estimator" onClick={() => trackCtaClick('bottom_cta', 'Estimate IT cost')}>Estimate IT cost</Link>
             </Button>
           </div>
         </div>

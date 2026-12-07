@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { FormField, formFieldClass } from '@/components/ui/form-field'
 import { Turnstile } from '@/components/Turnstile'
 import { type EnquiryInput } from '@/lib/enquiry'
-import { pushEvent } from '@/lib/analytics'
+import { pushEvent, trackGenerateLead } from '@/lib/analytics'
 import { useEnquiryForm } from '@/lib/useEnquiryForm'
 import { site } from '@/content/site'
 
@@ -36,6 +36,7 @@ export default function Assessment() {
   const [area, setArea] = useState('')
   const form = useEnquiryForm(empty, () => {
     pushEvent({ event: 'it_assessment_submitted', form_type: 'assessment', page_path: window.location.pathname, submission_status: 'success' })
+    trackGenerateLead('it_assessment')
   })
 
   async function onSubmit(e: FormEvent) {

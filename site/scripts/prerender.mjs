@@ -14,8 +14,9 @@ const fileFor = (p) => (p === '/' ? 'index.html' : `${p.replace(/^\//, '')}.html
 let count = 0
 for (const r of [...routes, admin, notFound]) {
   const appHtml = await render(r.meta.path)
+  const heroPreload = r.meta.path === '/' ? '\n  <link rel="preload" as="image" href="/images/ecosystem-bg.webp" />' : ''
   const html = template
-    .replace('<!--head-tags-->', () => headTags(r.meta))
+    .replace('<!--head-tags-->', () => headTags(r.meta) + heroPreload)
     .replace('<!--app-html-->', () => appHtml)
   const out = path.join(dist, fileFor(r.meta.path))
   fs.mkdirSync(path.dirname(out), { recursive: true })

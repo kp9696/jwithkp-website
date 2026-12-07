@@ -5,6 +5,7 @@ import { Newsletter } from './Newsletter'
 import { COOKIE_SETTINGS_EVENT } from '@/components/Analytics'
 import { serviceLinks, solutionLinks } from '@/content/nav'
 import { site } from '@/content/site'
+import { trackContactClick } from '@/lib/analytics'
 
 const resources = [
   { label: 'IT Assessment', to: '/it-assessment' },
@@ -48,14 +49,14 @@ export function Footer() {
             <strong className="text-white">{site.tagline}</strong> IT consulting, infrastructure, cybersecurity and software development for startups and growing businesses in India.
           </p>
           <ul className="mt-5 space-y-2 text-sm">
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-cyan2" aria-hidden="true" /><a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-cyan2" aria-hidden="true" /><a className="hover:text-white" href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-cyan2" aria-hidden="true" /><a className="hover:text-white" href={`mailto:${site.email}`} onClick={() => trackContactClick('email', 'footer')}>{site.email}</a></li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-cyan2" aria-hidden="true" /><a className="hover:text-white" href={`tel:${site.phoneE164}`} onClick={() => trackContactClick('phone', 'footer')}>{site.phone}</a></li>
             <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-cyan2" aria-hidden="true" /><span>{site.address || `${site.city}, ${site.region}`}</span></li>
           </ul>
           <div className="mt-5 flex items-center gap-4 text-sm">
             <a className="hover:text-white" href={site.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="hover:text-white" href={site.social.x} target="_blank" rel="noopener noreferrer">X</a>
-            <a className="inline-flex items-center gap-1 hover:text-white" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <a className="inline-flex items-center gap-1 hover:text-white" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick('whatsapp', 'footer')}>
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
             </a>
           </div>

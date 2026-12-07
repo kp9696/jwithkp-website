@@ -135,6 +135,14 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Commercial solutions",
         "to": "/solutions/commercial"
+      },
+      {
+        "label": "VMware to Proxmox Guide",
+        "to": "/blog-proxmox-vmware-alternative"
+      },
+      {
+        "label": "IT ROI Calculator",
+        "to": "/roi-calculator"
       }
     ],
     "cta": "Planning a new office, a migration or a cloud move? Tell us what you need and we will tell you what to do first."
@@ -234,6 +242,14 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Commercial solutions",
         "to": "/solutions/commercial"
+      },
+      {
+        "label": "ntopng Network Monitoring",
+        "to": "/blog-ntopng-network-monitoring"
+      },
+      {
+        "label": "Request an IT Assessment",
+        "to": "/it-assessment"
       }
     ],
     "cta": "Setting up a new office, replacing an ageing firewall, or need WAN failover? Let’s discuss your requirements."
@@ -340,6 +356,10 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Open-source solutions",
         "to": "/solutions/open-source"
+      },
+      {
+        "label": "Cybersecurity Best Practices 2026",
+        "to": "/blog-cybersecurity-best-practices-2026"
       }
     ],
     "cta": "Want to know where your biggest security gaps are? Let’s start with a conversation."
@@ -436,6 +456,18 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Managed IT",
         "to": "/services/managed-it"
+      },
+      {
+        "label": "ZeroBS Products Case Study",
+        "to": "/projects"
+      },
+      {
+        "label": "JWithKP HRMS Pricing",
+        "to": "/blog-jwithkp-hrms-pricing"
+      },
+      {
+        "label": "Top 15 HRMS Features",
+        "to": "/blog-top-15-hrms-features"
       }
     ],
     "cta": "Planning a custom application or replacing spreadsheets with a proper tool? Let’s discuss your requirements."
@@ -633,6 +665,14 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Services overview",
         "to": "/services"
+      },
+      {
+        "label": "Startup IT Checklist",
+        "to": "/startup-it-checklist"
+      },
+      {
+        "label": "IT Cost Estimator",
+        "to": "/it-cost-estimator"
       }
     ],
     "cta": "Want someone reliable to look after your IT and keep your systems actively monitored? Let’s talk about what you need covered."
@@ -809,6 +849,18 @@ export const servicePages: ServicePageData[] = [
       {
         "label": "Network design",
         "to": "/services/network-design"
+      },
+      {
+        "label": "Microsoft 365 vs Google Workspace",
+        "to": "/blog-microsoft-365-vs-google-workspace"
+      },
+      {
+        "label": "How to Setup Microsoft 365",
+        "to": "/blog-how-to-setup-microsoft-365-in-your-organization"
+      },
+      {
+        "label": "Request an IT Assessment",
+        "to": "/it-assessment"
       }
     ],
     "cta": "Comparing platforms or planning a purchase? We will help you choose on facts."

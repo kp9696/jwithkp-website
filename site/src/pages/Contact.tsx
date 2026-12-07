@@ -7,7 +7,7 @@ import { FormField, formFieldClass } from '@/components/ui/form-field'
 import { PageHero } from '@/components/sections/common'
 import { Turnstile } from '@/components/Turnstile'
 import { budgetOptions, serviceOptions, type EnquiryInput } from '@/lib/enquiry'
-import { pushEvent } from '@/lib/analytics'
+import { pushEvent, trackGenerateLead } from '@/lib/analytics'
 import { useEnquiryForm } from '@/lib/useEnquiryForm'
 import { site } from '@/content/site'
 
@@ -16,6 +16,7 @@ const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', servi
 export default function Contact() {
   const form = useEnquiryForm(empty, (payload) => {
     pushEvent({ event: 'enquiry_submitted', service: payload.service, form_type: 'contact', page_path: window.location.pathname, submission_status: 'success' })
+    trackGenerateLead('contact_form')
   })
 
   // Prefill service from URL: /contact?service=cloud or /contact?intent=call
