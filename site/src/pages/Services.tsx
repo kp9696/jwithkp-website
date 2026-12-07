@@ -24,7 +24,7 @@ export default function Services() {
       />
       <section className="section bg-slate-50">
         <div className="container">
-          <SectionHead eyebrow="Core services" title="Eight ways we" accent="help">Each service has its own page with what we deliver, the tools we use and common questions.</SectionHead>
+          <SectionHead eyebrow="Core services" title="Nine ways we" accent="help">Each service has its own page with what we deliver, the tools we use and common questions.</SectionHead>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeServices.map((s) => (
               <Card key={s.title}>
