@@ -1,8 +1,45 @@
-// @ts-nocheck
-// Pricing engine of the IT cost estimator, carried over unchanged from the previous site's js/estimator.js
+// Pricing engine of the IT cost estimator, carried over from the previous site's js/estimator.js
 // so the numbers stay identical. Every price comes from DATA (vendor list prices read on DATA.asOf).
 // To refresh: re-read each vendor page listed in DATA.prices, update the amounts and DATA.asOf, and the FX rate.
-  let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft-365-plans-and-pricing';
+
+export interface PriceItem {
+  vendor: string
+  plan: string
+  amount: number
+  cur: 'INR' | 'USD'
+  unit: string
+  note: string
+  url: string
+}
+
+export type BandKey = 'just-me' | '2-10' | '11-25' | '26-50' | '51-200' | '200+'
+
+export interface EstimatorInput {
+  size: BandKey | string
+  apps: boolean
+  copilot?: boolean
+  security: 'essential' | 'standard' | 'strong' | string
+  hosting?: 'own' | 'cloud' | string
+  work?: 'remote' | 'office' | 'hybrid' | string
+}
+
+export interface EstimateRow {
+  label: string
+  ent: string
+  os: string
+  basis: string
+}
+
+export interface EstimateResult {
+  band: readonly [number, number, string]
+  rows: EstimateRow[]
+  ent: { lo: number; hi: number }
+  os: { lo: number; hi: number }
+  unpriced: string[]
+  entIncomplete: boolean
+}
+
+let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft-365-plans-and-pricing';
 
   let DATA = {
     asOf: '2026-10-15',
@@ -33,7 +70,7 @@
   };
 
   // People per team-size band (min, max). "200+" is modelled as 200-300.
-  let BANDS = {
+  let BANDS: Record<BandKey, readonly [number, number, string]> = {
     'just-me': [1, 1, 'Just me'],
     '2-10': [2, 10, '2–10 people'],
     '11-25': [11, 25, '11–25 people'],
@@ -42,22 +79,21 @@
     '200+': [200, 300, '200+ people (modelled as 200–300)']
   };
 
-  function inr(p) { return p.cur === 'USD' ? p.amount * DATA.fx.usdInr : p.amount; }
-  function money(n) { return '₹' + (Math.round(n / 10) * 10).toLocaleString('en-IN'); }
-  function range(lo, hi) { return Math.round(lo) === Math.round(hi) ? money(lo) : money(lo) + ' – ' + money(hi); }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function inr(p: { cur: string; amount: number }): number { return p.cur === 'USD' ? p.amount * DATA.fx.usdInr : p.amount; }
+  function money(n: number): string { return '₹' + (Math.round(n / 10) * 10).toLocaleString('en-IN'); }
+  function range(lo: number, hi: number): string { return Math.round(lo) === Math.round(hi) ? money(lo) : money(lo) + ' – ' + money(hi); }
 
-  function compute(input) {
-    let b = BANDS[input.size] || BANDS['2-10'];
+  function compute(input: EstimatorInput): EstimateResult {
+    let b = BANDS[input.size as BandKey] || BANDS['2-10'];
     let min = b[0], max = b[1], P = DATA.prices;
-    let rows = [], unpriced = [];
+    let rows: EstimateRow[] = [], unpriced: string[] = [];
     let ent = { lo: 0, hi: 0 }, os = { lo: 0, hi: 0 };
     let devices = input.security !== 'essential';
     let def = inr(P.defender);
 
     // 1. Business email and office apps: the same in both columns, because we
     // would not self-host email for a team of this size.
-    let eLo, eHi, eBasis, std, prm;
+    let eLo: number, eHi: number, eBasis: string, std = 0, prm: number;
     if (input.apps) {
       // Business Standard is the base plan. Premium only enters through the
       // device-security row below, so Defender is never counted on top of it.
@@ -95,7 +131,7 @@
 
     // 4. Security monitoring (strong)
     if (input.security === 'strong') {
-      let osCost = null, osText;
+      let osCost: number | null = null, osText: string;
       if (input.hosting === 'own') {
         osCost = 0; osText = money(0) + ' rent';
       } else if (max <= 25) {
@@ -128,7 +164,7 @@
     return { band: b, rows: rows, ent: ent, os: os, unpriced: unpriced, entIncomplete: input.security === 'strong' };
   }
 
-  function verdict(r) {
+  function verdict(r: EstimateResult): string {
     let text;
     if (r.os.hi < r.ent.lo) text = 'On the lines priced here, the open-source option costs less every month in licences and hosting.';
     else if (r.os.lo > r.ent.hi) text = 'On the lines priced here, the open-source option costs more every month, mainly because hosting a monitoring server in the cloud costs more than per-user licences for a team this size.';

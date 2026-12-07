@@ -30,7 +30,7 @@ const values = [
 const promises = [
   { icon: 'Lock', title: 'No lock-in', text: 'You keep every configuration, runbook and admin access. Credentials are handed over securely at the end of the project.' },
   { icon: 'Scale', title: 'No unnecessary tools', text: 'We only recommend what your stage and budget need. If a free or cheaper option does the job, we say so.' },
-  { icon: 'Info', title: 'No borrowed proof', text: 'We have no client logos or testimonials to show yet, so we show none. Our example scenarios are clearly labelled as illustrations, not past results.' },
+  { icon: 'Info', title: 'No borrowed proof', text: 'We never invent logos or testimonials. Our example scenarios are clearly labelled as illustrations, not past results.' },
   { icon: 'Headset', title: 'No overpromising', text: 'We do not promise that nothing will ever go wrong, and we do not run a 24x7 security operations centre. We write what we can do into your agreement.' },
 ]
 

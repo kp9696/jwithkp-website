@@ -9,12 +9,6 @@ export const homeServices = [
   { icon: 'Headset', title: 'Managed IT & Monitoring', text: 'Zabbix monitoring, infrastructure management, IT support and ongoing consulting.', to: '/services/managed-it' },
 ]
 
-export const pillars = [
-  { icon: 'Server', title: 'Infrastructure', text: 'Build & manage', to: '/services/it-infrastructure' },
-  { icon: 'ShieldCheck', title: 'Security', text: 'Protect & monitor', to: '/services/cybersecurity' },
-  { icon: 'Terminal', title: 'Development', text: 'Design & innovate', to: '/services/software-development' },
-]
-
 export const why = [
   { icon: 'Handshake', title: 'One Technology Partner', text: 'Infrastructure, networking, security and software from one team — no gaps between providers.' },
   { icon: 'Wallet', title: 'Practical Cost Planning', text: 'Open-source or commercial — recommended based on what you need, not what is fashionable.' },
@@ -40,30 +34,6 @@ export const challenges = [
   { icon: 'TrendingUp', title: 'Rising cloud costs', text: 'Cloud spend growing without a clear picture of what is running and whether it is sized correctly.' },
   { icon: 'HardDrive', title: 'Backup uncertainty', text: 'Backups that have never been restore-tested — the difference between recovery and permanent data loss.' },
   { icon: 'Clock', title: 'IT support gaps', text: 'Support that is hard to reach, slow to respond or limited to break-fix without any proactive oversight.' },
-]
-
-export const ecosystem = [
-  { title: 'Infrastructure & Cloud', items: ['Microsoft Azure', 'AWS', 'Linux', 'Windows Server', 'Proxmox', 'VMware', 'Hyper-V'] },
-  { title: 'Networking & Security', items: ['Fortinet', 'Sophos', 'Cisco', 'Aruba', 'Omada', 'pfSense', 'Wazuh'] },
-  { title: 'Development & Web', items: ['React', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Cloudflare', 'WordPress'] },
-]
-
-export const process = [
-  { title: 'Assess', text: 'We understand your current state, business goals and IT requirements.' },
-  { title: 'Plan', text: 'We recommend the right technology, architecture and implementation approach.' },
-  { title: 'Implement', text: 'We configure, deploy and migrate your infrastructure or application.' },
-  { title: 'Secure', text: 'We harden configuration, enforce access controls and test backup recovery.' },
-  { title: 'Monitor', text: 'We set up monitoring and alerting so issues are caught before they cause outages.' },
-  { title: 'Support', text: 'We provide ongoing support and help your business adapt and scale.' },
-]
-
-export const projectCategories = [
-  { icon: 'Network', title: 'Network infrastructure deployment' },
-  { icon: 'Flame', title: 'Firewall and VPN implementation' },
-  { icon: 'Server', title: 'Open-source server deployment' },
-  { icon: 'Globe', title: 'Business website development' },
-  { icon: 'UserCog', title: 'ERP and HRMS development' },
-  { icon: 'ShieldCheck', title: 'Monitoring and cybersecurity implementation' },
 ]
 
 export const homeFaq = [

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Calculator } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
@@ -66,6 +66,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function CtaBanner({ text = "Whether you need IT infrastructure support, cloud migration, network security, server deployment, Microsoft 365 management, or a new business application, let’s discuss your requirements." }: { text?: string }) {
+  const { pathname } = useLocation()
   return (
     <section className="section">
       <div className="container">
@@ -76,9 +77,11 @@ export function CtaBanner({ text = "Whether you need IT infrastructure support, 
             <Button asChild size="lg" variant="accent">
               <Link to={ctaLink}>Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
-            <Button asChild size="lg" variant="onDark">
-              <Link to="/it-cost-estimator"><Calculator className="h-4 w-4" aria-hidden="true" /> Estimate my IT cost</Link>
-            </Button>
+            {pathname !== '/it-cost-estimator' && (
+              <Button asChild size="lg" variant="onDark">
+                <Link to="/it-cost-estimator"><Calculator className="h-4 w-4" aria-hidden="true" /> Estimate my IT cost</Link>
+              </Button>
+            )}
           </div>
         </div>
       </div>

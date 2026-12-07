@@ -139,9 +139,20 @@ export default function Home() {
         <div className="container">
           <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">Worked with</p>
           <div className="flex flex-wrap items-center justify-center gap-10">
-            <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-            <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+              <span className="text-xs text-slate-500">Website development, Microsoft 365 &amp; business email setup</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+              <span className="text-xs text-slate-500">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
+            </div>
           </div>
+          <p className="mt-4 text-center text-xs">
+            <Link to="/projects" className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+              See example scenarios &amp; problems we solve <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </div>
 
@@ -229,7 +240,7 @@ export default function Home() {
       <section className="section bg-navy text-slate-300">
         <div className="container">
           <SectionHead dark eyebrow="Why JwithKP Technology" title="Technology should solve business problems," accent="not create new ones" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {featuredWhy.map((w) => (
               <div key={w.title} className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan2/15 text-cyan2 sm:mb-4 sm:h-11 sm:w-11">
