@@ -1,10 +1,33 @@
 {
  "docs": {
+  "blog-how-to-setup-microsoft-365-in-your-organization": {
+   "meta": {
+    "title": "How to Set Up Microsoft 365 for Your Business",
+    "description": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
+    "image": "/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
+   },
+   "hero": {
+    "badge": "Microsoft 365",
+    "h1": [
+     "How to Set Up Microsoft 365 in Your Organization:",
+     "A Complete Step-by-Step Guide"
+    ],
+    "lead": "From choosing the right subscription and verifying your custom domain to configuring DNS, Exchange Online, Teams, OneDrive, SharePoint, and MFA security.",
+    "meta": "Published December 7, 2026 | 11 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "headline": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
+    "image": "https://www.jwithkp.com/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
+   },
+   "faq": []
+  },
   "blog-microsoft-365-vs-google-workspace": {
    "meta": {
     "title": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business? | JwithKP",
     "description": "Compare Microsoft 365 and Google Workspace on email, documents, security and administration — with an honest guide to choosing the right platform for your business.",
-    "image": "/images/tech-visual-1.webp"
+    "image": "/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
    },
    "hero": {
     "badge": "Productivity",
@@ -19,7 +42,7 @@
     "datePublished": "2026-12-02",
     "dateModified": "2026-12-02",
     "headline": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business?",
-    "image": "https://www.jwithkp.com/images/tech-visual-1.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
    },
    "faq": [
     {
@@ -48,7 +71,7 @@
    "meta": {
     "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration | JwithKP",
     "description": "Compare Microsoft 365 Business Basic, Standard and Premium for Indian businesses. INR pricing, GST, tenant setup, email migration and security explained.",
-    "image": "/images/office365-collab-800.webp"
+    "image": "/images/og-blog-microsoft-365-india-1200x630.webp"
    },
    "hero": {
     "badge": "Microsoft 365",
@@ -63,7 +86,7 @@
     "datePublished": "2026-12-01",
     "dateModified": "2026-12-01",
     "headline": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
-    "image": "https://www.jwithkp.com/images/office365-collab-800.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-india-1200x630.webp"
    },
    "faq": [
     {
@@ -88,7 +111,7 @@
    "meta": {
     "title": "10 Cybersecurity Best Practices for 2026 | JwithKP",
     "description": "Discover 10 cybersecurity best practices for businesses in 2026, including MFA, endpoint security, ransomware protection, network security, and monitoring.",
-    "image": "/images/security-ops.webp"
+    "image": "/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
    },
    "hero": {
     "badge": "Cybersecurity",
@@ -103,7 +126,7 @@
     "datePublished": "2026-07-17",
     "dateModified": "2026-07-17",
     "headline": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
-    "image": "https://www.jwithkp.com/images/security-ops.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
    },
    "faq": [
     {
@@ -132,7 +155,7 @@
    "meta": {
     "title": "HRMS Pricing: Simple, Transparent Plans | JwithKP",
     "description": "Explore JwithKP HRMS pricing across Free, Growth, Scale and Enterprise plans, with clear features, employee limits and no hidden charges. Compare plans.",
-    "image": "/images/tech-visual-2.webp"
+    "image": "/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
    },
    "hero": {
     "badge": "HRMS Pricing",
@@ -147,7 +170,7 @@
     "datePublished": "2026-04-27",
     "dateModified": "2026-11-19",
     "headline": "JwithKP HRMS Pricing - Simple, Transparent, No Hidden Charges",
-    "image": "https://www.jwithkp.com/images/tech-visual-2.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
    },
    "faq": [
     {
@@ -184,7 +207,7 @@
    "meta": {
     "title": "Nextcloud vs Microsoft 365 for Indian Businesses | JwithKP",
     "description": "Compare Nextcloud and Microsoft 365 from a business perspective including cost, control, collaboration experience, and support considerations.",
-    "image": "/images/tech-visual-1.webp"
+    "image": "/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
    },
    "hero": {
     "badge": "Collaboration",
@@ -199,7 +222,7 @@
     "datePublished": "2026-03-30",
     "dateModified": "2026-11-19",
     "headline": "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
-    "image": "https://www.jwithkp.com/images/tech-visual-1.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
    },
    "faq": [
     {
@@ -224,7 +247,7 @@
    "meta": {
     "title": "ntopng: Network Traffic Monitoring Guide | JwithKP",
     "description": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify unusual activity, and improve visibility across modern IT environments.",
-    "image": "/images/security-ops.webp"
+    "image": "/images/og-blog-ntopng-network-monitoring-1200x630.webp"
    },
    "hero": {
     "badge": "Network Monitoring",
@@ -239,7 +262,7 @@
     "datePublished": "2026-04-06",
     "dateModified": "2026-04-06",
     "headline": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
-    "image": "https://www.jwithkp.com/images/security-ops.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-ntopng-network-monitoring-1200x630.webp"
    },
    "faq": [
     {
@@ -268,7 +291,7 @@
    "meta": {
     "title": "How Open Source Helps Startups Cut IT Costs | JwithKP",
     "description": "Learn how startups can reduce software and infrastructure costs with open-source tools while maintaining security, flexibility, and scalability.",
-    "image": "/images/tech-visual-2.webp"
+    "image": "/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
    },
    "hero": {
     "badge": "Cost Optimization",
@@ -283,7 +306,7 @@
     "datePublished": "2026-04-02",
     "dateModified": "2026-04-02",
     "headline": "How Open-Source Solutions Help Startups Save Costs Without Cutting Corners",
-    "image": "https://www.jwithkp.com/images/tech-visual-2.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
    },
    "faq": []
   },
@@ -291,7 +314,7 @@
    "meta": {
     "title": "Why Proxmox Is a Strong VMware Alternative | JwithKP",
     "description": "Learn when Proxmox is a strong VMware alternative, what to evaluate before migration, and how Indian businesses can think about virtualization cost and control.",
-    "image": "/images/network-design.webp"
+    "image": "/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
    },
    "hero": {
     "badge": "Infrastructure",
@@ -306,7 +329,7 @@
     "datePublished": "2026-03-30",
     "dateModified": "2026-04-02",
     "headline": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
-    "image": "https://www.jwithkp.com/images/network-design.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
    },
    "faq": [
     {
@@ -327,7 +350,7 @@
    "meta": {
     "title": "Top 15 HRMS Features Every Company Needs | JwithKP",
     "description": "Discover 15 essential HRMS features for 2026, including payroll, attendance, leave management, cloud HRMS, and compliance tools for growing businesses.",
-    "image": "/images/tech-visual-2.webp"
+    "image": "/images/og-blog-top-15-hrms-features-1200x630.webp"
    },
    "hero": {
     "badge": "HRMS",
@@ -342,7 +365,7 @@
     "datePublished": "2026-07-16",
     "dateModified": "2026-07-16",
     "headline": "Top 15 HRMS Features Every Company Needs in 2026",
-    "image": "https://www.jwithkp.com/images/tech-visual-2.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-top-15-hrms-features-1200x630.webp"
    },
    "faq": [
     {
@@ -371,7 +394,7 @@
    "meta": {
     "title": "How Wazuh Improves SMB Security Affordably | JwithKP",
     "description": "A practical guide to using Wazuh for security visibility, alerting and monitoring in a small business, without the cost of larger SIEM platforms.",
-    "image": "/images/security-ops.webp"
+    "image": "/images/og-blog-wazuh-security-smb-1200x630.webp"
    },
    "hero": {
     "badge": "Security",
@@ -386,7 +409,7 @@
     "datePublished": "2026-03-30",
     "dateModified": "2026-11-19",
     "headline": "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
-    "image": "https://www.jwithkp.com/images/security-ops.webp"
+    "image": "https://www.jwithkp.com/images/og-blog-wazuh-security-smb-1200x630.webp"
    },
    "faq": [
     {
@@ -466,7 +489,7 @@
    "meta": {
     "title": "IT by Industry for Startups & SMEs | JwithKP",
     "description": "How JwithKP shapes IT for software startups, D2C brands, services firms, clinics, education, manufacturing, logistics and retail. No certifications claimed.",
-    "image": "/images/network-design.webp"
+    "image": "/images/custom-network-design-1400.webp"
    },
    "hero": {
     "badge": "Industries",
@@ -574,6 +597,15 @@
  },
  "cards": [
   {
+   "slug": "blog-how-to-setup-microsoft-365-in-your-organization",
+   "tag": "Microsoft 365",
+   "meta": "Microsoft 365 December 7, 2026",
+   "title": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
+   "excerpt": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
+   "image": "/images/m365-guide-hero-1200.webp",
+   "alt": "Microsoft 365 business productivity environment showing a professional office workspace"
+  },
+  {
    "slug": "blog-microsoft-365-vs-google-workspace",
    "tag": "Productivity",
    "meta": "Productivity December 2, 2026",
@@ -588,7 +620,7 @@
    "meta": "Microsoft 365 December 1, 2026",
    "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
    "excerpt": "Which plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what to watch for on licensing and compliance.",
-   "image": "/images/office365-collab-800.webp",
+   "image": "/images/custom-cloud-collab-800.webp",
    "alt": "Microsoft 365 collaboration tools for Indian businesses"
   },
   {
@@ -597,7 +629,7 @@
    "meta": "Cybersecurity July 17, 2026",
    "title": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
    "excerpt": "From MFA and endpoint security to ransomware protection and incident response — a complete cybersecurity guide for businesses of all sizes.",
-   "image": "/images/security-ops.webp",
+   "image": "/images/custom-security-ops-1400.webp",
    "alt": "Top 10 cybersecurity best practices for businesses in 2026"
   },
   {
@@ -615,7 +647,7 @@
    "meta": "HRMS April 27, 2026",
    "title": "JwithKP HRMS Pricing: Simple, Transparent, No Hidden Charges",
    "excerpt": "A complete breakdown of Free, Growth, Scale, and Enterprise plans with clear features, employee limits, and no surprise add-ons.",
-   "image": "/images/hero-slide-3.webp",
+   "image": "/images/custom-hero-security-1200.webp",
    "alt": "HRMS pricing and workforce management overview"
   },
   {
@@ -624,7 +656,7 @@
    "meta": "Network Monitoring April 6, 2026",
    "title": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
    "excerpt": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify top talkers, and improve operational visibility.",
-   "image": "/images/ntopng-dashboard-screenshot-1200.webp",
+   "image": "/images/custom-traffic-monitor-1200.webp",
    "alt": "ntopng traffic analytics dashboard screenshot"
   },
   {
@@ -633,7 +665,7 @@
    "meta": "Cost Optimization April 2, 2026",
    "title": "How Open-Source Solutions Help Startups Save Costs Without Cutting Corners",
    "excerpt": "A startup-focused look at where open-source tools reduce software spend, improve flexibility, and support secure scaling without unnecessary license overhead.",
-   "image": "/images/office365-collab-800.webp",
+   "image": "/images/custom-cloud-collab-800.webp",
    "alt": "Startup team working with open-source infrastructure"
   },
   {
@@ -642,7 +674,7 @@
    "meta": "Infrastructure March 30, 2026",
    "title": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
    "excerpt": "A practical look at where Proxmox fits best, what businesses should evaluate before migration, and how to think about savings beyond the license line item.",
-   "image": "/images/hero-slide-2.webp",
+   "image": "/images/custom-hero-infra-1200.webp",
    "alt": "Virtualization server infrastructure"
   },
   {

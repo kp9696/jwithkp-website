@@ -139,7 +139,7 @@ export default function Home() {
         <div className="container">
           <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">Worked with</p>
           <div className="flex flex-wrap items-center justify-center gap-10">
-            <img src="/images/client-zhivo.png" alt="Zhivo Consulting" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+            <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
             <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
           </div>
         </div>
