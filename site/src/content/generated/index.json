@@ -25,23 +25,23 @@
   },
   "blog-microsoft-365-vs-google-workspace": {
    "meta": {
-    "title": "Microsoft 365 vs Google Workspace for Business | JwithKP",
-    "description": "Compare Microsoft 365 and Google Workspace on email, documents, security and administration — with an honest guide to choosing the right platform for your business.",
+    "title": "Microsoft 365 vs Google Workspace: Business Guide | JwithKP",
+    "description": "Compare Microsoft 365 vs Google Workspace for small businesses across Outlook vs Gmail, Docs, Teams, Drive, security, pricing tiers, and migration.",
     "image": "/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
    },
    "hero": {
     "badge": "Productivity",
     "h1": [
      "Microsoft 365 vs Google Workspace:",
-     "Which Is Right for Your Business?"
+     "Which Is Better for Small Businesses?"
     ],
-    "lead": "Both platforms give your team email, documents, cloud storage and meetings. The right choice depends on how your team works, your existing IT environment, and what matters more: desktop applications, browser-based simplicity, or security controls.",
-    "meta": "Published December 2, 2026 | 7 min read"
+    "lead": "Choosing the right productivity platform can improve business communication, collaboration, security, and operational efficiency. Compare both platforms and find the right fit for your organization.",
+    "meta": "Published December 2, 2026 | Updated December 7, 2026 | By JwithKP Technology | 10 min read"
    },
    "article": {
     "datePublished": "2026-12-02",
-    "dateModified": "2026-12-02",
-    "headline": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business?",
+    "dateModified": "2026-12-07",
+    "headline": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
     "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
    },
    "faq": [
@@ -609,10 +609,10 @@
    "slug": "blog-microsoft-365-vs-google-workspace",
    "tag": "Productivity",
    "meta": "Productivity December 2, 2026",
-   "title": "Microsoft 365 vs Google Workspace: Which Is Right for Your Business?",
-   "excerpt": "A practical comparison of email, documents, security and administration — with an honest guide to choosing the right platform for your team.",
-   "image": "/images/tech-visual-1.webp",
-   "alt": "Microsoft 365 and Google Workspace productivity platform comparison"
+   "title": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
+   "excerpt": "Compare Microsoft 365 vs Google Workspace on email, desktop vs browser apps, security, licensing, and migration.",
+   "image": "/images/m365-vs-gw-hero-1200.webp",
+   "alt": "Microsoft 365 vs Google Workspace comparison overview"
   },
   {
    "slug": "blog-microsoft-365-india",
