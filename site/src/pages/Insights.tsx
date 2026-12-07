@@ -28,6 +28,8 @@ export default function Insights() {
             {allTags.map((t) => (
               <button
                 key={t}
+                type="button"
+                aria-pressed={active === t}
                 onClick={() => setActive(t)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${active === t ? 'bg-brand text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand'}`}
               >

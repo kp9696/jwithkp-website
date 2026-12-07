@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowDown, CheckCircle2, Server, Network, ShieldCheck, Mail, HardDrive, Cloud } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
@@ -39,8 +40,9 @@ export default function Assessment() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
+    const cleanMessage = form.data.message.replace(/^Assessment focus:[^\n]*\n\n/, '')
     const areaPrefix = area ? `Assessment focus: ${area}\n\n` : ''
-    await form.submit({ ...form.data, service: 'it-assessment', message: areaPrefix + form.data.message })
+    await form.submit({ ...form.data, service: 'it-assessment', message: areaPrefix + cleanMessage })
   }
 
   return (
@@ -116,7 +118,7 @@ export default function Assessment() {
       </section>
 
       {/* Request form */}
-      <section className="section bg-slate-50" id="request">
+      <section className="section bg-slate-50 scroll-mt-20" id="request">
         <div className="container">
           <div className="mx-auto max-w-2xl">
             <div className="mb-8 text-center">
@@ -130,7 +132,7 @@ export default function Assessment() {
                 {form.status === 'sent' ? (
                   <div role="status" className="py-10 text-center">
                     <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
-                    <h2 className="mt-4 text-2xl">Thank you for your enquiry.</h2>
+                    <h3 className="mt-4 text-2xl">Thank you for your enquiry.</h3>
                     {form.reference && <p className="mt-3 inline-block rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-navy">Your reference: {form.reference}</p>}
                     <p className="lead mt-3">Your assessment request has been received. We will review your requirements and reply within 24 business hours.</p>
                   </div>
@@ -177,13 +179,12 @@ export default function Assessment() {
                     </div>
 
                     <p className="text-xs text-slate-500">
-                      We use your details only to reply to this enquiry. See our <a className="underline" href="/privacy-policy">Privacy Policy</a>.
+                      We use your details only to reply to this enquiry. See our <Link className="underline" to="/privacy-policy">Privacy Policy</Link>.
                     </p>
                     <Turnstile onToken={form.setToken} />
-                    {form.serverMessage && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{form.serverMessage}</p>}
-                    {form.status === 'failed' && (
+                    {(form.serverMessage || form.status === 'failed') && (
                       <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
-                        Sorry, something went wrong. Please email {site.email} or call {site.phone}.
+                        {form.serverMessage || `Sorry, something went wrong. Please email ${site.email} or call ${site.phone}.`}
                       </p>
                     )}
                     <Button type="submit" size="lg" disabled={form.status === 'sending'}>

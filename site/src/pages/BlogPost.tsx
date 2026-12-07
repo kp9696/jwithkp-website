@@ -6,14 +6,17 @@ import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, FaqList, PageHero } from '@/components/sections/common'
 import { docs, postCards, postSlugs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
+import NotFound from '@/pages/NotFound'
 
 function ArticleSkeleton() {
   return (
-    <div className="animate-pulse space-y-4 py-4" aria-busy="true" aria-label="Loading article">
-      {[3, 4, 2.5, 4, 3.5, 2, 4, 3].map((w, i) => (
-        <div key={i} className="h-4 rounded bg-slate-200" style={{ width: `${w / 4 * 100}%` }} />
-      ))}
-      <div className="mt-8 space-y-4">
+    <div className="animate-pulse space-y-6 py-4" aria-busy="true" aria-label="Loading article">
+      <div className="space-y-4">
+        {[3, 4, 2.5, 4, 3.5, 2, 4, 3].map((w, i) => (
+          <div key={i} className="h-4 rounded bg-slate-200" style={{ width: `${w / 4 * 100}%` }} />
+        ))}
+      </div>
+      <div className="space-y-4">
         {[3.5, 4, 2.5, 4].map((w, i) => (
           <div key={i} className="h-4 rounded bg-slate-200" style={{ width: `${w / 4 * 100}%` }} />
         ))}
@@ -25,13 +28,15 @@ function ArticleSkeleton() {
 export default function BlogPost({ slug }: { slug: string }) {
   const d = docs[slug]
   const html = useHtml(slug)
+  if (!d) return <NotFound />
 
   // Related: same tag first, then fill with others
-  const sameTag = postCards.filter((c) => c.slug !== slug && c.tag === d.hero.badge && postSlugs.includes(c.slug))
-  const others = postCards.filter((c) => c.slug !== slug && c.tag !== d.hero.badge && postSlugs.includes(c.slug))
+  const badge = (d.hero.badge ?? '').trim().toLowerCase()
+  const sameTag = postCards.filter((c) => c.slug !== slug && c.tag.trim().toLowerCase() === badge && postSlugs.includes(c.slug))
+  const others = postCards.filter((c) => c.slug !== slug && c.tag.trim().toLowerCase() !== badge && postSlugs.includes(c.slug))
   const related = [...sameTag, ...others].slice(0, 3)
 
-  const h1 = d.hero.h1 ?? [d.article.headline ?? d.meta.title, '']
+  const h1 = d.hero.h1 ?? [(d.article.headline ?? d.meta.title).replace(/\s*\|\s*JwithKP$/i, ''), '']
   return (
     <Layout>
       <PageHero eyebrow={d.hero.badge || 'Insights'} title={`${h1[0]} ${h1[1]}`.trim()} lead={d.hero.lead ?? d.meta.description} crumbs={[{ label: 'Insights', to: '/insights' }, { label: h1[0].length > 48 ? `${h1[0].slice(0, 45)}…` : h1[0] }]}>

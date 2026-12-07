@@ -25,7 +25,7 @@ export default function Services() {
       <section className="section bg-slate-50">
         <div className="container">
           <SectionHead eyebrow="Core services" title="Eight ways we" accent="help">Each service has its own page with what we deliver, the tools we use and common questions.</SectionHead>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeServices.map((s) => (
               <Card key={s.title}>
                 <CardContent className="flex h-full flex-col">
@@ -52,7 +52,7 @@ export default function Services() {
                   <CardTitle>{s.title}</CardTitle>
                   <p className="mt-2 flex-1 text-slate-600">{s.text}</p>
                   <Link to={s.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                    Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    Get in touch<span className="sr-only"> about {s.title}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </CardContent>
               </Card>

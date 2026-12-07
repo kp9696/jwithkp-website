@@ -32,7 +32,7 @@ function Login({ onDone }: { onDone: (u: User) => void }) {
     setError('')
     const r = await api<{ user: User }>('/api/admin/login', { method: 'POST', body: JSON.stringify({ email, password }) })
     setBusy(false)
-    if (r.ok) onDone(r.data.user)
+    if (r.ok && r.data?.user) onDone(r.data.user)
     else setError(r.data.error ?? 'Sign-in failed.')
   }
   return (
@@ -161,7 +161,7 @@ function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
 
 export default function Admin() {
   const [state, setState] = useState<'loading' | 'out' | User>('loading')
-  useEffect(() => { api<{ user: User }>('/api/admin/me').then((r) => setState(r.ok ? r.data.user : 'out')) }, [])
+  useEffect(() => { api<{ user: User }>('/api/admin/me').then((r) => setState(r.ok && r.data?.user ? r.data.user : 'out')) }, [])
   return (
     <Layout>
       <section className="section">

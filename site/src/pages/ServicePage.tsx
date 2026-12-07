@@ -55,7 +55,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
         <section className="section">
           <div className="container">
             <SectionHead eyebrow="Technology" title="Tools we" accent="work with" />
-            <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+            <div className={Boolean(page.open) !== Boolean(page.comm) ? 'mx-auto max-w-xl' : 'mx-auto grid max-w-4xl gap-6 sm:grid-cols-2'}>
               {page.open && <Chips title="Open source" icon="GitMerge" items={page.open} />}
               {page.comm && <Chips title="Commercial" icon="Building2" items={page.comm} />}
             </div>
@@ -67,15 +67,17 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
         <div className="container">
           <SectionHead eyebrow="FAQ" title="Common" accent="questions" />
           <FaqList items={page.faq} />
-          <p className="mt-8 text-center text-sm text-slate-600">
-            Related:{' '}
-            {page.related.map((r, i) => (
-              <span key={r.to}>
-                {i > 0 && ' · '}
-                <Link to={r.to} className="font-semibold text-brand hover:underline">{r.label}</Link>
-              </span>
-            ))}
-          </p>
+          {page.related.length > 0 && (
+            <p className="mt-8 text-center text-sm text-slate-600">
+              Related:{' '}
+              {page.related.map((r, i) => (
+                <span key={r.to}>
+                  {i > 0 && ' · '}
+                  <Link to={r.to} className="font-semibold text-brand hover:underline">{r.label}</Link>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </section>
 

@@ -40,6 +40,7 @@ const audiences = [
   { Icon: TrendingUp, title: 'Growing Enterprises', text: 'Modernize, secure and document existing environments.' },
   { Icon: Briefcase, title: 'Business Owners & Founders', text: 'Senior technical judgment without building a full internal team.' },
   { Icon: Settings, title: 'IT & Operations Teams', text: 'A capable partner for projects, overflow work and specialist areas.' },
+  { Icon: Terminal, title: 'Product & Engineering Teams', text: 'Reliable cloud hosting, CI/CD, security hardening and infrastructure support.' },
 ]
 
 const techLayers = [
@@ -58,7 +59,7 @@ function TechLayersVisual() {
           key={item.label}
           initial={{ opacity: 0, x: rm ? 0 : 24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={rm ? { duration: 0.15 } : { delay: i * 0.1, duration: 0.5, ease: 'easeOut' }}
           className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-card"
         >
@@ -96,7 +97,7 @@ export default function About() {
       </PageHero>
 
       {/* ── 2. Who We Are ── */}
-      <section className="section">
+      <section className="section overflow-x-clip">
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
             <span className="eyebrow">Who we are</span>
@@ -108,7 +109,7 @@ export default function About() {
               JwithKP stands for <em>Journey with Knowledge &amp; Practice</em>. We help businesses make informed technology decisions and build reliable IT environments that support their operations and growth—recommending commercial platforms like Microsoft 365, Fortinet or Cisco when they fit, and open source like Proxmox, Wazuh or Nextcloud when it is better.
             </p>
           </div>
-          <div className="overflow-hidden"><TechLayersVisual /></div>
+          <div><TechLayersVisual /></div>
         </div>
       </section>
 
@@ -140,7 +141,7 @@ export default function About() {
                   </span>
                   <div>
                     <p className="font-semibold text-navy">{p.title}</p>
-                    <p className="mt-0.5 text-sm text-slate-600">{p.text}</p>
+                    <p className="mt-1 text-sm text-slate-600">{p.text}</p>
                   </div>
                 </div>
               ))}
@@ -178,10 +179,10 @@ export default function About() {
         <div className="container">
           <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6 text-sm shadow-card">
             <h3 className="mb-3 text-base font-semibold">Company details</h3>
-            <dl className="space-y-1">
-              <div className="flex gap-3"><dt className="w-28 font-medium text-navy">Legal name</dt><dd>{site.legalName} (IT Consulting)</dd></div>
-              {site.gstin && <div className="flex gap-3"><dt className="w-28 font-medium text-navy">GSTIN</dt><dd>{site.gstin}</dd></div>}
-              {site.address && <div className="flex gap-3"><dt className="w-28 font-medium text-navy">Address</dt><dd>{site.address}</dd></div>}
+            <dl className="space-y-2">
+              <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Legal name</dt><dd>{site.legalName} (IT Consulting)</dd></div>
+              {site.gstin && <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">GSTIN</dt><dd>{site.gstin}</dd></div>}
+              {site.address && <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Address</dt><dd>{site.address}</dd></div>}
             </dl>
           </div>
         </div>
