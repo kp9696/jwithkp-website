@@ -13,7 +13,10 @@ export default function ContentPage({ slug, crumb, cta = true }: { slug: string;
     <Layout>
       <PageHero eyebrow={d.hero.badge || crumb} title={h1[0]} accent={h1[1] || undefined} lead={d.hero.lead ?? d.meta.description} crumbs={[{ label: crumb }]} />
       <section className="section">
-        <div className="container max-w-4xl">{html ? <HtmlContent html={html} /> : <div className="min-h-[40vh]" aria-busy="true" />}</div>
+        <div className="container max-w-4xl">
+          {d.hero.meta && <p className="mb-6 text-sm font-semibold text-slate-500">{d.hero.meta}</p>}
+          {html ? <HtmlContent html={html} /> : <div className="min-h-[40vh]" aria-busy="true" />}
+        </div>
       </section>
       {cta && <CtaBanner />}
     </Layout>

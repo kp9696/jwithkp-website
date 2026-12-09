@@ -21,7 +21,7 @@ function Chips({ title, icon, items }: { title: string; icon: string; items: str
 }
 
 export default function ServicePage({ page }: { page: ServicePageData }) {
-  const parent = page.kind === 'services' ? { label: 'Services', to: '/services' } : { label: 'Solutions', to: '/solutions/open-source' }
+  const parent = page.parent ?? (page.kind === 'services' ? { label: 'Services', to: '/services' } : { label: 'Solutions', to: '/solutions/open-source' })
   const hasTech = Boolean(page.open || page.comm)
   return (
     <Layout>
@@ -50,6 +50,29 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
           </div>
         </div>
       </section>
+
+      {page.deliverySteps && page.deliverySteps.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <SectionHead eyebrow="How we deliver" title="Our delivery" accent="process">
+              A structured, documented approach from initial discovery through handover.
+            </SectionHead>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {page.deliverySteps.map((step, i) => (
+                <Card key={step.title}>
+                  <CardContent>
+                    <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
+                      {i + 1}
+                    </span>
+                    <CardTitle className="text-base">{step.title}</CardTitle>
+                    <p className="mt-2 text-sm text-slate-600">{step.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {hasTech && (
         <section className="section">

@@ -20,12 +20,32 @@ export interface ServicePageData {
   faq: { q: string; a: string }[]
   related: { label: string; to: string }[]
   cta: string
+  parent?: { label: string; to?: string }
+  deliverySteps?: { title: string; description: string }[]
 }
 
 export const servicePages: ServicePageData[] = [
   {
     "kind": "services",
     "slug": "it-infrastructure",
+    "deliverySteps": [
+          {
+                "title": "Discovery & Assessment",
+                "description": "Review existing servers, virtualization, storage, backup status and workloads."
+          },
+          {
+                "title": "Architecture & Written Scope",
+                "description": "Define server sizing, redundancy, migration sequence and fixed scope in writing."
+          },
+          {
+                "title": "Implementation & Validation",
+                "description": "Deploy or migrate in planned windows with restore testing and rollback readiness."
+          },
+          {
+                "title": "Handover & Support",
+                "description": "Hand over runbooks, network/VM maps and admin credentials, with optional ongoing support."
+          }
+    ],
     "path": "/services/it-infrastructure",
     "key": "it-infrastructure",
     "crumb": "IT Infrastructure",
@@ -37,7 +57,7 @@ export const servicePages: ServicePageData[] = [
       "IT infrastructure",
       "built to last"
     ],
-    "lede": "Servers, virtualization, cloud, Microsoft 365, backup and monitoring — set up around how your business works and documented so you are never dependent on us to understand it.",
+    "lede": "Reliable servers, Proxmox/VMware virtualization, cloud, Microsoft 365, backup and monitoring — built for predictable costs, high uptime and clean migrations, with full documentation so you are never locked in.",
     "h2": [
       "Infrastructure that",
       "runs without drama"
@@ -47,37 +67,37 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Server",
         "title": "Servers & Infrastructure",
-        "text": "Windows Server and Linux installation, administration and hardening. Active Directory, DNS, DHCP and identity infrastructure. Infrastructure modernization and consolidation."
+        "text": "Windows Server and Linux setup with hardening, patching, AD/DNS/DHCP hygiene and a clean cutover plan."
       },
       {
         "icon": "Layers",
         "title": "Virtualization & Private Cloud",
-        "text": "Proxmox VE implementation, VMware to Proxmox migration, VM deployment and management, high availability where appropriate, and virtualization cost optimization."
+        "text": "Proxmox VE and VMware-to-Proxmox migrations with workload compatibility checks, downtime planning and licensing savings."
       },
       {
         "icon": "Cloud",
         "title": "Cloud Solutions",
-        "text": "Microsoft Azure and AWS workloads, cloud migration and deployment, hybrid cloud infrastructure, and ongoing cloud resource optimization."
+        "text": "Microsoft Azure and AWS deployment focused on right-sizing, governance and monthly cloud spend control."
       },
       {
         "icon": "HardDrive",
         "title": "Backup & Disaster Recovery",
-        "text": "3-2-1 backup strategy, Proxmox Backup Server, Veeam and other suitable tools, ransomware-resilient backup architecture, DR planning and restore testing."
+        "text": "3-2-1 backup architecture with Proxmox Backup Server or Veeam, defined RPO/RTO targets and scheduled restore testing."
       },
       {
         "icon": "Mail",
         "title": "Microsoft 365 & Business IT",
-        "text": "Microsoft 365 administration, Exchange Online, Teams, SharePoint and OneDrive, Microsoft Entra ID, MFA and Conditional Access, Intune device management and Microsoft 365 security configuration."
+        "text": "Entra ID, MFA, Conditional Access and Intune for clean user onboarding/offboarding and email/data security."
       },
       {
         "icon": "Activity",
         "title": "Infrastructure Monitoring",
-        "text": "Zabbix monitoring, ntopng network traffic analysis, server health and performance monitoring, uptime monitoring, and operational alerts so issues are found before they become outages."
+        "text": "Zabbix and ntopng monitoring tuned to avoid alert fatigue while catching capacity and outage risks early."
       },
       {
         "icon": "FileText",
-        "title": "Documentation & handover",
-        "text": "Configurations, runbooks and admin access handed over at the end of every project."
+        "title": "Documentation & Handover",
+        "text": "Runbooks, network/VM diagrams and admin credentials handed over in full so your team retains complete control."
       }
     ],
     "open": [
@@ -150,6 +170,24 @@ export const servicePages: ServicePageData[] = [
   {
     "kind": "services",
     "slug": "network-design",
+    "deliverySteps": [
+          {
+                "title": "Discovery & Assessment",
+                "description": "Map internet lines, switches, Wi-Fi coverage, VLANs and current firewall rules."
+          },
+          {
+                "title": "Architecture & Written Scope",
+                "description": "Design segmented networks, VPN access and WAN failover with clear deliverables."
+          },
+          {
+                "title": "Implementation & Validation",
+                "description": "Configure firewalls, switches and access points with planned cutover testing."
+          },
+          {
+                "title": "Handover & Support",
+                "description": "Provide network diagrams, rule documentation and business-hours support."
+          }
+    ],
     "path": "/services/network-design",
     "key": "network-design",
     "crumb": "Network Design",
@@ -161,7 +199,7 @@ export const servicePages: ServicePageData[] = [
       "Networks and firewalls",
       "planned and secured"
     ],
-    "lede": "Wired and wireless networks, firewalls, VPN, WAN failover and links between sites, designed around your layout and team, built in stages and fully documented.",
+    "lede": "Reliable, segmented wired and wireless networks, firewalls, VPNs and dual-ISP WAN failover — designed to reduce downtime, strengthen security posture and scale across offices with full documentation.",
     "h2": [
       "Secure networks for",
       "offices and branches"
@@ -171,32 +209,32 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Network",
         "title": "Network Architecture",
-        "text": "LAN and WAN design for offices and multi-site environments. Network documentation, structured cabling planning and infrastructure modernization."
+        "text": "Complete network topology diagram, IP/subnet plan and structured cabling layout for offices and multi-site links."
       },
       {
-        "icon": "Flame",
+        "icon": "Shield",
         "title": "Firewall Installation & Management",
-        "text": "pfSense, OPNsense, Fortinet and Sophos firewall installation, configuration and management. Firewall rules documented and reviewed regularly."
+        "text": "Rule audit, NAT and VPN policies, firewall hardening and firmware hygiene using pfSense, OPNsense, Fortinet or Sophos."
       },
       {
-        "icon": "Workflow",
+        "icon": "GitFork",
         "title": "VLAN & Network Segmentation",
-        "text": "Separating staff, guest, server, IoT and management traffic on logical networks to limit the impact of any one compromise or failure."
+        "text": "Isolate guest Wi-Fi, staff, servers/NAS, CCTV/IoT and management interfaces to shrink blast radius."
       },
       {
         "icon": "Lock",
         "title": "VPN & Secure Connectivity",
-        "text": "Site-to-site VPN for branch offices and remote-access VPN for staff working from home or on the road."
+        "text": "IPsec site-to-site tunnels and SSL/WireGuard remote access with MFA and least-privilege routing."
       },
       {
-        "icon": "Wifi",
+        "icon": "ArrowLeftRight",
         "title": "WAN Failover & Optimization",
-        "text": "Dual-ISP and 4G/5G failover, WAN link balancing and optimization so your business keeps running when the primary internet line fails."
+        "text": "Dual-ISP load balancing, automatic failover triggers and 4G/5G or leased-line backup continuity."
       },
       {
-        "icon": "LineChart",
+        "icon": "Activity",
         "title": "Network Monitoring & Traffic Analysis",
-        "text": "Zabbix monitoring for network devices, ntopng for traffic visibility, uptime monitoring and operational alerts for early detection of issues."
+        "text": "Visibility into bandwidth hogs, packet loss, link drops and proactive alerts via Zabbix and ntopng."
       }
     ],
     "open": [
@@ -252,11 +290,29 @@ export const servicePages: ServicePageData[] = [
         "to": "/it-assessment"
       }
     ],
-    "cta": "Setting up a new office, replacing an ageing firewall, or need WAN failover? Let’s discuss your requirements."
+    "cta": "Setting up a new office, replacing an aging firewall, or need WAN failover? Let’s discuss your requirements."
   },
   {
     "kind": "services",
     "slug": "cybersecurity",
+    "deliverySteps": [
+          {
+                "title": "Discovery & Assessment",
+                "description": "Identify endpoints, exposed services, identity gaps and logging visibility."
+          },
+          {
+                "title": "Architecture & Written Scope",
+                "description": "Plan Wazuh SIEM, hardening baselines and alert ownership in writing."
+          },
+          {
+                "title": "Implementation & Validation",
+                "description": "Deploy agents, tune alert rules and validate file integrity and endpoint logs."
+          },
+          {
+                "title": "Handover & Support",
+                "description": "Hand over runbooks, dashboards and ongoing security review workflows."
+          }
+    ],
     "path": "/services/cybersecurity",
     "key": "cybersecurity",
     "crumb": "Cybersecurity",
@@ -268,7 +324,7 @@ export const servicePages: ServicePageData[] = [
       "Security built in,",
       "not bolted on"
     ],
-    "lede": "Endpoint security, Wazuh SIEM, file integrity monitoring, vulnerability hardening and access control — practical controls that reduce real risk and are honest about what they do and do not cover.",
+    "lede": "Endpoint security, Wazuh SIEM, file integrity monitoring, vulnerability hardening and access control — practical controls with clear alert and response boundaries, without false \"100% unhackable\" promises.",
     "h2": [
       "Practical security for",
       "growing businesses"
@@ -278,37 +334,37 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Laptop",
         "title": "Endpoint Security",
-        "text": "Endpoint protection, management and hardening for laptops, desktops and servers. Microsoft Defender configuration and device security baseline."
+        "text": "Microsoft Defender baseline, AV/EDR policy and device hardening; unmanaged personal or BYOD devices are scoped separately."
       },
       {
         "icon": "Eye",
         "title": "Wazuh SIEM Deployment",
-        "text": "Wazuh SIEM installation, configuration and tuning. Centralised log collection, security event correlation, alerting and dashboards across your environment."
+        "text": "Agent deployment, log ingestion, alert tuning and dashboard handover (business-hours support; no 24x7 live SOC claim)."
       },
       {
-        "icon": "ShieldCheck",
+        "icon": "FileCheck",
         "title": "File Integrity Monitoring",
-        "text": "Detecting unauthorized changes to critical system files, configurations and audit logs — an early warning for intrusion attempts or insider activity."
+        "text": "Detect unauthorized changes to critical system configs, web/app directories and logs before they escalate."
       },
       {
         "icon": "KeyRound",
         "title": "Access Control & Identity",
-        "text": "Multi-factor authentication, least-privilege access, privileged account controls and sensible admin practices across on-premises and cloud systems."
+        "text": "MFA, RBAC least-privilege and privileged account hygiene across admin accounts, SSH/RDP and cloud IAM."
       },
       {
-        "icon": "SearchCheck",
+        "icon": "ShieldAlert",
         "title": "Vulnerability Assessment & Hardening",
-        "text": "Identifying and prioritising weaknesses in your systems. CIS benchmark hardening, OS and application patching review, and security configuration improvements."
+        "text": "CIS-aligned configuration hardening and patch prioritization (internal hardening, distinct from third-party pen-testing)."
       },
       {
-        "icon": "ClipboardList",
+        "icon": "Search",
         "title": "Security Event Investigation",
-        "text": "Review and triage of security events from your SIEM, endpoint tools or network devices. Investigation, response workflow documentation and after-action notes."
+        "text": "Triage, root-cause timeline, containment steps and documented after-action notes for security incidents."
       },
       {
-        "icon": "Database",
+        "icon": "BookOpen",
         "title": "Security Policies & Baseline",
-        "text": "Plain-language security policies, acceptable use guidelines and a documented security baseline your team can follow and audit against."
+        "text": "Practical, enforceable policies for passwords/MFA, access approval, incident reporting and a baseline checklist."
       }
     ],
     "open": [
@@ -367,6 +423,24 @@ export const servicePages: ServicePageData[] = [
   {
     "kind": "services",
     "slug": "software-development",
+    "deliverySteps": [
+      {
+        "title": "Discover & Map",
+        "description": "Understand your current bottleneck, users, data sources, and edge cases before writing code."
+      },
+      {
+        "title": "Scope & Architecture",
+        "description": "Lock in a written scope, system design, milestones, and deliverables so expectations stay clear."
+      },
+      {
+        "title": "Build, Test & Cutover",
+        "description": "Develop in stages, run UAT with your team, verify data migration, and go live cleanly."
+      },
+      {
+        "title": "Hand Over & Support",
+        "description": "Deliver source code, documentation, credentials/access notes, and optional ongoing support."
+      }
+    ],
     "path": "/services/software-development",
     "key": "software-development",
     "crumb": "Software Development",
@@ -375,10 +449,10 @@ export const servicePages: ServicePageData[] = [
     "description": "Custom web applications, ERP, CRM, HRMS and SaaS platforms built around your workflow, from a written scope to handover. Book a free consultation.",
     "badge": "Software Development",
     "h1": [
-      "Software built",
-      "around your workflow"
+      "Custom Software Built Around Real Workflows —",
+      "Without Vendor Lock-In"
     ],
-    "lede": "Custom web applications, ERP, CRM, HRMS and SaaS platforms, built from a written scope and handed over with documentation.",
+    "lede": "Replace scattered spreadsheets, manual handoffs, and rigid off-the-shelf tools with web apps, internal systems, and integrations scoped clearly upfront and handed over with full documentation.",
     "h2": [
       "Applications that",
       "fit how you work"
@@ -387,33 +461,33 @@ export const servicePages: ServicePageData[] = [
     "cards": [
       {
         "icon": "AppWindow",
-        "title": "Custom web applications",
-        "text": "Business applications designed around your process, from scope to handover."
+        "title": "Custom Web Applications",
+        "text": "Streamline internal operations, customer portals, and daily team workflows. Deliverables: working web app with role-based access, clean UI, API/database setup, deployment guide, and handover documentation."
       },
       {
-        "icon": "Workflow",
-        "title": "ERP & CRM",
-        "text": "ERP and CRM set up or extended around your sales, stock, finance and customer processes."
+        "icon": "Database",
+        "title": "ERP & CRM Systems",
+        "text": "Connect sales pipelines, inventory, billing, and follow-ups without copying data across sheets. Deliverables: configured workflows, migrated initial data/masters, user roles, and operational runbooks."
       },
       {
-        "icon": "UserCog",
-        "title": "HRMS",
-        "text": "Payroll and attendance tooling, including our own product, JwithKP HRMS."
+        "icon": "Users",
+        "title": "HRMS (Ready-Made or Custom)",
+        "text": "Automate attendance, leave, payroll, and employee records. Deliverables: fast deployment using JWithKP HRMS when a ready-made fit works, or custom modules where unique rules are needed—with admin guides."
       },
       {
-        "icon": "Boxes",
-        "title": "SaaS platforms",
-        "text": "Multi-tenant products designed to scale from the first customer."
+        "icon": "Layers",
+        "title": "SaaS Platforms",
+        "text": "Launch a multi-tenant product with clean separation between tenants and room to grow. Deliverables: tenant isolation, authentication and permissions, core product modules, and architecture/deployment notes."
       },
       {
         "icon": "Plug",
         "title": "Integrations & APIs",
-        "text": "Connecting your tools so data is entered once."
+        "text": "Cut manual re-entry and sync delays across accounting, CRM, messaging, and internal tools. Deliverables: documented API connectors/webhooks, sync error handling, and integration setup notes."
       },
       {
         "icon": "Wrench",
-        "title": "Maintenance & support",
-        "text": "Updates, fixes and improvements after launch."
+        "title": "Maintenance & Support",
+        "text": "Keep live apps stable, patched, and responsive as usage and requirements evolve. Deliverables: bug fixes, dependency and security updates, performance tuning, and clear support/escalation notes."
       }
     ],
     "open": [
@@ -470,7 +544,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/blog-top-15-hrms-features"
       }
     ],
-    "cta": "Planning a custom application or replacing spreadsheets with a proper tool? Let’s discuss your requirements."
+    "cta": "Have a workflow or product idea to scope out? Start with a practical scoping call."
   },
   {
     "kind": "services",
@@ -566,6 +640,24 @@ export const servicePages: ServicePageData[] = [
   {
     "kind": "services",
     "slug": "managed-it",
+    "deliverySteps": [
+          {
+                "title": "Discovery & Assessment",
+                "description": "Audit devices, Microsoft 365/cloud accounts, backups and support pain points."
+          },
+          {
+                "title": "Architecture & Written Scope",
+                "description": "Define covered systems, monitoring scope and business-hours support terms."
+          },
+          {
+                "title": "Implementation & Validation",
+                "description": "Onboard Zabbix monitoring, backup checks and documented ticket workflows."
+          },
+          {
+                "title": "Handover & Support",
+                "description": "Provide ongoing maintenance, patching and periodic infrastructure reviews."
+          }
+    ],
     "path": "/services/managed-it",
     "key": "managed-it",
     "crumb": "Managed IT Services",
@@ -764,6 +856,7 @@ export const servicePages: ServicePageData[] = [
   {
     "kind": "solutions",
     "slug": "commercial",
+    "parent": { "label": "Solutions" },
     "path": "/solutions/commercial",
     "key": "commercial",
     "crumb": "Commercial Solutions",

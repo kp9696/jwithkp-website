@@ -90,7 +90,7 @@ export default function Home() {
           <SectionHead eyebrow="Services" title="Complete IT solutions" accent="for your business">
             From setting up your first server to deploying enterprise security monitoring — we provide the technology services your business needs to run reliably.
           </SectionHead>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
             {featuredServices.map((s) => (
               <motion.div key={s.title} whileHover={rm ? {} : { y: -4 }} transition={{ duration: 0.15 }}>
                 <Card className="h-full">
@@ -180,7 +180,7 @@ export default function Home() {
       <section className="section bg-navy text-slate-300">
         <div className="container">
           <SectionHead dark eyebrow="Why JwithKP Technology" title="Technology should solve business problems," accent="not create new ones" />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
             {featuredWhy.map((w) => (
               <div key={w.title} className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan2/15 text-cyan2 sm:mb-4 sm:h-11 sm:w-11">
