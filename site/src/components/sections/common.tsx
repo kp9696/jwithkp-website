@@ -27,7 +27,7 @@ export function Breadcrumbs({ items }: { items: { label: string; to?: string }[]
             <span aria-hidden="true" className="shrink-0">/</span>
             {i.to
               ? <Link to={i.to} className="shrink-0 text-cyan2 hover:underline">{i.label}</Link>
-              : <span aria-current="page" className="truncate">{i.label}</span>}
+              : <span aria-current={idx === items.length - 1 ? 'page' : undefined} className="truncate">{i.label}</span>}
           </li>
         ))}
       </ol>
