@@ -5,6 +5,7 @@ import { servicePages } from '@/content/servicePages'
 import Home from '@/pages/Home'
 import About from '@/pages/About'
 import Services from '@/pages/Services'
+import ConsultancyPackages from '@/pages/ConsultancyPackages'
 import ServicePage from '@/pages/ServicePage'
 import Contact from '@/pages/Contact'
 import NotFound from '@/pages/NotFound'
@@ -74,6 +75,7 @@ const service: RouteDef[] = servicePages.map((p) => ({
 }))
 
 const tools: RouteDef[] = [
+  { meta: { path: '/it-consultancy-packages', ...pageMeta['it-consultancy-packages'], breadcrumbs: [{ name: 'Services', path: '/services' }, { name: 'IT Consultancy Packages', path: '/it-consultancy-packages' }] }, element: <ConsultancyPackages />, lastmod: TODAY },
   { meta: { path: '/guides', ...pageMeta.guides, breadcrumbs: [{ name: 'Guides', path: '/guides' }] }, element: <Guides />, lastmod: TODAY },
   { meta: { path: '/it-cost-estimator', ...pageMeta['it-cost-estimator'], breadcrumbs: [{ name: 'IT Cost Estimator', path: '/it-cost-estimator' }] }, element: <Estimator />, lastmod: lm('/it-cost-estimator') },
   { meta: { path: '/roi-calculator', ...pageMeta['roi-calculator'], breadcrumbs: [{ name: 'ROI Calculator', path: '/roi-calculator' }] }, element: <Roi />, lastmod: lm('/roi-calculator') },

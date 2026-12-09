@@ -7,8 +7,8 @@ import { CtaBanner, PageHero, SectionHead } from '@/components/sections/common'
 import { homeServices } from '@/content/home'
 
 const extras = [
-  { icon: 'Zap', title: 'Startup Launch Pack', text: 'Day-1 IT setup for new teams: email, devices, sign-in, backups and the basics done right. Scope and price agreed in writing.', to: '/contact?service=it-infrastructure#enquiry' },
-  { icon: 'Headset', title: 'IT Retainer', text: 'Ongoing IT help and a part-time IT head, with support terms agreed in writing.', to: '/contact?service=managed-it#enquiry' },
+  { icon: 'Zap', title: 'Startup Launch Pack', text: 'Day-1 IT setup for new teams: email, devices, sign-in, backups and the basics done right. Scope and price agreed in writing.', to: '/it-consultancy-packages#startup-it-launch-pack' },
+  { icon: 'Headset', title: 'IT Retainer', text: 'Ongoing IT help and a part-time IT head, with support terms agreed in writing.', to: '/it-consultancy-packages#managed-it-retainer' },
   { icon: 'LineChart', title: 'Cost & Migration', text: 'Cut licence costs and move off VMware or Splunk with a phased, tested plan and rollback.', to: '/contact?service=cloud#enquiry' },
 ]
 
@@ -25,7 +25,7 @@ export default function Services() {
       <section className="section bg-slate-50">
         <div className="container">
           <SectionHead eyebrow="Core services" title="Nine ways we" accent="help">Each service has its own page with what we deliver, the tools we use and common questions.</SectionHead>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {homeServices.map((s) => (
               <Card key={s.title}>
                 <CardContent className="flex h-full flex-col">
