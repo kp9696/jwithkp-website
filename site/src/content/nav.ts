@@ -2,9 +2,12 @@ import { servicePages } from './servicePages'
 
 export interface NavItem { label: string; to: string; description?: string; external?: boolean }
 
-export const serviceLinks: NavItem[] = servicePages
-  .filter((p) => p.kind === 'services')
-  .map((p) => ({ label: p.crumb, to: p.path, description: p.sub }))
+export const serviceLinks: NavItem[] = [
+  ...servicePages
+    .filter((p) => p.kind === 'services')
+    .map((p) => ({ label: p.crumb, to: p.path, description: p.sub })),
+  { label: 'IT Consultancy Packages', to: '/it-consultancy-packages', description: 'Assessment, startup setup and managed IT packages' },
+]
 
 export const solutionLinks: NavItem[] = [
   { label: 'Open-Source Solutions', to: '/solutions/open-source', description: 'Flexible and cost-effective' },

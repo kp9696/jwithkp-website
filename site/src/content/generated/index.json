@@ -442,7 +442,7 @@
      "Selected Projects &",
      "IT Solutions"
     ],
-    "lead": "Explore selected client engagements and illustrative IT scenarios that demonstrate how JWithKP approaches website development, cloud solutions, infrastructure and business technology requirements.",
+    "lead": "Explore selected client engagements and illustrative IT scenarios that demonstrate how JwithKP approaches website development, cloud solutions, infrastructure and business technology requirements.",
     "meta": ""
    },
    "article": {
@@ -593,9 +593,41 @@
     "image": null
    },
    "faq": []
+  },
+  "blog-create-azure-network-connection-windows-365": {
+   "meta": {
+    "title": "How to Create an Azure Network Connection for Windows 365 | JwithKP",
+    "description": "Learn how to configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs using Microsoft Intune. Follow prerequisites, configuration steps, health checks and troubleshooting tips.",
+    "image": "/images/w365-anc-overview.webp"
+   },
+   "hero": {
+    "badge": "Microsoft Azure · Windows 365",
+    "h1": [
+     "How to Create an Azure Network Connection",
+     "for Windows 365 Cloud PCs"
+    ],
+    "lead": "Step-by-step guide to configuring an Azure Network Connection (ANC) in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Entra Join, health checks and troubleshooting.",
+    "meta": "December 9, 2026 · 8 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "headline": "How to Create an Azure Network Connection (ANC) for Windows 365 Cloud PCs",
+    "image": "/images/w365-anc-overview.webp"
+   },
+   "faq": []
   }
  },
  "cards": [
+  {
+   "slug": "blog-create-azure-network-connection-windows-365",
+   "tag": "Microsoft Azure · Windows 365",
+   "meta": "8 min read",
+   "title": "How to Create an Azure Network Connection for Windows 365",
+   "excerpt": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
+   "image": "/images/w365-anc-overview.webp",
+   "alt": "Windows 365 Cloud PC connected to an Azure Virtual Network via Azure Network Connection"
+  },
   {
    "slug": "blog-how-to-setup-microsoft-365-in-your-organization",
    "tag": "Microsoft 365",

@@ -472,7 +472,7 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Users",
         "title": "HRMS (Ready-Made or Custom)",
-        "text": "Automate attendance, leave, payroll, and employee records. Deliverables: fast deployment using JWithKP HRMS when a ready-made fit works, or custom modules where unique rules are needed—with admin guides."
+        "text": "Automate attendance, leave, payroll, and employee records. Deliverables: fast deployment using JwithKP HRMS when a ready-made fit works, or custom modules where unique rules are needed—with admin guides."
       },
       {
         "icon": "Layers",
@@ -536,7 +536,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/projects"
       },
       {
-        "label": "JWithKP HRMS Pricing",
+        "label": "JwithKP HRMS Pricing",
         "to": "/blog-jwithkp-hrms-pricing"
       },
       {

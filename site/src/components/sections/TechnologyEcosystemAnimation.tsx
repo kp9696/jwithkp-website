@@ -12,9 +12,9 @@ export function TechnologyEcosystemAnimation() {
         aria-labelledby={`${id}-title ${id}-desc`}
         className="w-full h-auto block rounded-2xl shadow-2xl"
       >
-        <title id={`${id}-title`}>JWithKP Technology Ecosystem</title>
+        <title id={`${id}-title`}>JwithKP Technology Ecosystem</title>
         <desc id={`${id}-desc`}>
-          An animated isometric illustration of infrastructure, security, cloud, and software connected to the central JWithKP hub.
+          An animated isometric illustration of infrastructure, security, cloud, and software connected to the central JwithKP hub.
         </desc>
 
         <style>{`
