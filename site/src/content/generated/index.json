@@ -616,9 +616,41 @@
     "image": "/images/w365-anc-overview.webp"
    },
    "faq": []
+  },
+  "blog-install-configure-nextcloud-ubuntu": {
+   "meta": {
+    "title": "How to Install and Configure Nextcloud on Ubuntu Server | JwithKP",
+    "description": "Complete step-by-step guide to installing Nextcloud 35.0.3 on Ubuntu Server 24.04 LTS with Apache, PHP, MariaDB, Redis caching, HTTPS and security hardening.",
+    "image": "/images/nextcloud-featured.webp"
+   },
+   "hero": {
+    "badge": "Open Source · Private Cloud",
+    "h1": [
+     "How to Install and Configure Nextcloud",
+     "on Ubuntu Server 24.04 LTS"
+    ],
+    "lead": "Complete step-by-step guide covering Nextcloud 35.0.3 prerequisites, SHA256 verification, Apache, PHP, MariaDB, HTTPS, Redis caching, backups and hardening.",
+    "meta": "December 9, 2026 · 12 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "headline": "How to Install and Configure Nextcloud on Ubuntu Server – Complete Step-by-Step Guide",
+    "image": "/images/nextcloud-featured.webp"
+   },
+   "faq": []
   }
  },
  "cards": [
+  {
+   "slug": "blog-install-configure-nextcloud-ubuntu",
+   "tag": "Open Source · Private Cloud",
+   "meta": "12 min read",
+   "title": "How to Install and Configure Nextcloud on Ubuntu Server",
+   "excerpt": "Step-by-step Nextcloud 35.0.3 deployment on Ubuntu 24.04 LTS with Apache, PHP, MariaDB, Redis caching, Let's Encrypt HTTPS and backup hardening.",
+   "image": "/images/nextcloud-featured.webp",
+   "alt": "Nextcloud private cloud architecture on Ubuntu Server 24.04 LTS"
+  },
   {
    "slug": "blog-create-azure-network-connection-windows-365",
    "tag": "Microsoft Azure · Windows 365",
