@@ -462,32 +462,32 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "AppWindow",
         "title": "Custom Web Applications",
-        "text": "Streamline internal operations, customer portals, and daily team workflows. Deliverables: working web app with role-based access, clean UI, API/database setup, deployment guide, and handover documentation."
+        "text": "Internal portals and workflow apps with role-based access, clean UI, API/database setup, and full handover documentation."
       },
       {
         "icon": "Database",
         "title": "ERP & CRM Systems",
-        "text": "Connect sales pipelines, inventory, billing, and follow-ups without copying data across sheets. Deliverables: configured workflows, migrated initial data/masters, user roles, and operational runbooks."
+        "text": "Connect sales, inventory, and billing with configured workflows, migrated master data, user roles, and operational runbooks."
       },
       {
         "icon": "Users",
         "title": "HRMS (Ready-Made or Custom)",
-        "text": "Automate attendance, leave, payroll, and employee records. Deliverables: fast deployment using JwithKP HRMS when a ready-made fit works, or custom modules where unique rules are needed—with admin guides."
+        "text": "Automate attendance, leave, and payroll using JwithKP HRMS or custom modules for unique rules, complete with admin guides."
       },
       {
         "icon": "Layers",
         "title": "SaaS Platforms",
-        "text": "Launch a multi-tenant product with clean separation between tenants and room to grow. Deliverables: tenant isolation, authentication and permissions, core product modules, and architecture/deployment notes."
+        "text": "Multi-tenant products built with tenant isolation, authentication and permissions, core modules, and deployment notes."
       },
       {
         "icon": "Plug",
         "title": "Integrations & APIs",
-        "text": "Cut manual re-entry and sync delays across accounting, CRM, messaging, and internal tools. Deliverables: documented API connectors/webhooks, sync error handling, and integration setup notes."
+        "text": "Eliminate manual re-entry across accounting, CRM, and messaging using documented API connectors, webhooks, and error handling."
       },
       {
         "icon": "Wrench",
         "title": "Maintenance & Support",
-        "text": "Keep live apps stable, patched, and responsive as usage and requirements evolve. Deliverables: bug fixes, dependency and security updates, performance tuning, and clear support/escalation notes."
+        "text": "Keep live applications stable with bug fixes, dependency and security updates, performance tuning, and clear escalation notes."
       }
     ],
     "open": [

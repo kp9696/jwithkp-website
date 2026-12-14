@@ -14,7 +14,7 @@ export default function ConsultancyPackages() {
         eyebrow="IT Consultancy Packages"
         title="IT Solutions That Fit"
         accent="Your Business"
-        lead="Clear, structured consultancy packages for assessments, day-one startup IT setup and ongoing managed IT administration — with written scope, transparent exclusions and no lock-in."
+        lead="Clear, structured consultancy packages for assessments, day-one startup IT setup and ongoing managed IT administration — with written scope, transparent exclusions and no proprietary-platform lock-in (the Managed IT Retainer has an agreed initial term defined in your written proposal)."
         crumbs={[{ label: 'Services', to: '/services' }, { label: 'IT Consultancy Packages' }]}
       >
         <Button asChild size="lg">

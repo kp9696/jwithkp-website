@@ -8,7 +8,13 @@ import { docs, postCards, postSlugs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
 import NotFound from '@/pages/NotFound'
 
-const PROXMOX_SLUG = 'blog-install-proxmox-ve-bare-metal-server'
+const ENHANCED_CODE_SLUGS = new Set([
+  'blog-install-proxmox-ve-bare-metal-server',
+  'blog-install-configure-wazuh-siem-ubuntu-server',
+  'blog-install-configure-proxmox-backup-server',
+  'blog-install-configure-nextcloud-ubuntu',
+  'blog-install-configure-zabbix-ubuntu-server',
+])
 
 function ArticleSkeleton() {
   return (
@@ -51,7 +57,7 @@ export default function BlogPost({ slug }: { slug: string }) {
           </Link>
           {html ? (
             <>
-              <HtmlContent html={html} enhanceCodeBlocks={slug === PROXMOX_SLUG} />
+              <HtmlContent html={html} enhanceCodeBlocks={ENHANCED_CODE_SLUGS.has(slug)} />
               {d.faq.length > 0 && (
                 <div className="mt-8">
                   <FaqList items={d.faq} />

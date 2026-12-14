@@ -31,6 +31,7 @@ export default function Insights() {
       <PageHero eyebrow="Insights" title="Plain-language notes on" accent="IT cost, security and tools" lead="Practical articles on infrastructure, security, collaboration and HR software for startups and growing businesses." crumbs={[{ label: 'Insights' }]} />
       <section className="section">
         <div className="container">
+          <h2 className="sr-only">Latest guides and articles</h2>
           {/* Tag filter */}
           <div className="mb-8 flex flex-wrap gap-2">
             {allTags.map((t) => (
@@ -66,7 +67,7 @@ export default function Insights() {
                     <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand">{featured.tag}</span>
                     <span className="text-slate-500">{fmt(docs[featured.slug]?.article.datePublished)}</span>
                     {readTime(docs[featured.slug]?.hero.meta) && (
-                      <span className="text-slate-400">{readTime(docs[featured.slug]?.hero.meta)}</span>
+                      <span className="text-slate-600">{readTime(docs[featured.slug]?.hero.meta)}</span>
                     )}
                   </div>
                   <CardTitle className="mt-3 text-xl sm:text-2xl">
@@ -104,7 +105,7 @@ export default function Insights() {
                         <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand">{c.tag}</span>
                         <span className="text-slate-500">{fmt(docs[c.slug]?.article.datePublished)}</span>
                         {readTime(docs[c.slug]?.hero.meta) && (
-                          <span className="text-slate-400">{readTime(docs[c.slug]?.hero.meta)}</span>
+                          <span className="text-slate-600">{readTime(docs[c.slug]?.hero.meta)}</span>
                         )}
                       </div>
                       <CardTitle className="mt-3"><Link to={`/${c.slug}`} className="hover:underline">{c.title}</Link></CardTitle>

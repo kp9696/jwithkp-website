@@ -31,8 +31,28 @@ export interface RouteDef {
 
 const TODAY = '2026-12-02'
 
-const PROXMOX_SLUG = 'blog-install-proxmox-ve-bare-metal-server'
-const PROXMOX_IMAGE_ALT = 'Isometric Proxmox VE bare-metal server illustration with an orange virtualization layer connecting virtual machine and container nodes above the rack'
+const LOCAL_FEATURED_META: Record<string, { alt: string; width: number; height: number }> = {
+  'blog-install-proxmox-ve-bare-metal-server': {
+    alt: 'Isometric Proxmox VE bare-metal server illustration with an orange virtualization layer connecting virtual machine and container nodes above the rack',
+    width: 1200,
+    height: 675,
+  },
+  'blog-install-configure-wazuh-siem-ubuntu-server': {
+    alt: 'Isometric illustration of a central Wazuh SIEM server on Ubuntu receiving encrypted security telemetry from Linux, Windows, and cloud endpoints',
+    width: 1200,
+    height: 675,
+  },
+  'blog-install-configure-proxmox-backup-server': {
+    alt: 'Isometric illustration of a Proxmox VE virtualization cluster sending encrypted backup chunks over TLS to a dedicated Proxmox Backup Server on Debian',
+    width: 1200,
+    height: 675,
+  },
+  'blog-install-configure-zabbix-ubuntu-server': {
+    alt: 'Isometric illustration of a central Zabbix monitoring server on Ubuntu collecting metrics from Linux, Windows, and network devices',
+    width: 1200,
+    height: 675,
+  },
+}
 
 const lm = (path: string) => lastmodByPath[path] ?? TODAY
 
@@ -110,9 +130,9 @@ const postRoutes: RouteDef[] = postSlugs.map((slug) => {
   const d = docs[slug]
   const path = `/${slug}`
   const url = `${site.origin}${path}`
-  const isProxmox = slug === PROXMOX_SLUG
+  const localFeatured = LOCAL_FEATURED_META[slug]
   const image = d.article.image
-    ? (isProxmox ? `${site.origin}${d.article.image}` : d.article.image)
+    ? (d.article.image.startsWith('/') ? `${site.origin}${d.article.image}` : d.article.image)
     : `${site.origin}${site.ogImage}`
   return {
     meta: {
@@ -120,7 +140,7 @@ const postRoutes: RouteDef[] = postSlugs.map((slug) => {
       title: d.meta.title,
       description: d.meta.description,
       image: d.meta.image || undefined,
-      ...(isProxmox ? { imageAlt: PROXMOX_IMAGE_ALT, imageWidth: 1200, imageHeight: 675 } : {}),
+      ...(localFeatured ? { imageAlt: localFeatured.alt, imageWidth: localFeatured.width, imageHeight: localFeatured.height } : {}),
       ogType: 'article',
       ogArticle: {
         publishedTime: d.article.datePublished ?? '',

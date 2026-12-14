@@ -3,6 +3,7 @@ import { servicePages } from './servicePages'
 export interface NavItem { label: string; to: string; description?: string; external?: boolean }
 
 export const serviceLinks: NavItem[] = [
+  { label: 'All Services & Overview', to: '/services', description: 'Explore all core IT services, packages and retainers' },
   ...servicePages
     .filter((p) => p.kind === 'services')
     .map((p) => ({ label: p.crumb, to: p.path, description: p.sub })),
@@ -23,7 +24,6 @@ export const mainNav: { label: string; to: string; children?: NavItem[] }[] = [
   { label: 'Solutions', to: '/solutions/open-source', children: solutionLinks },
   { label: 'Projects', to: '/projects' },
   { label: 'Insights', to: '/insights' },
-  { label: 'Contact', to: '/contact' },
 ]
 
 export const ctaLink = '/contact?intent=call#enquiry'

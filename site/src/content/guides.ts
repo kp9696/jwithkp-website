@@ -20,6 +20,19 @@ export const guideGroups: GuideGroup[] = [
     { title: 'Guide: Nextcloud vs Microsoft 365', text: 'Compare recurring cloud licences with self-hosted collaboration across cost, control, maintenance and support.', to: '/blog-nextcloud-vs-microsoft365', cta: 'Read guide', to2: '/roi-calculator', cta2: 'Estimate savings' },
     { title: 'Guide: Top 15 HRMS Features Every Company Needs', text: 'The payroll, attendance, leave and compliance features worth checking in any HRMS.', to: '/blog-top-15-hrms-features', cta: 'Read guide', to2: '/blog-jwithkp-hrms-pricing', cta2: 'HRMS pricing' },
   ] },
+  { title: 'Step-by-step installation guides', intro: 'Practical deployment and hardening walkthroughs for self-hosted infrastructure, backup and security monitoring.', cards: [
+    { title: 'Install & Configure Proxmox VE on Bare Metal', text: 'Bare-metal Proxmox VE 9.3 setup, vmbr0 Linux bridges, LVM-thin/ZFS storage, VM templates, PBS backups and 3-node HA.', to: '/blog-install-proxmox-ve-bare-metal-server', cta: 'Read guide', to2: '/services/it-infrastructure', cta2: 'Virtualization services' },
+    { title: 'Install & Configure Proxmox Backup Server', text: 'PBS 4.1 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, encryption, verify/prune/GC and remote sync.', to: '/blog-install-configure-proxmox-backup-server', cta: 'Read guide', to2: '/services/it-infrastructure', cta2: 'Backup & DR' },
+    { title: 'Install & Configure Wazuh SIEM on Ubuntu 24.04', text: 'All-in-one Wazuh 4.14 setup on Ubuntu 24.04 LTS, Linux & Windows agents, FIM, SCA, vulnerability detection and hardening.', to: '/blog-install-configure-wazuh-siem-ubuntu-server', cta: 'Read guide', to2: '/services/cybersecurity', cta2: 'Cybersecurity services' },
+    { title: 'Install & Configure Nextcloud on Ubuntu Server', text: 'Step-by-step Nextcloud 35.0.3 deployment on Ubuntu 24.04 LTS with Apache, PHP, MariaDB, Redis caching and HTTPS.', to: '/blog-install-configure-nextcloud-ubuntu', cta: 'Read guide', to2: '/solutions/open-source', cta2: 'Open-source solutions' },
+    { title: 'Install & Configure Zabbix on Ubuntu Server 24.04', text: 'Zabbix 8.0 LTS setup on Ubuntu 24.04 with MariaDB, Apache, Linux & Windows Agent, triggers, dashboards and hardening.', to: '/blog-install-configure-zabbix-ubuntu-server', cta: 'Read guide', to2: '/services/managed-it', cta2: 'Managed IT' },
+  ] },
+  { title: 'Microsoft 365 and Azure', intro: 'Planning, licensing, DNS configuration and hybrid networking for Microsoft cloud environments.', cards: [
+    { title: 'How to Set Up Microsoft 365 in Your Organization', text: 'Step-by-step setup for domain verification, MX/SPF/DKIM/DMARC DNS records, Exchange Online, Teams, OneDrive and MFA.', to: '/blog-how-to-setup-microsoft-365-in-your-organization', cta: 'Read guide', to2: '/solutions/commercial', cta2: 'Commercial solutions' },
+    { title: 'Microsoft 365 vs Google Workspace', text: 'Compare Outlook vs Gmail, Docs, Teams, Drive, security, licensing tiers and migration trade-offs for small businesses.', to: '/blog-microsoft-365-vs-google-workspace', cta: 'Read guide', to2: '/it-cost-estimator', cta2: 'Estimate IT cost' },
+    { title: 'Microsoft 365 for Indian Businesses', text: 'Compare Business Basic, Standard and Premium in INR, GST billing, tenant setup and Gmail migration.', to: '/blog-microsoft-365-india', cta: 'Read guide', to2: '/services/it-infrastructure', cta2: 'M365 setup support' },
+    { title: 'Azure Network Connection for Windows 365', text: 'Configure an Azure Network Connection (ANC) in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Join and health checks.', to: '/blog-create-azure-network-connection-windows-365', cta: 'Read guide', to2: '/solutions/commercial', cta2: 'Azure solutions' },
+  ] },
 ]
 
 export const situations = [

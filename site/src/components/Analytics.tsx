@@ -51,15 +51,16 @@ export function Analytics() {
   const [open, setOpen] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
   const prevFocusRef = useRef<HTMLElement | null>(null)
+  const manualOpenRef = useRef(false)
 
   useEffect(() => {
     initConsentDefaults()
     const saved = store.get()
     if (saved === 'granted') pushConsent(true)
     else if (saved === 'denied') pushConsent(false)
-    else setTimeout(() => setOpen(true), 1200)
+    else setTimeout(() => { manualOpenRef.current = false; setOpen(true) }, 1200)
     loadGtmLater()
-    const reopen = () => setOpen(true)
+    const reopen = () => { manualOpenRef.current = true; setOpen(true) }
     window.addEventListener(COOKIE_SETTINGS_EVENT, reopen)
     return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen)
   }, [])
@@ -67,42 +68,39 @@ export function Analytics() {
   const choose = useCallback((granted: boolean) => {
     store.set(granted ? 'granted' : 'denied')
     pushConsent(granted)
+    const shouldRestore = manualOpenRef.current || Boolean(dialogRef.current?.contains(document.activeElement))
     setOpen(false)
-    // Restore focus to where it was before the dialog opened
-    setTimeout(() => prevFocusRef.current?.focus(), 0)
+    if (shouldRestore) setTimeout(() => prevFocusRef.current?.focus(), 0)
   }, [])
 
   useEffect(() => {
     if (!open) return
     prevFocusRef.current = document.activeElement as HTMLElement
-    // Focus the dialog container so screen readers announce the dialog before its contents
-    dialogRef.current?.focus()
-    const trap = (e: KeyboardEvent) => {
-      // Escape is treated as "Necessary Only" — explicit dismissal with no analytics consent
+    // Focus only when opened explicitly via Cookie Settings so auto-display never steals focus from a form field
+    if (manualOpenRef.current) dialogRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { choose(false); return }
-      if (e.key !== 'Tab') return
+      if (!manualOpenRef.current || e.key !== 'Tab') return
       const el = dialogRef.current
       if (!el) return
       const focusable = [...el.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
       if (!focusable.length) return
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
-      // When focus is on the container itself (just opened), Tab goes to first element
       if (document.activeElement === el) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return }
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
     }
-    document.addEventListener('keydown', trap)
-    return () => document.removeEventListener('keydown', trap)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [open, choose])
 
   if (!open) return null
   return (
     <div
       ref={dialogRef}
-      role="dialog"
+      role="region"
       aria-label="Cookie consent"
-      aria-modal="true"
       tabIndex={-1}
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-200 bg-white/98 p-4 shadow-[0_-8px_30px_rgba(11,20,40,0.12)] backdrop-blur outline-none"
     >

@@ -5,7 +5,7 @@ import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
-import { PageHero, SectionHead } from '@/components/sections/common'
+import { CtaBanner, PageHero, SectionHead } from '@/components/sections/common'
 import { site } from '@/content/site'
 
 const values = [
@@ -85,14 +85,11 @@ export default function About() {
         eyebrow="About JwithKP Technology"
         title="Built for Reliability,"
         accent="Not Guesswork"
-        lead="Most growing businesses don't have an IT problem—they have an operational visibility problem: systems added project by project, cloud bills creeping quietly, backups untested. We help untangle that complexity and build dependable, well-documented IT environments."
+        lead="We help growing businesses untangle ad-hoc systems, control cloud spend, and build dependable, well-documented IT environments."
         crumbs={[{ label: 'About' }]}
       >
         <Button asChild size="lg" variant="accent">
           <Link to="/it-assessment">Start an IT Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        </Button>
-        <Button asChild size="lg" variant="onDark">
-          <Link to="/contact">Talk to Our Team</Link>
         </Button>
       </PageHero>
 
@@ -188,25 +185,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 6. Final CTA ── */}
-      <section className="section">
-        <div className="container">
-          <div className="rounded-3xl bg-navy bg-[radial-gradient(ellipse_at_top_left,rgba(34,211,238,0.22),transparent_50%)] px-6 py-14 text-center sm:px-12">
-            <h2 className="text-3xl text-white sm:text-4xl">Ready to Make Your IT More Reliable?</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
-              Looking for a clear starting point? Start with an IT Assessment to get a prioritized view of your environment, or reach out directly to talk through what you are building or fixing next.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg" variant="accent">
-                <Link to="/it-assessment">Start an IT Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              </Button>
-              <Button asChild size="lg" variant="onDark">
-                <Link to="/contact">Contact JwithKP</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBanner />
     </Layout>
   )
 }

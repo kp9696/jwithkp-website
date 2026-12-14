@@ -22,16 +22,22 @@ const legal = [
   { label: 'Security Practices', to: '/security-practices' },
 ]
 
-function Col({ title, links }: { title: string; links: { label: string; to: string }[] }) {
+function Col({ title, links }: { title: string; links: { label: string; to: string; external?: boolean }[] }) {
   return (
     <div>
       <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">{title}</h2>
       <ul className="space-y-2.5 text-sm">
         {links.map((l) => (
           <li key={l.to}>
-            <Link to={l.to} className="text-slate-300 hover:text-white">
-              {l.label}
-            </Link>
+            {l.external ? (
+              <a href={l.to} target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white">
+                {l.label}
+              </a>
+            ) : (
+              <Link to={l.to} className="text-slate-300 hover:text-white">
+                {l.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -62,7 +68,7 @@ export function Footer() {
           </div>
         </div>
         <Col title="Services" links={serviceLinks} />
-        <Col title="Solutions" links={[...solutionLinks, { label: 'JwithKP HRMS', to: site.hrmsUrl }]} />
+        <Col title="Solutions" links={[...solutionLinks, { label: 'JwithKP HRMS', to: site.hrmsUrl, external: true }]} />
         <Col title="Resources" links={resources} />
       </div>
       <div className="border-t border-white/10">

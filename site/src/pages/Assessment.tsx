@@ -64,7 +64,7 @@ export default function Assessment() {
               <a href="#request">Request an Assessment <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
             </Button>
           </div>
-          <p className="mt-4 text-sm text-slate-400">Subject to availability · Scope and format confirmed before work begins</p>
+          <p className="mt-4 text-sm text-slate-300">Typical turnaround: 3–5 working days · Quote confirmed in writing after scope discussion</p>
         </div>
       </section>
 
@@ -75,7 +75,7 @@ export default function Assessment() {
             <span className="eyebrow">What we review</span>
             <h2 className="h2">Six areas covered in the assessment</h2>
             <p className="lead mt-4">
-              The assessment gives you a written overview across the areas below, with prioritized recommendations. The scope is confirmed with you before any work begins.
+              The assessment gives you a written overview across the areas below, with prioritized recommendations. Typical turnaround is 3–5 working days, and we confirm scope and quote in writing before any work begins (see <Link to="/it-consultancy-packages" className="font-semibold text-brand hover:underline">IT Consultancy Packages</Link> for full package inclusions and exclusions).
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,7 +125,7 @@ export default function Assessment() {
             <div className="mb-8 text-center">
               <span className="eyebrow">Request</span>
               <h2 className="h2">Request an IT Assessment</h2>
-              <p className="lead mt-3">Tell us about your business and what you want reviewed. We will confirm scope and format before beginning.</p>
+              <p className="lead mt-3">Tell us about your business and what you want reviewed. We will confirm scope, turnaround (typically 3–5 working days) and quote in writing before beginning.</p>
             </div>
 
             <Card>

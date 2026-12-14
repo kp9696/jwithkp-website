@@ -63,7 +63,7 @@ export default function Home() {
       {/* Worked with */}
       <div className="border-b border-slate-100 bg-white py-6">
         <div className="container">
-          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">Worked with</p>
+          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">Worked with</p>
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
             <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
               <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
@@ -90,7 +90,7 @@ export default function Home() {
           <SectionHead eyebrow="Services" title="Complete IT solutions" accent="for your business">
             From setting up your first server to deploying enterprise security monitoring — we provide the technology services your business needs to run reliably.
           </SectionHead>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {featuredServices.map((s) => (
               <motion.div key={s.title} whileHover={rm ? {} : { y: -4 }} transition={{ duration: 0.15 }}>
                 <Card className="h-full">
@@ -108,12 +108,6 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Facing any of these IT challenges?{' '}
-            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </p>
           <p className="mt-8 text-center">
             <Button asChild variant="secondary">
               <Link to="/services">View all services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -180,7 +174,7 @@ export default function Home() {
       <section className="section bg-navy text-slate-300">
         <div className="container">
           <SectionHead dark eyebrow="Why JwithKP Technology" title="Technology should solve business problems," accent="not create new ones" />
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {featuredWhy.map((w) => (
               <div key={w.title} className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan2/15 text-cyan2 sm:mb-4 sm:h-11 sm:w-11">
@@ -191,12 +185,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Facing any of these IT challenges?{' '}
-            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </p>
         </div>
       </section>
 
@@ -233,12 +221,6 @@ export default function Home() {
               </Card>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Facing any of these IT challenges?{' '}
-            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </p>
         </div>
       </section>
 

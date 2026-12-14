@@ -27,10 +27,10 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
     <Layout>
       <PageHero eyebrow={page.badge} title={page.h1[0]} accent={page.h1[1]} lead={page.lede} crumbs={[parent, { label: page.crumb }]}>
         <Button asChild size="lg">
-          <Link to="/contact?intent=call#enquiry">Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to={`/contact?service=${page.key}#enquiry`}>Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>
         <Button asChild size="lg" variant="onDark">
-          <Link to={`/contact?service=${page.key}#enquiry`}>Send an enquiry</Link>
+          <Link to="/it-assessment">Request IT Assessment</Link>
         </Button>
       </PageHero>
 

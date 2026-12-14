@@ -11,6 +11,7 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const navRef = useRef<HTMLElement>(null)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
 
   useEffect(() => { setOpen(false); setOpenDropdown(null) }, [pathname])
@@ -93,6 +94,7 @@ export function Header() {
             </Link>
           </Button>
           <button
+            ref={menuBtnRef}
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white lg:hidden"
             aria-expanded={open}
@@ -105,7 +107,7 @@ export function Header() {
         </div>
       </div>
 
-      <MobileMenu open={open} />
+      <MobileMenu open={open} onClose={() => setOpen(false)} toggleRef={menuBtnRef} />
     </header>
   )
 }

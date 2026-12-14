@@ -62,4 +62,5 @@
   .legacy .c-btn { @apply inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-brand-dark hover:no-underline; }
   .legacy .c-checks { @apply list-none pl-0; }
   .legacy figure, .legacy img { @apply max-w-full; }
+  .legacy :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; }
 }

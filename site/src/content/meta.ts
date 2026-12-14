@@ -21,7 +21,7 @@ export const pageMeta = {
     "description": "A plain-language IT checklist for startups and small teams in India: accounts, email, MFA, devices, backups and everyday security. Tick items off as you go."
   },
   "it-consultancy-packages": {
-    "title": "IT Consultancy Packages: Assessment, Startup & Managed IT | JwithKP",
+    "title": "IT Consultancy Packages: Assessment & Managed IT | JwithKP",
     "description": "Structured IT consultancy packages for startups and SMBs in India: IT Infrastructure & Security Assessment, Startup IT Launch Pack and Managed IT Retainer."
   }
 } as const

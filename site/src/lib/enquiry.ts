@@ -1,8 +1,8 @@
 // Enquiry submission: POST /api/enquiry (Cloudflare Pages Function: Turnstile, D1, email).
 export const serviceOptions = [
   { value: 'call', label: 'A free 30-minute call (not sure yet)' },
-  { value: 'it-assessment', label: 'IT Assessment' },
-  { value: 'it-infrastructure-assessment', label: 'IT Infrastructure & Security Assessment (Package)' },
+  { value: 'it-assessment', label: 'IT Infrastructure Assessment (Custom Scope Review)' },
+  { value: 'it-infrastructure-assessment', label: 'IT Infrastructure & Security Assessment (3–5 Day Package)' },
   { value: 'startup-it-launch-pack', label: 'Startup IT Launch Pack (Package)' },
   { value: 'managed-it-retainer', label: 'Managed IT Retainer (Package)' },
   { value: 'it-infrastructure', label: 'IT Infrastructure & Server Management' },

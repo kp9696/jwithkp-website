@@ -527,7 +527,7 @@
   },
   "security-practices": {
    "meta": {
-    "title": "Security Practices | JwithKP",
+    "title": "Security Practices, Controls & Limits | JwithKP",
     "description": "How JwithKP works with your systems, what we do not claim, how this website handles your data, and how to report a security problem to us.",
     "image": "/images/og-home-1200x630.jpg"
    },
@@ -596,8 +596,8 @@
   },
   "blog-create-azure-network-connection-windows-365": {
    "meta": {
-    "title": "How to Create an Azure Network Connection for Windows 365 | JwithKP",
-    "description": "Learn how to configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs using Microsoft Intune. Follow prerequisites, configuration steps, health checks and troubleshooting tips.",
+    "title": "Create an Azure Network Connection for Windows 365 | JwithKP",
+    "description": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Intune: prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
     "image": "/images/w365-anc-overview.webp"
    },
    "hero": {
@@ -619,7 +619,7 @@
   },
   "blog-install-configure-nextcloud-ubuntu": {
    "meta": {
-    "title": "How to Install and Configure Nextcloud on Ubuntu Server | JwithKP",
+    "title": "Install & Configure Nextcloud on Ubuntu Server | JwithKP",
     "description": "Complete step-by-step guide to installing Nextcloud 35.0.3 on Ubuntu Server 24.04 LTS with Apache, PHP, MariaDB, Redis caching, HTTPS and security hardening.",
     "image": "/images/nextcloud-featured.webp"
    },
@@ -662,9 +662,180 @@
     "image": "/images/proxmox-featured.webp"
    },
    "faq": []
+  },
+  "blog-install-configure-wazuh-siem-ubuntu-server": {
+   "meta": {
+    "title": "Install & Configure Wazuh SIEM on Ubuntu 24.04 | JwithKP",
+    "description": "Install and configure Wazuh 4.14 SIEM on Ubuntu Server 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+    "image": "/images/wazuh-featured.webp"
+   },
+   "hero": {
+    "badge": "Cybersecurity · Open Source",
+    "h1": [
+     "How to Install and Configure Wazuh SIEM",
+     "on Ubuntu Server 24.04"
+    ],
+    "lead": "Complete step-by-step guide covering Wazuh 4.14 all-in-one installation on Ubuntu 24.04 LTS, Linux and Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+    "meta": "Published December 14, 2026 | 16 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "headline": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04 – Complete Step-by-Step Guide",
+    "image": "/images/wazuh-featured.webp"
+   },
+   "faq": [
+    {
+     "q": "What are the minimum hardware requirements to install Wazuh SIEM on Ubuntu 24.04?",
+     "a": "For a single-node all-in-one Wazuh 4.14 deployment monitoring up to roughly 100 agents, Wazuh recommends at least 4 vCPUs (8 vCPUs recommended), 8 GiB of RAM, and 50 GB or more of SSD/NVMe storage depending on alert retention."
+    },
+    {
+     "q": "Which ports must be open for Wazuh Manager, Agents, and Dashboard?",
+     "a": "Open TCP 443 for admin access to the Wazuh Dashboard, TCP 1514 for encrypted agent event reporting, and TCP 1515 for agent enrollment. Internally, the Dashboard and Filebeat use TCP 9200 for the Indexer and TCP 55000 for the Wazuh Server API."
+    },
+    {
+     "q": "Can Wazuh monitor both Ubuntu Linux servers and Windows endpoints?",
+     "a": "Yes. Linux endpoints install the wazuh-agent package from the official Wazuh APT repository, while Windows endpoints use the official MSI installer via PowerShell and run the wazuhsvc service."
+    },
+    {
+     "q": "Is it safe to enable Wazuh Active Response immediately in production?",
+     "a": "No. Start in alert-only mode for 1 to 2 weeks to tune noisy rules, always add admin and VPN IPs to the allowlist, and always set a timeout on firewall-drop rules to avoid locking out legitimate users."
+    },
+    {
+     "q": "How do I retrieve the Wazuh Dashboard admin password after installation?",
+     "a": "Run sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt in the directory where wazuh-install.sh ran, then rotate the default passwords before production use."
+    }
+   ]
+  },
+  "blog-install-configure-proxmox-backup-server": {
+   "meta": {
+    "title": "Install Proxmox Backup Server on Debian | JwithKP",
+    "description": "Install Proxmox Backup Server 4.1 on Debian 13 (Trixie): ISO vs Debian APT, datastores, Proxmox VE integration, encryption, verify, prune, GC, and remote sync.",
+    "image": "/images/pbs-featured.webp"
+   },
+   "hero": {
+    "badge": "Virtualization · Open Source",
+    "h1": [
+     "How to Install and Configure Proxmox Backup Server",
+     "on Debian"
+    ],
+    "lead": "Complete step-by-step administrator guide covering PBS 4.1 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
+    "meta": "Published December 14, 2026 | 16 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "headline": "How to Install and Configure Proxmox Backup Server on Debian – Complete Step-by-Step Guide",
+    "image": "/images/pbs-featured.webp"
+   },
+   "faq": [
+    {
+     "q": "Can I install Proxmox Backup Server on Ubuntu Server?",
+     "a": "No. Proxmox officially supports only the official PBS ISO installer or installation on top of a supported Debian release (Debian 13 Trixie for PBS 4.x, or Debian 12 Bookworm for PBS 3.x). Ubuntu is not supported."
+    },
+    {
+     "q": "Which port does Proxmox Backup Server use for Web UI and Proxmox VE backups?",
+     "a": "Proxmox Backup Server listens on HTTPS TCP port 8007 via the proxmox-backup-proxy service for both the web interface and Proxmox VE backup/restore traffic."
+    },
+    {
+     "q": "Why is disk space not freed immediately after pruning old PBS backups?",
+     "a": "Pruning only removes snapshot manifests. Actual chunk files in .chunks/ are shared across deduplicated snapshots and are reclaimed later by Garbage Collection after a roughly 24-hour safety window."
+    },
+    {
+     "q": "What happens if I lose my Proxmox Backup Server client encryption key?",
+     "a": "Because PBS uses zero-knowledge client-side AES-256-GCM encryption, losing both the Proxmox VE host and your backed-up encryption key makes snapshot recovery impossible. Always back up the key offline."
+    },
+    {
+     "q": "Does a local Proxmox Backup Server replace off-site disaster recovery?",
+     "a": "No. A co-located PBS protects against VM corruption or accidental deletion, but not site-wide fire, theft, or physical loss. Use PBS Remote Sync jobs to replicate backups to an off-site PBS node."
+    }
+   ]
+  },
+  "blog-install-configure-zabbix-ubuntu-server": {
+   "meta": {
+    "title": "How to Install Zabbix on Ubuntu 24.04 – Complete Guide",
+    "description": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
+    "image": "/images/zabbix-featured.webp"
+   },
+   "hero": {
+    "badge": "Monitoring · Open Source",
+    "h1": [
+     "How to Install and Configure Zabbix",
+     "on Ubuntu Server 24.04"
+    ],
+    "lead": "Complete step-by-step Zabbix 8.0 LTS guide on Ubuntu 24.04 with MariaDB, Apache, Linux & Windows Agent setup, triggers, dashboards, and hardening.",
+    "meta": "Published December 14, 2026 | 18 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "headline": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
+    "image": "/images/zabbix-featured.webp"
+   },
+   "faq": [
+    {
+     "q": "What is Zabbix used for?",
+     "a": "Zabbix is an open-source monitoring platform used to track server health, CPU, memory, disk capacity, network interfaces, services, virtual machines, and applications from a centralized dashboard."
+    },
+    {
+     "q": "Is Zabbix free and open source?",
+     "a": "Yes. Zabbix is released under open-source licensing with no per-host, per-metric, or enterprise feature paywalls."
+    },
+    {
+     "q": "Can Zabbix monitor Windows and Linux servers?",
+     "a": "Yes. Zabbix provides native packages for Ubuntu and other Linux distributions as well as official MSI installers for Windows servers and workstations."
+    },
+    {
+     "q": "What is the difference between Zabbix Agent and Agent 2?",
+     "a": "Classic Zabbix Agent is written in C, whereas Zabbix Agent 2 is written in Go with native concurrency, persistent connections, and built-in plugins for services such as Docker, systemd, MySQL, and PostgreSQL."
+    },
+    {
+     "q": "Does Zabbix support network monitoring?",
+     "a": "Yes. Zabbix monitors switches, routers, and firewalls via SNMP, ICMP ping, and interface discovery templates."
+    },
+    {
+     "q": "Can Zabbix monitor multiple office locations?",
+     "a": "Yes. You can deploy a Zabbix Proxy at remote offices or cloud VPCs to collect metrics locally and forward them securely to the central Zabbix Server."
+    },
+    {
+     "q": "Is Zabbix suitable for production environments?",
+     "a": "Yes. Zabbix 8.0 LTS is designed for production deployments when paired with dedicated database storage, TLS encryption, restricted firewall rules, and tested backups."
+    },
+    {
+     "q": "How do I back up Zabbix?",
+     "a": "Back up both the Zabbix MariaDB/PostgreSQL database (using mysqldump or pg_dump) and /etc/zabbix configuration files to off-node storage, and test restores regularly."
+    }
+   ]
   }
  },
  "cards": [
+  {
+   "slug": "blog-install-configure-zabbix-ubuntu-server",
+   "tag": "Monitoring · Open Source",
+   "meta": "18 min read",
+   "title": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
+   "excerpt": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
+   "image": "/images/zabbix-featured.webp",
+   "alt": "Isometric illustration of a central Zabbix monitoring server on Ubuntu collecting metrics from Linux, Windows, and network devices"
+  },
+  {
+   "slug": "blog-install-configure-proxmox-backup-server",
+   "tag": "Virtualization · Open Source",
+   "meta": "16 min read",
+   "title": "How to Install and Configure Proxmox Backup Server on Debian",
+   "excerpt": "Step-by-step Proxmox Backup Server 4.1 setup on Debian 13 (Trixie): datastores, Proxmox VE integration, verify, prune, GC, encryption, and remote sync.",
+   "image": "/images/pbs-featured.webp",
+   "alt": "Isometric illustration of a Proxmox VE virtualization cluster sending encrypted backup chunks over TLS to a dedicated Proxmox Backup Server on Debian"
+  },
+  {
+   "slug": "blog-install-configure-wazuh-siem-ubuntu-server",
+   "tag": "Cybersecurity · Open Source",
+   "meta": "16 min read",
+   "title": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04",
+   "excerpt": "Step-by-step Wazuh 4.14 installation on Ubuntu 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+   "image": "/images/wazuh-featured.webp",
+   "alt": "Isometric illustration of a central Wazuh SIEM server on Ubuntu receiving encrypted security telemetry from Linux, Windows, and cloud endpoints"
+  },
   {
    "slug": "blog-install-proxmox-ve-bare-metal-server",
    "tag": "Virtualization · Open Source",
