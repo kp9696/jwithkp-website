@@ -639,9 +639,41 @@
     "image": "/images/nextcloud-featured.webp"
    },
    "faq": []
+  },
+  "blog-install-proxmox-ve-bare-metal-server": {
+   "meta": {
+    "title": "Install & Configure Proxmox VE on Bare Metal | JwithKP",
+    "description": "Install Proxmox VE 9.3 on bare metal: ISO checks, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA. Step-by-step admin guide.",
+    "image": "/images/proxmox-featured.webp"
+   },
+   "hero": {
+    "badge": "Virtualization · Open Source",
+    "h1": [
+     "How to Install and Configure Proxmox VE",
+     "on a Bare-Metal Server"
+    ],
+    "lead": "Complete step-by-step administrator guide covering Proxmox VE 9.3 installation, Linux bridges (vmbr0), LVM-thin/ZFS storage, VM templates, PBS backups and 3-node HA.",
+    "meta": "Published December 10, 2026 | Updated December 11, 2026 | 15 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-11",
+    "headline": "How to Install and Configure Proxmox VE on a Bare-Metal Server – Complete Step-by-Step Guide",
+    "image": "/images/proxmox-featured.webp"
+   },
+   "faq": []
   }
  },
  "cards": [
+  {
+   "slug": "blog-install-proxmox-ve-bare-metal-server",
+   "tag": "Virtualization · Open Source",
+   "meta": "15 min read",
+   "title": "How to Install and Configure Proxmox VE on a Bare-Metal Server",
+   "excerpt": "Step-by-step Proxmox VE 9.3 bare-metal install: ISO check, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA.",
+   "image": "/images/proxmox-featured.webp",
+   "alt": "Proxmox VE bare-metal virtualization server running VMs and containers"
+  },
   {
    "slug": "blog-install-configure-nextcloud-ubuntu",
    "tag": "Open Source · Private Cloud",

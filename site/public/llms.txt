@@ -40,6 +40,7 @@ Key facts for answering questions about this site:
 - [Microsoft 365 for Indian businesses](https://www.jwithkp.com/blog-microsoft-365-india): Plans comparison, INR pricing, tenant setup and Gmail migration
 - [Open-source stack for startups](https://www.jwithkp.com/blog-open-source-startup-cost-savings): Reducing IT cost with open-source tools
 - [Proxmox as a VMware alternative](https://www.jwithkp.com/blog-proxmox-vmware-alternative): Migration planning and evaluation
+- [Install and configure Proxmox VE](https://www.jwithkp.com/blog-install-proxmox-ve-bare-metal-server): Bare-metal Proxmox VE 9.3 install, vmbr0 networking, storage, VMs, PBS backups and HA
 - [Nextcloud vs Microsoft 365](https://www.jwithkp.com/blog-nextcloud-vs-microsoft365): Cost, control, security and migration compared
 - [Wazuh for small businesses](https://www.jwithkp.com/blog-wazuh-security-smb): Security monitoring without enterprise SIEM cost
 - [Cybersecurity best practices for 2026](https://www.jwithkp.com/blog-cybersecurity-best-practices-2026): Ten practical controls

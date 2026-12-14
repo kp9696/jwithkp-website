@@ -31,6 +31,9 @@ export interface RouteDef {
 
 const TODAY = '2026-12-02'
 
+const PROXMOX_SLUG = 'blog-install-proxmox-ve-bare-metal-server'
+const PROXMOX_IMAGE_ALT = 'Isometric Proxmox VE bare-metal server illustration with an orange virtualization layer connecting virtual machine and container nodes above the rack'
+
 const lm = (path: string) => lastmodByPath[path] ?? TODAY
 
 const base: RouteDef[] = [
@@ -107,13 +110,17 @@ const postRoutes: RouteDef[] = postSlugs.map((slug) => {
   const d = docs[slug]
   const path = `/${slug}`
   const url = `${site.origin}${path}`
-  const image = d.article.image ?? `${site.origin}${site.ogImage}`
+  const isProxmox = slug === PROXMOX_SLUG
+  const image = d.article.image
+    ? (isProxmox ? `${site.origin}${d.article.image}` : d.article.image)
+    : `${site.origin}${site.ogImage}`
   return {
     meta: {
       path,
       title: d.meta.title,
       description: d.meta.description,
       image: d.meta.image || undefined,
+      ...(isProxmox ? { imageAlt: PROXMOX_IMAGE_ALT, imageWidth: 1200, imageHeight: 675 } : {}),
       ogType: 'article',
       ogArticle: {
         publishedTime: d.article.datePublished ?? '',

@@ -8,6 +8,8 @@ import { docs, postCards, postSlugs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
 import NotFound from '@/pages/NotFound'
 
+const PROXMOX_SLUG = 'blog-install-proxmox-ve-bare-metal-server'
+
 function ArticleSkeleton() {
   return (
     <div className="animate-pulse space-y-6 py-4" aria-busy="true" aria-label="Loading article">
@@ -49,7 +51,7 @@ export default function BlogPost({ slug }: { slug: string }) {
           </Link>
           {html ? (
             <>
-              <HtmlContent html={html} />
+              <HtmlContent html={html} enhanceCodeBlocks={slug === PROXMOX_SLUG} />
               {d.faq.length > 0 && (
                 <div className="mt-8">
                   <FaqList items={d.faq} />

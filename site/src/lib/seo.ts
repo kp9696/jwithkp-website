@@ -6,6 +6,9 @@ export interface PageMeta {
   description: string
   noindex?: boolean
   image?: string
+  imageAlt?: string
+  imageWidth?: number
+  imageHeight?: number
   breadcrumbs?: { name: string; path: string }[]
   faq?: { q: string; a: string }[]
   /** Extra schema.org nodes for this page (Service, Article, ItemList ...). */
@@ -97,12 +100,19 @@ export function headTags(m: PageMeta): string {
       `<meta property="og:site_name" content="${site.short}" />`,
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:image" content="${image}" />`,
-      ...(m.image ? [] : [`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`]),
+      ...(m.image ? [
+        ...(m.imageWidth && m.imageHeight ? [
+          `<meta property="og:image:width" content="${m.imageWidth}" />`,
+          `<meta property="og:image:height" content="${m.imageHeight}" />`,
+        ] : []),
+        ...(m.imageAlt ? [`<meta property="og:image:alt" content="${esc(m.imageAlt)}" />`] : []),
+      ] : [`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`]),
       `<meta name="twitter:card" content="summary_large_image" />`,
       `<meta name="twitter:site" content="@JwithKP" />`,
       `<meta name="twitter:title" content="${esc(title)}" />`,
       `<meta name="twitter:description" content="${esc(m.description)}" />`,
       `<meta name="twitter:image" content="${image}" />`,
+      ...(m.imageAlt ? [`<meta name="twitter:image:alt" content="${esc(m.imageAlt)}" />`] : []),
       `<script type="application/ld+json">${json(graphFor(m))}</script>`,
     )
   }

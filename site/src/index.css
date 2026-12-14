@@ -50,6 +50,15 @@
   .legacy .c-faq p { @apply mb-0 text-base text-slate-600; }
   .legacy .c-table-wrap { @apply my-6 overflow-x-auto rounded-xl border border-slate-200; }
   .legacy .c-table-wrap table { @apply my-0 min-w-[560px]; }
+  .legacy .article-table-wrap caption { @apply px-4 pt-3 pb-2 text-left text-sm font-semibold text-navy; }
+  .legacy .code-block { @apply my-6 overflow-hidden rounded-xl border border-slate-800 bg-slate-950; }
+  .legacy .code-block .code-toolbar { @apply flex items-center justify-between gap-3 border-b border-white/10 bg-slate-900 px-4 py-2; }
+  .legacy .code-block .code-label { @apply min-w-0 break-words text-xs font-semibold uppercase tracking-wider text-slate-300; }
+  .legacy .code-block .code-actions { @apply flex shrink-0 items-center gap-2; }
+  .legacy .code-block .code-copy { @apply cursor-pointer rounded-md border border-white/20 bg-transparent px-2.5 py-1 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 hover:text-white; }
+  .legacy .code-block pre { @apply my-0 overflow-x-auto overscroll-x-contain rounded-none border-0 bg-transparent p-4 pr-6 font-mono text-sm leading-relaxed text-slate-100; }
+  .legacy .code-block pre:focus-visible { @apply outline-2 outline-offset-[-2px] outline-brand; }
+  .legacy .code-block code { @apply bg-transparent p-0 text-inherit; }
   .legacy .c-btn { @apply inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-brand-dark hover:no-underline; }
   .legacy .c-checks { @apply list-none pl-0; }
   .legacy figure, .legacy img { @apply max-w-full; }
