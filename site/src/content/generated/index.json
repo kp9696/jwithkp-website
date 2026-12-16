@@ -806,9 +806,74 @@
      "a": "Back up both the Zabbix MariaDB/PostgreSQL database (using mysqldump or pg_dump) and /etc/zabbix configuration files to off-node storage, and test restores regularly."
     }
    ]
+  },
+  "blog-deploy-fortigate-firewall-smb-200-users": {
+   "meta": {
+    "title": "How to Deploy FortiGate Firewall for SMBs - Complete Guide",
+    "description": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
+    "image": "/images/fortigate-smb-featured.webp"
+   },
+   "hero": {
+    "badge": "Network Security · Fortinet",
+    "h1": [
+     "How to Deploy FortiGate Firewall",
+     "for a Small Business with Up to 200 Users"
+    ],
+    "lead": "A practical, documentation-based deployment guide covering model selection, VLAN segmentation, firewall policy, IPsec VPN, SD-WAN, high availability and ongoing operations on FortiOS 8.0.",
+    "meta": "Published December 15, 2026 | 65 min read"
+   },
+   "article": {
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "headline": "How to Deploy FortiGate Firewall for a Small Business with Up to 200 Users",
+    "image": "/images/fortigate-smb-featured.webp"
+   },
+   "faq": [
+    {
+     "q": "Which FortiGate model is right for 200 users?",
+     "a": "The FortiGate 120G is a comfortable fit for a 200-user site that needs several security profiles, two WAN links, a dedicated management port and room to grow. The 70G or 71G can work for a smaller budget and lower inspection load, while the 90G or 91G sits in between. Size against measured throughput and the datasheet threat-protection figure, not the user count alone."
+    },
+    {
+     "q": "Do I need FortiGuard subscriptions with a FortiGate?",
+     "a": "Yes, if you want current antivirus, IPS, web filtering, application control and similar signature-based protection. The hardware purchase does not automatically include ongoing FortiGuard updates. Confirm the bundle, term and renewal cost before you commit to the design."
+    },
+    {
+     "q": "Can a FortiGate replace an existing router and firewall?",
+     "a": "In many small businesses it can replace the edge router and firewall because it provides routing, NAT, VLAN interfaces, DHCP, VPN and security inspection. You may still need a core switch, wireless controller or ISP modem. Check that the FortiGate has enough ports, PoE or FortiLink capacity for the rest of the network."
+    },
+    {
+     "q": "Does FortiOS 8.0 still support SSL VPN?",
+     "a": "FortiOS 8.0 removed SSL VPN tunnel mode. Plan remote access around IPsec IKEv2 with a current FortiClient release, or check the migration guidance for your exact FortiOS build. Do not design a new remote-access service around the old SSL VPN tunnel workflow."
+    },
+    {
+     "q": "How many public IP addresses do I need?",
+     "a": "One public address per service you publish through a virtual IP is the simplest model, and outbound users can share a single WAN address through NAT. You do not need a public address per user. If two ISPs are used, decide which ISP owns each published service and test inbound reachability on both paths."
+    },
+    {
+     "q": "Should a small business use active-passive or active-active HA?",
+     "a": "Active-passive is usually easier to operate and troubleshoot, and it is the default recommendation for most single-site SMBs. Active-active is supported on these models but does not automatically double throughput for every traffic pattern. Choose it only after a design review and failover testing."
+    },
+    {
+     "q": "Does HA share FortiGuard licences between two FortiGates?",
+     "a": "Not generally. Single FortiGuard licence sharing in an active-passive cluster is limited to specific F-series models ordered with an HA SKU. A FortiGate 70G or 120G pair should each have its own subscriptions and support entitlement unless Fortinet documentation for the exact SKU says otherwise."
+    },
+    {
+     "q": "Can I manage the FortiGate remotely?",
+     "a": "Manage it through an IPsec VPN or a dedicated out-of-band management network. Do not expose the administrative GUI or SSH to the internet. Restrict administrator trusted hosts, use unique named accounts and enable multi-factor authentication where your deployment supports it."
+    }
+   ]
   }
  },
  "cards": [
+  {
+   "slug": "blog-deploy-fortigate-firewall-smb-200-users",
+   "tag": "Network Security · Fortinet",
+   "meta": "65 min read",
+   "title": "How to Deploy FortiGate Firewall for SMBs (Up to 200 Users)",
+   "excerpt": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
+   "image": "/images/fortigate-smb-featured.webp",
+   "alt": "Isometric illustration of a FortiGate firewall protecting employee, guest, server, and internet network segments for a small business"
+  },
   {
    "slug": "blog-install-configure-zabbix-ubuntu-server",
    "tag": "Monitoring · Open Source",

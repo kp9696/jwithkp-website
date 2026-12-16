@@ -48,6 +48,7 @@ Key facts for answering questions about this site:
 - [Cybersecurity best practices for 2026](https://www.jwithkp.com/blog-cybersecurity-best-practices-2026): Ten practical controls
 - [ntopng network monitoring](https://www.jwithkp.com/blog-ntopng-network-monitoring): Traffic visibility and analysis
 - [Install and configure Zabbix on Ubuntu](https://www.jwithkp.com/blog-install-configure-zabbix-ubuntu-server): Zabbix 8.0 LTS on Ubuntu 24.04 with MariaDB, Agent, triggers, dashboards and hardening
+- [Deploy a FortiGate firewall for an SMB](https://www.jwithkp.com/blog-deploy-fortigate-firewall-smb-200-users): FortiOS 8.0 deployment for up to 200 users with VLANs, policy, IPsec, SD-WAN and HA
 - [Top 15 HRMS features](https://www.jwithkp.com/blog-top-15-hrms-features): What to look for in HR software
 - [JwithKP HRMS pricing](https://www.jwithkp.com/blog-jwithkp-hrms-pricing): HRMS plans and costs
 

@@ -52,6 +52,11 @@ const LOCAL_FEATURED_META: Record<string, { alt: string; width: number; height: 
     width: 1200,
     height: 675,
   },
+  'blog-deploy-fortigate-firewall-smb-200-users': {
+    alt: 'Isometric illustration of a FortiGate firewall protecting employee, guest, server, and internet network segments for a small business',
+    width: 1200,
+    height: 675,
+  },
 }
 
 const lm = (path: string) => lastmodByPath[path] ?? TODAY

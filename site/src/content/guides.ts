@@ -15,6 +15,7 @@ export const guideGroups: GuideGroup[] = [
   { title: 'Security', intro: 'Practical security for small teams: what to do first, and how to get visibility without an enterprise budget.', cards: [
     { title: 'Guide: 10 Cybersecurity Best Practices for 2026', text: 'Multi-factor sign-in, endpoint security, ransomware protection, network security and monitoring, in plain language.', to: '/blog-cybersecurity-best-practices-2026', cta: 'Read guide', to2: '/services/cybersecurity', cta2: 'Cybersecurity services' },
     { title: 'Guide: Affordable Security Monitoring with Wazuh', text: 'Define alert ownership, tune rules and set dashboard priorities so a SIEM stays useful instead of noisy.', to: '/blog-wazuh-security-smb', cta: 'Read guide', to2: '/services/cybersecurity', cta2: 'Security services' },
+    { title: 'Deploy a FortiGate Firewall for an SMB', text: 'FortiOS 8.0 deployment for up to 200 users: model sizing, VLANs, firewall policy, IPsec, SD-WAN, HA and operations.', to: '/blog-deploy-fortigate-firewall-smb-200-users', cta: 'Read guide', to2: '/services/network-design', cta2: 'Network design' },
   ] },
   { title: 'Collaboration and HR software', intro: 'Choosing how your team shares files and manages people, with the trade-offs laid out.', cards: [
     { title: 'Guide: Nextcloud vs Microsoft 365', text: 'Compare recurring cloud licences with self-hosted collaboration across cost, control, maintenance and support.', to: '/blog-nextcloud-vs-microsoft365', cta: 'Read guide', to2: '/roi-calculator', cta2: 'Estimate savings' },

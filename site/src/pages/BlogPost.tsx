@@ -14,6 +14,7 @@ const ENHANCED_CODE_SLUGS = new Set([
   'blog-install-configure-proxmox-backup-server',
   'blog-install-configure-nextcloud-ubuntu',
   'blog-install-configure-zabbix-ubuntu-server',
+  'blog-deploy-fortigate-firewall-smb-200-users',
 ])
 
 function ArticleSkeleton() {
