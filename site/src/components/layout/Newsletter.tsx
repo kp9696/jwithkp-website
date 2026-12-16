@@ -1,30 +1,23 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
+import { submitNewsletter } from '@/lib/newsletter'
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [trap, setTrap] = useState('')
-  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'error' | 'fast'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
   const loaded = useRef(Date.now())
 
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (trap) return
-    if (Date.now() - loaded.current < 2500) return setState('fast')
     setState('sending')
-    try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, consent: 'yes', trap, elapsedMs: Date.now() - loaded.current }),
-      })
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean }
-      if (!res.ok || !data.ok) throw new Error('not accepted')
+    const result = await submitNewsletter({ email, consent, trap, elapsedMs: Date.now() - loaded.current })
+    if (result.status === 'ok') {
       setEmail('')
       setConsent(false)
       setState('ok')
-    } catch {
+    } else {
       setState('error')
     }
   }
@@ -43,10 +36,9 @@ export function Newsletter() {
           <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand" />
           <span>I agree to receive the newsletter by email and can unsubscribe at any time. See the <a href="/privacy-policy" className="underline hover:text-white">Privacy Policy</a>.</span>
         </label>
-        <p role="status" aria-live="polite" className={`text-xs ${state === 'error' || state === 'fast' ? 'text-red-300' : 'text-emerald-300'}`}>
+        <p role="status" aria-live="polite" className={`text-xs ${state === 'error' ? 'text-red-300' : 'text-emerald-300'}`}>
           {state === 'ok' && 'Thanks. Your email is on the list. You can unsubscribe at any time by writing to us.'}
           {state === 'error' && 'Sorry, that did not go through. Please try again, or email us and we will add you.'}
-          {state === 'fast' && 'That was quick. Please try again in a moment.'}
         </p>
       </form>
     </div>

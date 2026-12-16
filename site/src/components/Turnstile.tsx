@@ -14,6 +14,7 @@ export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
   useEffect(() => {
     if (!siteKey || !box.current) return
     let id: string | undefined
+    let scriptEl: HTMLScriptElement | null = null
     const mount = () => {
       if (!box.current || !window.turnstile || id) return
       id = window.turnstile.render(box.current, { sitekey: siteKey, callback: onToken, 'expired-callback': () => onToken(''), 'error-callback': () => onToken('') })
@@ -27,9 +28,13 @@ export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
         s.async = true
         document.head.appendChild(s)
       }
+      scriptEl = s
       s.addEventListener('load', mount)
     }
-    return () => { if (id) window.turnstile?.remove(id) }
+    return () => {
+      scriptEl?.removeEventListener('load', mount)
+      if (id) window.turnstile?.remove(id)
+    }
   }, [siteKey, onToken])
 
   return siteKey ? <div ref={box} className="min-h-[65px]" /> : null

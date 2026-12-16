@@ -6,6 +6,7 @@ import { COOKIE_SETTINGS_EVENT } from '@/components/Analytics'
 import { serviceLinks, solutionLinks } from '@/content/nav'
 import { site } from '@/content/site'
 import { trackContactClick } from '@/lib/analytics'
+import { useClientYear } from '@/lib/useHydrationSafeTime'
 
 const resources = [
   { label: 'IT Assessment', to: '/it-assessment' },
@@ -46,6 +47,8 @@ function Col({ title, links }: { title: string; links: { label: string; to: stri
 }
 
 export function Footer() {
+  const year = useClientYear()
+
   return (
     <footer className="bg-navy text-slate-300">
       <div className="container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -77,7 +80,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            &copy; {year === null ? '' : `${year} `}{site.legalName}. All rights reserved.
             {site.gstin ? ` GSTIN ${site.gstin}.` : ''}
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">

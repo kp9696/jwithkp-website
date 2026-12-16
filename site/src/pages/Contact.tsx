@@ -6,12 +6,12 @@ import { Card, CardContent } from '@/components/ui/card'
 import { FormField, formFieldClass } from '@/components/ui/form-field'
 import { PageHero } from '@/components/sections/common'
 import { Turnstile } from '@/components/Turnstile'
-import { budgetOptions, serviceOptions, type EnquiryInput } from '@/lib/enquiry'
+import { budgetOptions, serviceOptions, servicePresetFromSearch, teamSizeOptions, teamSizePresetFromSearch, type EnquiryInput } from '@/lib/enquiry'
 import { pushEvent, trackGenerateLead } from '@/lib/analytics'
 import { useEnquiryForm } from '@/lib/useEnquiryForm'
 import { site } from '@/content/site'
 
-const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: '', budget: '', message: '', website: '', startedAt: 0 }
+const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: '', budget: '', teamSize: '', message: '', website: '', startedAt: 0 }
 
 export default function Contact() {
   const form = useEnquiryForm(empty, (payload) => {
@@ -19,12 +19,12 @@ export default function Contact() {
     trackGenerateLead('contact_form')
   })
 
-  // Prefill service from URL: /contact?service=cloud or /contact?intent=call
+  // Prefill service and team size from URL: /contact?service=cloud, /contact?intent=call&size=11-25
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search)
-    const service = q.get('service')
-    const preset = service && serviceOptions.some((s) => s.value === service) ? service : q.get('intent') === 'call' ? 'call' : ''
+    const preset = servicePresetFromSearch(window.location.search)
     if (preset) form.setValue('service', preset)
+    const size = teamSizePresetFromSearch(window.location.search)
+    if (size) form.setValue('teamSize', size)
   }, [])
 
   async function onSubmit(e: FormEvent) {
@@ -72,7 +72,7 @@ export default function Contact() {
                     <FormField id="email" label="Business email" error={form.errors.email}><input id="email" type="email" className={formFieldClass} autoComplete="email" value={form.data.email} onChange={form.set('email')} required {...form.err('email')} /></FormField>
                     <FormField id="phone" label="Phone number" optional error={form.errors.phone}><input id="phone" type="tel" className={formFieldClass} autoComplete="tel" value={form.data.phone} onChange={form.set('phone')} {...form.err('phone')} /></FormField>
                   </div>
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-3">
                     <FormField id="service" label="Service required" error={form.errors.service}>
                       <select id="service" className={formFieldClass} value={form.data.service} onChange={form.set('service')} required {...form.err('service')}>
                         <option value="" disabled>Choose one</option>
@@ -83,6 +83,12 @@ export default function Contact() {
                       <select id="budget" className={formFieldClass} value={form.data.budget} onChange={form.set('budget')}>
                         <option value="">Choose one</option>
                         {budgetOptions.map((b) => <option key={b} value={b}>{b}</option>)}
+                      </select>
+                    </FormField>
+                    <FormField id="teamSize" label="Team size" optional>
+                      <select id="teamSize" className={formFieldClass} value={form.data.teamSize ?? ''} onChange={form.set('teamSize')}>
+                        <option value="">Choose one</option>
+                        {teamSizeOptions.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                       </select>
                     </FormField>
                   </div>

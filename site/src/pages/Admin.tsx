@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Download, LogOut, Search } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { serviceOptions } from '@/lib/enquiry'
+import { LatestRequestGuard } from '@/lib/latestRequest'
 
 interface User { id: number; email: string; name: string; role: 'admin' | 'sales' }
 interface Row { id: number; reference: string; created_at: string; name: string; company: string; email: string; service: string; status: string; preview: string }
@@ -60,15 +61,31 @@ function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
   const [notes, setNotes] = useState('')
   const [saved, setSaved] = useState('')
 
+  const listGuardRef = useRef<LatestRequestGuard | null>(null)
+  if (!listGuardRef.current) listGuardRef.current = new LatestRequestGuard()
+
   const load = useCallback(async () => {
+    const req = listGuardRef.current?.begin()
+    if (!req) return
     const p = new URLSearchParams({ page: String(page) })
     if (status) p.set('status', status)
     if (q.trim()) p.set('q', q.trim())
-    const r = await api<List>(`/api/admin/enquiries?${p}`)
-    if (r.status === 401) return onLogout()
-    if (r.ok) setList(r.data)
+    try {
+      const r = await api<List>(`/api/admin/enquiries?${p}`, { signal: req.signal })
+      if (!req.isCurrent()) return
+      if (r.status === 401) return onLogout()
+      if (r.ok) setList(r.data)
+    } catch {
+      return
+    }
   }, [page, status, q, onLogout])
-  useEffect(() => { const t = setTimeout(load, q ? 250 : 0); return () => clearTimeout(t) }, [load, q])
+  useEffect(() => {
+    const t = setTimeout(load, q ? 250 : 0)
+    return () => {
+      clearTimeout(t)
+      listGuardRef.current?.invalidate()
+    }
+  }, [load, q])
 
   async function show(id: number) {
     const r = await api<{ item: Detail }>(`/api/admin/enquiries/${id}`)

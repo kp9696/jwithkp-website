@@ -1,18 +1,15 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { routes, notFound, admin } from '@/routes'
-import { fullTitle } from '@/lib/seo'
+import { applyHeadMetadata } from '@/lib/seo'
 import { Analytics } from '@/components/Analytics'
 
-/** Keeps the tab title and description right after client-side navigation (the first load is prerendered). */
+/** Keeps title, description, canonical, robots, OG/Twitter and JSON-LD right after client-side navigation. */
 function RouteEffects() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     const r = routes.find((x) => x.meta.path === pathname) ?? (pathname === '/admin' ? admin : notFound)
-    document.title = fullTitle(r.meta.title)
-    document.querySelector('meta[name="description"]')?.setAttribute('content', r.meta.description)
-    const canon = document.querySelector('link[rel="canonical"]')
-    if (canon) canon.setAttribute('href', `https://www.jwithkp.com${pathname === '/' ? '/' : pathname}`)
+    applyHeadMetadata(r.meta)
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash])

@@ -1,6 +1,6 @@
 import type { Ctx } from '../_lib/types'
-import { fail, hashIp, json, readJson, sameOrigin, withinLimit } from '../_lib/http'
-import { newsletterConfirmation, sendMail } from '../_lib/email'
+import { fail, hashIp, json, readJson, sameOrigin, withinLimit } from '../_lib/http.ts'
+import { newsletterConfirmation, sendMail } from '../_lib/email.ts'
 
 function isValidEmail(s: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)
@@ -12,9 +12,10 @@ export const onRequestPost = async (ctx: Ctx) => {
   const raw = await readJson<Record<string, unknown>>(request)
   if (!raw) return fail(400, 'Invalid request.')
 
-  // Bot traps: filled honeypot or implausibly fast submit → silent success
+  if (typeof raw.trap === 'string' && raw.trap !== '') return fail(400, 'Please check the form and try again.')
+
   const elapsed = Number(raw.elapsedMs)
-  if ((typeof raw.trap === 'string' && raw.trap !== '') || (Number.isFinite(elapsed) && elapsed < 2500)) return json({ ok: true })
+  if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 2500) console.info('Fast newsletter submission: continuing with normal validation')
 
   const email = typeof raw.email === 'string' ? raw.email.trim().toLowerCase() : ''
   const consent = raw.consent === 'yes' || raw.consent === true
@@ -29,17 +30,21 @@ export const onRequestPost = async (ctx: Ctx) => {
   const ipHash = await hashIp(request, env)
   if (!(await withinLimit(env.DB, `nl:${ipHash}`, 3, 3600))) return fail(429, 'Too many requests. Please try again later.')
 
+  let inserted = false
   try {
     await env.DB.prepare(
       `INSERT INTO newsletter_subscriptions (email, subscribed_at, ip_hash) VALUES (?1, ?2, ?3)`,
     )
       .bind(email, Math.floor(Date.now() / 1000), ipHash)
       .run()
+    inserted = true
   } catch (err) {
     if (!String(err).includes('UNIQUE')) throw err
     // Already subscribed — return ok silently (don't reveal whether email exists)
   }
 
-  ctx.waitUntil(sendMail(env, newsletterConfirmation(env, email)))
+  if (inserted) {
+    ctx.waitUntil(sendMail(env, newsletterConfirmation(env, email)))
+  }
   return json({ ok: true })
 }

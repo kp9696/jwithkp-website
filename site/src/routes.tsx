@@ -104,11 +104,11 @@ const service: RouteDef[] = servicePages.map((p) => ({
 
 const tools: RouteDef[] = [
   { meta: { path: '/it-consultancy-packages', ...pageMeta['it-consultancy-packages'], breadcrumbs: [{ name: 'Services', path: '/services' }, { name: 'IT Consultancy Packages', path: '/it-consultancy-packages' }] }, element: <ConsultancyPackages />, lastmod: TODAY },
-  { meta: { path: '/guides', ...pageMeta.guides, breadcrumbs: [{ name: 'Guides', path: '/guides' }] }, element: <Guides />, lastmod: TODAY },
+  { meta: { path: '/guides', ...pageMeta.guides, breadcrumbs: [{ name: 'Guides', path: '/guides' }] }, element: <Guides />, lastmod: lm('/guides') },
   { meta: { path: '/it-cost-estimator', ...pageMeta['it-cost-estimator'], breadcrumbs: [{ name: 'IT Cost Estimator', path: '/it-cost-estimator' }] }, element: <Estimator />, lastmod: lm('/it-cost-estimator') },
   { meta: { path: '/roi-calculator', ...pageMeta['roi-calculator'], breadcrumbs: [{ name: 'ROI Calculator', path: '/roi-calculator' }] }, element: <Roi />, lastmod: lm('/roi-calculator') },
   { meta: { path: '/startup-it-checklist', ...pageMeta['startup-it-checklist'], breadcrumbs: [{ name: 'Startup IT Checklist', path: '/startup-it-checklist' }] }, element: <Checklist />, lastmod: lm('/startup-it-checklist') },
-  { meta: { path: '/insights', ...pageMeta.insights, breadcrumbs: [{ name: 'Insights', path: '/insights' }] }, element: <Insights />, lastmod: TODAY },
+  { meta: { path: '/insights', ...pageMeta.insights, breadcrumbs: [{ name: 'Insights', path: '/insights' }] }, element: <Insights />, lastmod: lm('/insights') },
 ]
 
 // Pages whose body was converted from the previous site.

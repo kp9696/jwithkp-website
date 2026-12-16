@@ -753,7 +753,7 @@
   },
   "blog-install-configure-zabbix-ubuntu-server": {
    "meta": {
-    "title": "How to Install Zabbix on Ubuntu 24.04 – Complete Guide",
+    "title": "Install Zabbix on Ubuntu 24.04: Complete Guide",
     "description": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
     "image": "/images/zabbix-featured.webp"
    },
@@ -809,7 +809,7 @@
   },
   "blog-deploy-fortigate-firewall-smb-200-users": {
    "meta": {
-    "title": "How to Deploy FortiGate Firewall for SMBs - Complete Guide",
+    "title": "FortiGate Firewall for SMBs: 200-User Deployment",
     "description": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
     "image": "/images/fortigate-smb-featured.webp"
    },

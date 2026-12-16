@@ -1,5 +1,5 @@
 import type { Env } from './types'
-import { SERVICE_LABELS, type EnquiryInput } from './validate'
+import { SERVICE_LABELS, type EnquiryInput } from './validate.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

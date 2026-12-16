@@ -42,11 +42,11 @@ export interface EstimateResult {
 let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft-365-plans-and-pricing';
 
   let DATA = {
-    asOf: '2026-10-15',
+    asOf: '2026-12-16',
     fx: {
-      usdInr: 95.0317,
-      label: '₹95.0317 per US$ (RBI reference rate, 14 October 2026)',
-      note: 'RBI reference rate, published by FBIL, as at 1.00 pm on 14 October 2026. The rate moves daily, and USD-priced items move with it.',
+      usdInr: 92.2130,
+      label: '₹92.2130 per US$ (RBI reference rate, 15 December 2026)',
+      note: 'RBI reference rate, published by FBIL, as at 1.00 pm on 15 December 2026. The rate moves daily, and USD-priced items move with it.',
       url: 'https://www.rbi.org.in/'
     },
     prices: {

@@ -1,25 +1,58 @@
 // Enquiry submission: POST /api/enquiry (Cloudflare Pages Function: Turnstile, D1, email).
-export const serviceOptions = [
-  { value: 'call', label: 'A free 30-minute call (not sure yet)' },
-  { value: 'it-assessment', label: 'IT Infrastructure Assessment (Custom Scope Review)' },
-  { value: 'it-infrastructure-assessment', label: 'IT Infrastructure & Security Assessment (3–5 Day Package)' },
-  { value: 'startup-it-launch-pack', label: 'Startup IT Launch Pack (Package)' },
-  { value: 'managed-it-retainer', label: 'Managed IT Retainer (Package)' },
-  { value: 'it-infrastructure', label: 'IT Infrastructure & Server Management' },
-  { value: 'cloud', label: 'Cloud Solutions (Azure / AWS)' },
-  { value: 'network-design', label: 'Network & Firewall Security' },
-  { value: 'cybersecurity', label: 'Cybersecurity & Security Monitoring' },
-  { value: 'virtualization', label: 'Virtualization & Private Cloud (Proxmox / VMware)' },
-  { value: 'backup-dr', label: 'Backup & Disaster Recovery' },
-  { value: 'microsoft-365', label: 'Microsoft 365' },
-  { value: 'managed-it', label: 'IT Monitoring & Managed Support' },
-  { value: 'software-development', label: 'Web Application Development' },
-  { value: 'website-development', label: 'Website Development' },
-  { value: 'open-source', label: 'Open-Source Solutions' },
-  { value: 'commercial', label: 'Commercial IT Solutions' },
-]
+import { SERVICE_IDS, isServiceId, type ServiceId } from '../../shared/serviceIds.ts'
+
+const serviceLabels: Record<ServiceId, string> = {
+  call: 'A free 30-minute call (not sure yet)',
+  'it-assessment': 'IT Infrastructure Assessment (Custom Scope Review)',
+  'it-infrastructure-assessment': 'IT Infrastructure & Security Assessment (3–5 Day Package)',
+  'startup-it-launch-pack': 'Startup IT Launch Pack (Package)',
+  'managed-it-retainer': 'Managed IT Retainer (Package)',
+  'it-infrastructure': 'IT Infrastructure & Server Management',
+  cloud: 'Cloud Solutions (Azure / AWS)',
+  'network-design': 'Network & Firewall Security',
+  cybersecurity: 'Cybersecurity & Security Monitoring',
+  virtualization: 'Virtualization & Private Cloud (Proxmox / VMware)',
+  'backup-dr': 'Backup & Disaster Recovery',
+  'microsoft-365': 'Microsoft 365',
+  'managed-it': 'IT Monitoring & Managed Support',
+  'software-development': 'Web Application Development',
+  'website-development': 'Website Development',
+  'open-source': 'Open-Source Solutions',
+  commercial: 'Commercial IT Solutions',
+}
+
+export const serviceOptions = SERVICE_IDS.map((value) => ({ value, label: serviceLabels[value] }))
 
 export const budgetOptions = ['Not sure yet', 'Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 – ₹10 lakh', 'Above ₹10 lakh']
+
+export const teamSizeOptions: { value: string; label: string }[] = [
+  { value: 'just-me', label: 'Just me' },
+  { value: '2-10', label: '2–10' },
+  { value: '11-25', label: '11–25' },
+  { value: '26-50', label: '26–50' },
+  { value: '51-200', label: '51–200' },
+  { value: '200+', label: '200+' },
+]
+
+export function isTeamSize(v: string): boolean {
+  return teamSizeOptions.some((o) => o.value === v)
+}
+
+export function teamSizeLabel(v: string | undefined): string {
+  return teamSizeOptions.find((o) => o.value === v)?.label ?? ''
+}
+
+export function servicePresetFromSearch(search: string): ServiceId | '' {
+  const q = new URLSearchParams(search)
+  const service = q.get('service')
+  if (service && isServiceId(service)) return service
+  return q.get('intent') === 'call' ? 'call' : ''
+}
+
+export function teamSizePresetFromSearch(search: string): string {
+  const size = new URLSearchParams(search).get('size')
+  return size && isTeamSize(size) ? size : ''
+}
 
 export interface EnquiryInput {
   name: string
@@ -28,6 +61,7 @@ export interface EnquiryInput {
   phone: string
   service: string
   budget: string
+  teamSize?: string
   message: string
   website: string // honeypot: must stay empty
   startedAt: number
@@ -52,10 +86,12 @@ export type SubmitResult =
 
 export async function submitEnquiry(d: EnquiryInput, turnstileToken = ''): Promise<SubmitResult> {
   try {
+    const label = d.teamSize && isTeamSize(d.teamSize) ? teamSizeLabel(d.teamSize) : ''
+    const prefix = label && !d.message.trimStart().startsWith('Team size:') ? `Team size: ${label}. ` : ''
     const res = await fetch('/api/enquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...d, elapsedMs: Date.now() - d.startedAt, turnstileToken, sourcePage: window.location.pathname }),
+      body: JSON.stringify({ ...d, message: prefix + d.message, elapsedMs: Date.now() - d.startedAt, turnstileToken, sourcePage: window.location.pathname }),
     })
     const data = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; error?: string; fields?: EnquiryErrors }
     if (res.ok && data.ok) return { status: 'ok', reference: data.reference }

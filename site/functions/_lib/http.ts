@@ -5,10 +5,44 @@ export const json = (data: unknown, status = 200, headers: Record<string, string
 
 export const fail = (status: number, message: string, extra: Record<string, unknown> = {}) => json({ ok: false, error: message, ...extra }, status)
 
+/** Reads at most maxBytes from a request body, rejecting oversized payloads without buffering all of them. */
+async function readBoundedText(request: Request, maxBytes: number): Promise<string | null> {
+  const declared = Number(request.headers.get('Content-Length') ?? '')
+  if (Number.isFinite(declared) && declared > maxBytes) return null
+
+  const body = request.body
+  if (!body) {
+    const text = await request.text()
+    return new TextEncoder().encode(text).byteLength > maxBytes ? null : text
+  }
+
+  const reader = body.getReader()
+  const decoder = new TextDecoder()
+  let total = 0
+  let text = ''
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > maxBytes) {
+        await reader.cancel()
+        return null
+      }
+      text += decoder.decode(value, { stream: true })
+    }
+    return text + decoder.decode()
+  } catch {
+    return null
+  } finally {
+    try { reader.releaseLock() } catch { /* already released */ }
+  }
+}
+
 /** Reads a small JSON body. Returns null if it is missing, too large or not valid JSON. */
 export async function readJson<T>(request: Request, maxBytes = 20_000): Promise<T | null> {
-  const text = await request.text()
-  if (!text || text.length > maxBytes) return null
+  const text = await readBoundedText(request, maxBytes)
+  if (!text) return null
   try {
     const v = JSON.parse(text)
     return v && typeof v === 'object' ? (v as T) : null

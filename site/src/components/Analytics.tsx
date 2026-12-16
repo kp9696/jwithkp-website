@@ -102,7 +102,7 @@ export function Analytics() {
       role="region"
       aria-label="Cookie consent"
       tabIndex={-1}
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-200 bg-white/98 p-4 shadow-[0_-8px_30px_rgba(11,20,40,0.12)] backdrop-blur outline-none"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-200 bg-white p-4 shadow-[0_-8px_30px_rgba(11,20,40,0.12)] backdrop-blur outline-none"
     >
       <div className="container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-700">

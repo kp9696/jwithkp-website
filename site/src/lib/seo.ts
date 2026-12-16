@@ -1,4 +1,4 @@
-import { site } from '@/content/site'
+import { site } from '../content/site.ts'
 
 export interface PageMeta {
   path: string
@@ -73,48 +73,102 @@ export function graphFor(m: PageMeta) {
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
-/** The <head> tags for one page, as an HTML string (used at build time to prerender). */
-export function headTags(m: PageMeta): string {
+export interface HeadMetadata {
+  title: string
+  tags: Array<{ tag: 'meta' | 'link' | 'script'; attrs: Record<string, string>; content?: string }>
+  jsonLd?: unknown
+}
+
+/** Pure function that returns structured head metadata for a page. */
+export function metadataFor(m: PageMeta): HeadMetadata {
   const title = fullTitle(m.title)
   const url = canonicalFor(m.path)
   const image = `${site.origin}${m.image ?? site.ogImage}`
-  const tags = [
-    `<title>${esc(title)}</title>`,
-    `<meta name="description" content="${esc(m.description)}" />`,
-    `<meta name="author" content="${site.short}" />`,
-    `<meta name="robots" content="${m.noindex ? 'noindex, follow' : 'index, follow'}" />`,
+  const tags: HeadMetadata['tags'] = [
+    { tag: 'meta', attrs: { name: 'description', content: m.description, 'data-seo': 'managed' } },
+    { tag: 'meta', attrs: { name: 'author', content: site.short, 'data-seo': 'managed' } },
+    { tag: 'meta', attrs: { name: 'robots', content: m.noindex ? 'noindex, follow' : 'index, follow', 'data-seo': 'managed' } },
   ]
   if (!m.noindex) {
     tags.push(
-      `<link rel="canonical" href="${url}" />`,
-      `<link rel="alternate" hreflang="en-IN" href="${url}" />`,
-      `<link rel="alternate" hreflang="x-default" href="${url}" />`,
-      `<meta property="og:title" content="${esc(title)}" />`,
-      `<meta property="og:description" content="${esc(m.description)}" />`,
-      `<meta property="og:type" content="${m.ogType ?? 'website'}" />`,
-      ...(m.ogArticle ? [
-        `<meta property="article:published_time" content="${m.ogArticle.publishedTime}" />`,
-        ...(m.ogArticle.modifiedTime ? [`<meta property="article:modified_time" content="${m.ogArticle.modifiedTime}" />`] : []),
-      ] : []),
-      `<meta property="og:locale" content="en_IN" />`,
-      `<meta property="og:site_name" content="${site.short}" />`,
-      `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:image" content="${image}" />`,
-      ...(m.image ? [
-        ...(m.imageWidth && m.imageHeight ? [
-          `<meta property="og:image:width" content="${m.imageWidth}" />`,
-          `<meta property="og:image:height" content="${m.imageHeight}" />`,
-        ] : []),
-        ...(m.imageAlt ? [`<meta property="og:image:alt" content="${esc(m.imageAlt)}" />`] : []),
-      ] : [`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`]),
-      `<meta name="twitter:card" content="summary_large_image" />`,
-      `<meta name="twitter:site" content="@JwithKP" />`,
-      `<meta name="twitter:title" content="${esc(title)}" />`,
-      `<meta name="twitter:description" content="${esc(m.description)}" />`,
-      `<meta name="twitter:image" content="${image}" />`,
-      ...(m.imageAlt ? [`<meta name="twitter:image:alt" content="${esc(m.imageAlt)}" />`] : []),
-      `<script type="application/ld+json">${json(graphFor(m))}</script>`,
+      { tag: 'link', attrs: { rel: 'canonical', href: url, 'data-seo': 'managed' } },
+      { tag: 'link', attrs: { rel: 'alternate', hreflang: 'en-IN', href: url, 'data-seo': 'managed' } },
+      { tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default', href: url, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { property: 'og:title', content: title, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { property: 'og:description', content: m.description, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { property: 'og:type', content: m.ogType ?? 'website', 'data-seo': 'managed' } },
     )
+    if (m.ogArticle?.publishedTime) {
+      tags.push({ tag: 'meta', attrs: { property: 'article:published_time', content: m.ogArticle.publishedTime, 'data-seo': 'managed' } })
+    }
+    if (m.ogArticle?.modifiedTime) {
+      tags.push({ tag: 'meta', attrs: { property: 'article:modified_time', content: m.ogArticle.modifiedTime, 'data-seo': 'managed' } })
+    }
+    tags.push(
+      { tag: 'meta', attrs: { property: 'og:locale', content: 'en_IN', 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { property: 'og:site_name', content: site.short, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { property: 'og:url', content: url, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { property: 'og:image', content: image, 'data-seo': 'managed' } },
+    )
+    if (m.image) {
+      if (m.imageWidth && m.imageHeight) {
+        tags.push({ tag: 'meta', attrs: { property: 'og:image:width', content: String(m.imageWidth), 'data-seo': 'managed' } })
+        tags.push({ tag: 'meta', attrs: { property: 'og:image:height', content: String(m.imageHeight), 'data-seo': 'managed' } })
+      }
+      if (m.imageAlt) {
+        tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: m.imageAlt, 'data-seo': 'managed' } })
+      }
+    } else {
+      tags.push({ tag: 'meta', attrs: { property: 'og:image:width', content: '1200', 'data-seo': 'managed' } })
+      tags.push({ tag: 'meta', attrs: { property: 'og:image:height', content: '630', 'data-seo': 'managed' } })
+    }
+    tags.push(
+      { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image', 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { name: 'twitter:site', content: '@JwithKP', 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { name: 'twitter:title', content: title, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { name: 'twitter:description', content: m.description, 'data-seo': 'managed' } },
+      { tag: 'meta', attrs: { name: 'twitter:image', content: image, 'data-seo': 'managed' } },
+    )
+    if (m.imageAlt) {
+      tags.push({ tag: 'meta', attrs: { name: 'twitter:image:alt', content: m.imageAlt, 'data-seo': 'managed' } })
+    }
   }
-  return tags.join('\n    ')
+  return { title, tags, jsonLd: m.noindex ? undefined : graphFor(m) }
+}
+
+/** The <head> tags for one page, as an HTML string (used at build time to prerender). */
+export function headTags(m: PageMeta): string {
+  const { title, tags, jsonLd } = metadataFor(m)
+  const parts = [`<title>${esc(title)}</title>`]
+  for (const t of tags) {
+    const attrs = Object.entries(t.attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')
+    parts.push(`<${t.tag} ${attrs} />`)
+  }
+  if (jsonLd) {
+    parts.push(`<script type="application/ld+json" data-seo="managed">${json(jsonLd)}</script>`)
+  }
+  return parts.join('\n    ')
+}
+
+/** Apply metadata to the live document head (client-side navigation). */
+export function applyHeadMetadata(m: PageMeta, doc: Document = document): void {
+  const { title, tags, jsonLd } = metadataFor(m)
+  doc.title = title
+  for (const el of Array.from(doc.head.querySelectorAll('[data-seo="managed"]'))) {
+    el.remove()
+  }
+  for (const t of tags) {
+    const el = doc.createElement(t.tag)
+    for (const [k, v] of Object.entries(t.attrs)) {
+      el.setAttribute(k, v)
+    }
+    doc.head.appendChild(el)
+  }
+  if (jsonLd) {
+    const s = doc.createElement('script')
+    s.setAttribute('type', 'application/ld+json')
+    s.setAttribute('data-seo', 'managed')
+    s.textContent = json(jsonLd)
+    doc.head.appendChild(s)
+  }
 }

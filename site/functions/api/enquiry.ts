@@ -1,8 +1,8 @@
 import type { Ctx } from '../_lib/types'
-import { fail, hashIp, json, readJson, sameOrigin, clientIp, withinLimit } from '../_lib/http'
-import { newReference, parseEnquiry } from '../_lib/validate'
-import { verifyTurnstile } from '../_lib/turnstile'
-import { acknowledgement, salesNotice, sendMail } from '../_lib/email'
+import { fail, hashIp, json, readJson, sameOrigin, clientIp, withinLimit } from '../_lib/http.ts'
+import { newReference, parseEnquiry } from '../_lib/validate.ts'
+import { verifyTurnstile } from '../_lib/turnstile.ts'
+import { acknowledgement, salesNotice, sendMail } from '../_lib/email.ts'
 
 export const onRequestPost = async (ctx: Ctx) => {
   const { request, env } = ctx
@@ -10,9 +10,10 @@ export const onRequestPost = async (ctx: Ctx) => {
   const raw = await readJson<Record<string, unknown>>(request)
   if (!raw) return fail(400, 'Invalid request.')
 
-  // Spam traps: a filled honeypot or an implausibly fast submit gets a normal-looking success and is dropped.
+  if (typeof raw.website === 'string' && raw.website !== '') return fail(400, 'Please check the form and try again.')
+
   const elapsed = Number(raw.elapsedMs)
-  if ((typeof raw.website === 'string' && raw.website !== '') || (Number.isFinite(elapsed) && elapsed < 2500)) return json({ ok: true, reference: newReference() })
+  if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 2500) console.info('Fast enquiry submission: continuing with normal validation')
 
   const parsed = parseEnquiry(raw)
   if (!parsed.ok) return fail(400, 'Please check the highlighted fields.', { fields: parsed.errors })

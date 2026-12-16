@@ -19,7 +19,12 @@ export function Header() {
   // Close on Escape or pointer-down outside the nav
   useEffect(() => {
     if (!openDropdown) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenDropdown(null) }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const focusInside = navRef.current?.contains(document.activeElement)
+      setOpenDropdown(null)
+      if (focusInside) navRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus()
+    }
     const onPointer = (e: PointerEvent) => {
       if (!navRef.current?.contains(e.target as Node)) setOpenDropdown(null)
     }
