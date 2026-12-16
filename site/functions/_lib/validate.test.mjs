@@ -2,91 +2,14 @@
  * Tests for functions/_lib/validate.ts
  * Run with: node functions/_lib/validate.test.mjs
  *
- * Uses only Node built-ins — no test runner required.
- * crypto.getRandomValues is available in Node 18+.
+ * Imports the real frontend and backend service definitions instead of
+ * maintaining copied lists in this test.
  */
 
-// --- minimal import shim (TypeScript compiled inline) ---
-// We test the logic directly by inlining the relevant parts, since
-// the .ts file cannot be import()'d directly without a build step.
-
-// Copy of SERVICES and SERVICE_LABELS from validate.ts (must stay in sync)
-const SERVICES = [
-  'call',
-  'it-assessment',
-  'it-infrastructure',
-  'cloud',
-  'network-design',
-  'cybersecurity',
-  'virtualization',
-  'backup-dr',
-  'microsoft-365',
-  'managed-it',
-  'software-development',
-  'website-development',
-  'open-source',
-  'commercial',
-]
-
-const SERVICE_LABELS = {
-  call: 'A free 30-minute call',
-  'it-assessment': 'IT Assessment',
-  'it-infrastructure': 'IT Infrastructure & Server Management',
-  cloud: 'Cloud Solutions (Azure / AWS)',
-  'network-design': 'Network & Firewall Security',
-  cybersecurity: 'Cybersecurity & Security Monitoring',
-  virtualization: 'Virtualization & Private Cloud (Proxmox / VMware)',
-  'backup-dr': 'Backup & Disaster Recovery',
-  'microsoft-365': 'Microsoft 365',
-  'managed-it': 'IT Monitoring & Managed Support',
-  'software-development': 'Web Application Development',
-  'website-development': 'Website Development',
-  'open-source': 'Open-Source Solutions',
-  commercial: 'Commercial IT Solutions',
-}
-
-const BUDGETS = ['', 'Not sure yet', 'Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 – ₹10 lakh', 'Above ₹10 lakh']
-
-const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : '')
-
-function parseEnquiry(raw) {
-  const v = {
-    name: clean(raw.name, 120),
-    company: clean(raw.company, 160),
-    email: clean(raw.email, 200).toLowerCase(),
-    phone: clean(raw.phone, 40),
-    service: clean(raw.service, 40),
-    budget: clean(raw.budget, 40),
-    message: clean(raw.message, 4000),
-    sourcePage: clean(raw.sourcePage, 200),
-  }
-  const errors = {}
-  if (v.name.length < 2) errors.name = 'Please enter your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) errors.email = 'Please enter a valid email address.'
-  if (v.phone && !/^[+\d][\d\s()-]{6,}$/.test(v.phone)) errors.phone = 'Please enter a valid phone number.'
-  if (!SERVICES.includes(v.service)) errors.service = 'Please choose a service.'
-  if (!BUDGETS.includes(v.budget)) v.budget = ''
-  if (v.message.length < 10) errors.message = 'Please describe your requirement in a sentence or two.'
-  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value: v }
-}
-
-// --- Frontend serviceOptions (copy from enquiry.ts — must stay in sync) ---
-const serviceOptions = [
-  { value: 'call', label: 'A free 30-minute call (not sure yet)' },
-  { value: 'it-assessment', label: 'IT Assessment' },
-  { value: 'it-infrastructure', label: 'IT Infrastructure & Server Management' },
-  { value: 'cloud', label: 'Cloud Solutions (Azure / AWS)' },
-  { value: 'network-design', label: 'Network & Firewall Security' },
-  { value: 'cybersecurity', label: 'Cybersecurity & Security Monitoring' },
-  { value: 'virtualization', label: 'Virtualization & Private Cloud (Proxmox / VMware)' },
-  { value: 'backup-dr', label: 'Backup & Disaster Recovery' },
-  { value: 'microsoft-365', label: 'Microsoft 365' },
-  { value: 'managed-it', label: 'IT Monitoring & Managed Support' },
-  { value: 'software-development', label: 'Web Application Development' },
-  { value: 'website-development', label: 'Website Development' },
-  { value: 'open-source', label: 'Open-Source Solutions' },
-  { value: 'commercial', label: 'Commercial IT Solutions' },
-]
+import { parseEnquiry, SERVICES, SERVICE_LABELS } from './validate.ts'
+import { SERVICE_IDS, isServiceId } from '../../shared/serviceIds.ts'
+import { serviceOptions, servicePresetFromSearch } from '../../src/lib/enquiry.ts'
+import { consultancyPackages } from '../../src/content/packages.ts'
 
 // --- Test harness ---
 let passed = 0
@@ -119,51 +42,154 @@ const validBase = {
   sourcePage: '/contact',
 }
 
-// ── 1. All 14 valid service values must be accepted ──────────────────────────
-section('1. All 14 valid service values accepted by backend')
+const frontendValues = serviceOptions.map((s) => s.value)
+const backendValues = [...SERVICES]
+const sharedValues = [...SERVICE_IDS]
+
+// ── 1. Shared source of truth ────────────────────────────────────────────────
+section('1. Shared service IDs are complete and unique')
+
+assert(`Shared count is 17 (got ${sharedValues.length})`, sharedValues.length === 17)
+assert('Shared service IDs are unique', new Set(sharedValues).size === sharedValues.length)
+assert('Backend SERVICES is the shared SERVICE_IDS list', SERVICES === SERVICE_IDS)
+assert(
+  'Every shared service ID passes isServiceId',
+  sharedValues.every((value) => isServiceId(value)),
+)
+assert(
+  'isServiceId rejects an arbitrary value',
+  isServiceId('it-infrastructure-assessment-extra') === false,
+)
+
+// ── 2. Frontend and backend use the same service values ──────────────────────
+section('2. Frontend / backend service value symmetry')
+
+assert(
+  `Frontend count (${frontendValues.length}) === shared count (${sharedValues.length})`,
+  frontendValues.length === sharedValues.length,
+)
+assert(
+  'Frontend service values are unique',
+  new Set(frontendValues).size === frontendValues.length,
+)
+
+for (const value of sharedValues) {
+  assert(`Shared value '${value}' is present in frontend serviceOptions`, frontendValues.includes(value))
+}
+
+for (const value of frontendValues) {
+  assert(`Frontend value '${value}' is present in shared SERVICE_IDS`, sharedValues.includes(value))
+}
+
+for (const value of backendValues) {
+  assert(`Backend value '${value}' is present in shared SERVICE_IDS`, sharedValues.includes(value))
+}
+
+for (const option of serviceOptions) {
+  assert(`Frontend option '${option.value}' has a non-empty label`, typeof option.label === 'string' && option.label.length > 0)
+}
+
+// ── 3. Every current frontend service value is accepted ─────────────────────
+section('3. Every frontend service value is accepted by backend')
 
 for (const { value } of serviceOptions) {
   const result = parseEnquiry({ ...validBase, service: value })
   assert(`service='${value}' → ok`, result.ok === true)
 }
 
-// ── 2. Invalid service values must be rejected ───────────────────────────────
-section('2. Invalid / arbitrary service values rejected')
+// ── 4. Every backend service value is accepted ──────────────────────────────
+section('4. Every backend service value is accepted')
 
-const invalid = ['', ' ', 'hack', 'admin', 'ALL', 'it_infrastructure', 'IT-Infrastructure', 'free', 'test']
-for (const v of invalid) {
-  const result = parseEnquiry({ ...validBase, service: v })
-  assert(`service='${v}' → rejected (service error)`, result.ok === false && 'service' in result.errors)
+for (const value of SERVICES) {
+  const result = parseEnquiry({ ...validBase, service: value })
+  assert(`service='${value}' → ok`, result.ok === true)
 }
 
-// ── 3. Backend SERVICES array matches frontend serviceOptions exactly ─────────
-section('3. Frontend / backend service value symmetry')
+// ── 5. Package CTAs and contact preselection ────────────────────────────────
+section('5. Package CTAs and contact preselection')
 
-const frontendValues = serviceOptions.map((s) => s.value).sort()
-const backendValues = [...SERVICES].sort()
+assert(`Package count is 3 (got ${consultancyPackages.length})`, consultancyPackages.length === 3)
+
+for (const pkg of consultancyPackages) {
+  assert(`Package '${pkg.id}' is a shared service ID`, isServiceId(pkg.id))
+  assert(`Package '${pkg.id}' is accepted by parseEnquiry`, parseEnquiry({ ...validBase, service: pkg.id }).ok === true)
+  assert(
+    `Package '${pkg.id}' prefills Contact from ?service=`,
+    servicePresetFromSearch(`?service=${encodeURIComponent(pkg.id)}`) === pkg.id,
+  )
+}
 
 assert(
-  `Frontend count (${frontendValues.length}) === backend count (${backendValues.length})`,
-  frontendValues.length === backendValues.length,
+  'Main assessment CTA value is accepted',
+  parseEnquiry({ ...validBase, service: 'it-infrastructure-assessment' }).ok === true,
+)
+assert(
+  'Main assessment CTA value prefills Contact',
+  servicePresetFromSearch('?service=it-infrastructure-assessment') === 'it-infrastructure-assessment',
+)
+assert(
+  'Assessment page value is accepted',
+  parseEnquiry({ ...validBase, service: 'it-assessment' }).ok === true,
+)
+assert(
+  'Assessment page value prefills Contact',
+  servicePresetFromSearch('?service=it-assessment') === 'it-assessment',
 )
 
-for (const v of frontendValues) {
-  assert(`Frontend value '${v}' present in backend SERVICES`, backendValues.includes(v))
+for (const value of sharedValues) {
+  assert(
+    `Contact prefills '${value}' from ?service=`,
+    servicePresetFromSearch(`?service=${encodeURIComponent(value)}`) === value,
+  )
 }
 
-for (const v of backendValues) {
-  assert(`Backend value '${v}' present in frontend serviceOptions`, frontendValues.includes(v))
+assert('Contact prefills call from ?intent=call', servicePresetFromSearch('?intent=call') === 'call')
+assert('Contact prefers ?service= over ?intent=call', servicePresetFromSearch('?intent=call&service=cloud') === 'cloud')
+assert('Contact falls back to call for unknown ?service= when intent=call', servicePresetFromSearch('?service=unknown&intent=call') === 'call')
+assert('Contact ignores unknown ?service=', servicePresetFromSearch('?service=unknown') === '')
+assert('Contact ignores an empty query string', servicePresetFromSearch('') === '')
+assert('Contact ignores an empty ?service=', servicePresetFromSearch('?service=') === '')
+
+// ── 6. Invalid service values are still rejected ────────────────────────────
+section('6. Invalid / arbitrary service values rejected')
+
+const invalid = [
+  '',
+  ' ',
+  'hack',
+  'admin',
+  'ALL',
+  'it_infrastructure',
+  'IT-Infrastructure',
+  'free',
+  'test',
+  'it-infrastructure-assessment-extra',
+  'startup-it-launch-pack-extra',
+  'managed-it-retainer-extra',
+]
+
+for (const value of invalid) {
+  const result = parseEnquiry({ ...validBase, service: value })
+  assert(`service='${value}' → rejected (service error)`, result.ok === false && 'service' in result.errors)
 }
 
-// ── 4. Every SERVICES value has a SERVICE_LABELS entry ───────────────────────
-section('4. Every service value has a SERVICE_LABELS entry')
-
-for (const v of SERVICES) {
-  assert(`SERVICE_LABELS['${v}'] is defined`, typeof SERVICE_LABELS[v] === 'string' && SERVICE_LABELS[v].length > 0)
+for (const value of [undefined, null, 42, [], {}]) {
+  const result = parseEnquiry({ ...validBase, service: value })
+  assert(`service=${JSON.stringify(value)} → rejected (service error)`, result.ok === false && 'service' in result.errors)
 }
 
-// ── 5. Validation still rejects genuinely bad fields ─────────────────────────
-section('5. Other validation rules remain intact')
+// ── 7. Every backend service value has a label ──────────────────────────────
+section('7. Every backend service value has a SERVICE_LABELS entry')
+
+for (const value of SERVICE_IDS) {
+  assert(
+    `SERVICE_LABELS['${value}'] is defined`,
+    typeof SERVICE_LABELS[value] === 'string' && SERVICE_LABELS[value].length > 0,
+  )
+}
+
+// ── 8. Other validation rules remain intact ─────────────────────────────────
+section('8. Other validation rules remain intact')
 
 assert(
   'Missing name rejected',
