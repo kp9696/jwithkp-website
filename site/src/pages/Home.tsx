@@ -63,12 +63,12 @@ export default function Home() {
           <p className="mb-5 text-center text-sm font-semibold text-slate-600">Worked with</p>
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
             <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
-              <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+              <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" width={320} height={125} loading="lazy" decoding="async" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
               <p className="text-xs font-semibold text-navy">Zhivo Consulting</p>
               <span className="text-xs text-slate-600">Website development, Microsoft 365 &amp; business email setup</span>
             </div>
             <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
-              <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
+              <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" width={1080} height={1080} loading="lazy" decoding="async" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
               <p className="text-xs font-semibold text-navy">ZeroBS Products</p>
               <span className="text-xs text-slate-600">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
             </div>

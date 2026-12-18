@@ -77,7 +77,7 @@ export function TechnologyEcosystemAnimation() {
             .${id}-code-active {
               animation: none !important;
             }
-            animateMotion {
+            .${id}-packets {
               display: none;
             }
           }
@@ -117,7 +117,7 @@ export function TechnologyEcosystemAnimation() {
         />
 
         {/* Circuit Data Packet Overlays */}
-        <g fill="none">
+        <g fill="none" className={`${id}-packets`}>
           <path id={`${id}-path-infra`} d="M 335 325 L 405 375 L 445 415" stroke="none" />
           <path id={`${id}-path-sec`} d="M 665 325 L 595 375 L 555 415" stroke="none" />
           <path id={`${id}-path-cloud`} d="M 335 675 L 405 625 L 445 585" stroke="none" />

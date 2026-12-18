@@ -80,7 +80,7 @@ export default function Roi() {
                 <div><dt className="text-xs uppercase tracking-wider text-slate-500">Optimized spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.optimized)}</dd></div>
                 <div><dt className="text-xs uppercase tracking-wider text-slate-500">Annual savings</dt><dd className="text-xl font-bold text-brand">₹{inr(res.savings)}</dd></div>
               </dl>
-              <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${res.p}% lower`}><div className="h-full rounded-full bg-brand transition-all" style={{ width: `${Math.min(res.p, 100)}%` }} /></div>
+              <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${res.p}% lower`}><div className="h-full rounded-full bg-brand transition-[width] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]" style={{ width: `${Math.min(res.p, 100)}%` }} /></div>
               <p className="mt-2 text-sm text-slate-600">{res.p}% lower, based on your assumptions</p>
               <h3 className="mt-6 text-sm font-semibold text-navy">Savings by category</h3>
               <ul className="mt-3 space-y-2 text-sm text-slate-700">

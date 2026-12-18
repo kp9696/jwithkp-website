@@ -20,7 +20,7 @@ export function Floaters() {
   }, [])
   return (
     <>
-      <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onClick={() => trackContactClick('whatsapp', 'floater')} className={`fixed right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all hover:scale-105 ${waVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} ${scrolled ? 'bottom-20 lg:bottom-6' : 'bottom-6'}`}>
+      <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onClick={() => trackContactClick('whatsapp', 'floater')} className={`fixed right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-[opacity,transform,bottom] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 ${waVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} ${scrolled ? 'bottom-20 lg:bottom-6' : 'bottom-6'}`}>
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
       </a>
       <div role="region" aria-label="Quick contact" className={`fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-3 shadow-[0_-6px_20px_rgba(11,20,40,0.12)] transition-transform lg:hidden ${scrolled ? 'translate-y-0' : 'translate-y-full'}`} aria-hidden={!scrolled}>
