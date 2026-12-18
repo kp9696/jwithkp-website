@@ -9,9 +9,9 @@ export function Layout({ children }: { children: ReactNode }) {
       <Header />
       <main id="main">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>{children}</Suspense>
+        <Floaters />
       </main>
       <Footer />
-      <Floaters />
     </>
   )
 }

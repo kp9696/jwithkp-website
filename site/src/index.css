@@ -11,7 +11,7 @@
 }
 @layer components {
   .section { @apply py-16 sm:py-20; }
-  .eyebrow { @apply mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-brand; }
+  .eyebrow { @apply mb-3 inline-block text-sm font-semibold text-brand; }
   .eyebrow-dark { @apply text-cyan2; }
   .h2 { @apply text-3xl sm:text-4xl; }
   .lead { @apply text-lg leading-relaxed text-slate-600; }
@@ -63,4 +63,12 @@
   .legacy .c-checks { @apply list-none pl-0; }
   .legacy figure, .legacy img { @apply max-w-full; }
   .legacy :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; }
+}
+
+/* Mobile: fade the right edge of sideways-scrolling tables to hint at more columns */
+@media (max-width: 767px) {
+  .scroll-x-cue {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
 }

@@ -27,9 +27,9 @@ export function Newsletter() {
       <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-white">Newsletter</h2>
       <p className="mb-3 text-sm">Practical IT and security tips for founders and small teams, about once a month.</p>
       <form onSubmit={submit} className="grid gap-2" aria-label="Newsletter signup">
-        <div className="flex gap-2">
-          <input type="email" required placeholder="Business email" aria-label="Business email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus-visible:border-cyan2" />
-          <Button type="submit" size="sm" disabled={state === 'sending'}>{state === 'sending' ? 'Subscribing…' : 'Subscribe'}</Button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input type="email" required placeholder="Business email" aria-label="Business email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full min-w-0 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus-visible:border-cyan2 sm:flex-1" />
+          <Button type="submit" size="sm" disabled={state === 'sending'} className="w-full sm:w-auto">{state === 'sending' ? 'Subscribing…' : 'Subscribe'}</Button>
         </div>
         <div className="absolute -left-[9999px]" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></div>
         <label className="flex items-start gap-2 text-xs text-slate-400">

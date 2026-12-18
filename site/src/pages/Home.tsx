@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
 import { trackCtaClick } from '@/lib/analytics'
-import { ArrowRight } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
@@ -27,7 +25,6 @@ const featuredWhy = why.filter(({ title }) =>
 )
 
 export default function Home() {
-  const rm = useReducedMotion()
   return (
     <Layout>
       <div className="home-page">
@@ -35,7 +32,7 @@ export default function Home() {
       <section className="bg-navy bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.4),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.12),transparent_50%)]">
         <div className="container grid items-center gap-8 py-10 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-20">
           <div>
-            <span className="eyebrow eyebrow-dark">IT consulting &amp; solutions · India</span>
+            <span className="eyebrow eyebrow-dark">IT consulting and solutions in India</span>
             <h1 className="text-3xl leading-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-tight">
               You Focus on Your Business.{' '}
               <span className="text-cyan2">We Take Care of Your IT.</span>
@@ -45,13 +42,13 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore Services</Link>
               </Button>
               <Button asChild size="lg" variant="onDark">
                 <Link to="/contact" onClick={() => trackCtaClick('hero', "Let's Talk IT")}>Let's Talk IT</Link>
               </Button>
             </div>
-            <p className="mt-4 text-sm text-slate-400">Free consultation · No obligation · Scope and price agreed in writing</p>
+            <p className="mt-4 text-sm text-slate-400">Free consultation. No obligation. Scope and price agreed in writing.</p>
           </div>
 
           <div>
@@ -63,7 +60,7 @@ export default function Home() {
       {/* Worked with */}
       <div className="border-b border-slate-100 bg-white py-6">
         <div className="container">
-          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">Worked with</p>
+          <p className="mb-5 text-center text-sm font-semibold text-slate-600">Worked with</p>
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
             <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
               <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
@@ -78,7 +75,7 @@ export default function Home() {
           </div>
           <p className="mt-4 text-center text-xs">
             <Link to="/projects" className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              See example scenarios &amp; problems we solve <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              See example scenarios and problems we solve
             </Link>
           </p>
         </div>
@@ -90,27 +87,18 @@ export default function Home() {
           <SectionHead eyebrow="Services" title="Complete IT solutions" accent="for your business">
             From setting up your first server to deploying enterprise security monitoring — we provide the technology services your business needs to run reliably.
           </SectionHead>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
             {featuredServices.map((s) => (
-              <motion.div key={s.title} whileHover={rm ? {} : { y: -4 }} transition={{ duration: 0.15 }}>
-                <Card className="h-full">
-                  <CardContent className="flex h-full flex-col p-4 sm:p-6">
-                    <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand sm:h-11 sm:w-11">
-                      <Icon name={s.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
-                    </span>
-                    <CardTitle className="text-sm sm:text-base">{s.title}</CardTitle>
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">{s.text}</p>
-                    <Link to={s.to} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline sm:text-sm">
-                      Learn more<span className="sr-only"> about {s.title}</span> <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </CardContent>
-                </Card>
-              </motion.div>
+              <li key={s.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
+                <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{s.title}</h3>
+                <p className="flex-1 text-sm leading-relaxed text-slate-600">{s.text}</p>
+                <Link to={s.to} className="shrink-0 text-sm font-semibold text-brand hover:underline">View {s.title}</Link>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="mt-8 text-center">
             <Button asChild variant="secondary">
-              <Link to="/services">View all services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/services">View all services</Link>
             </Button>
           </p>
         </div>
@@ -124,7 +112,7 @@ export default function Home() {
             <p className="mt-1 text-sm text-slate-600">Get a written review of your infrastructure, security, Microsoft 365 and backup — with prioritized recommendations.</p>
           </div>
           <Button asChild size="lg" className="shrink-0">
-            <Link to="/it-assessment">Request an IT Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/it-assessment">Request an IT Assessment</Link>
           </Button>
         </div>
       </section>
@@ -135,25 +123,22 @@ export default function Home() {
           <SectionHead eyebrow="Common IT challenges" title="Is your IT holding" accent="your business back?">
             Businesses rely on IT every day. When something is missing, broken or not set up properly, it creates friction, risk and cost that compounds over time.
           </SectionHead>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
             {featuredChallenges.map((c) => (
-              <div key={c.title} className="rounded-2xl border border-orange-100 bg-orange-50/60 p-4 sm:p-6">
-                <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-600 sm:h-11 sm:w-11">
-                  <Icon name={c.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
-                </span>
-                <h3 className="mb-2 text-sm font-semibold text-navy sm:text-base">{c.title}</h3>
-                <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">{c.text}</p>
-              </div>
+              <li key={c.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
+                <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{c.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{c.text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="mt-6 text-center text-sm text-slate-600">
             Facing any of these IT challenges?{' '}
             <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s discuss how we can help <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Let&apos;s discuss how we can help
             </Link>
           </p>
           <div className="mt-10 border-t border-slate-100 pt-8">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Who we help</p>
+            <p className="mb-3 text-sm font-semibold text-slate-500">Who we help</p>
             <div className="flex flex-wrap gap-2">
               {featuredAudiences.map((w) => (
                 <span key={w.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700">
@@ -163,7 +148,7 @@ export default function Home() {
             </div>
             <p className="mt-6 text-center">
               <Button asChild variant="secondary">
-                <Link to="/contact">Talk to us about your business <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link to="/contact">Talk to us about your business</Link>
               </Button>
             </p>
           </div>
@@ -174,17 +159,14 @@ export default function Home() {
       <section className="section bg-navy text-slate-300">
         <div className="container">
           <SectionHead dark eyebrow="Why JwithKP Technology" title="Technology should solve business problems," accent="not create new ones" />
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <ul className="divide-y divide-white/10 border-y border-white/10">
             {featuredWhy.map((w) => (
-              <div key={w.title} className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
-                <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan2/15 text-cyan2 sm:mb-4 sm:h-11 sm:w-11">
-                  <Icon name={w.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
-                </span>
-                <h3 className="text-sm font-semibold text-white sm:text-lg">{w.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">{w.text}</p>
-              </div>
+              <li key={w.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
+                <h3 className="font-semibold text-white sm:w-56 sm:shrink-0">{w.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-400">{w.text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -215,7 +197,7 @@ export default function Home() {
                   </ul>
                   <p className="mt-4 text-sm text-slate-500">{c.note}</p>
                   <Link to={c.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                    {c.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    {c.cta}
                   </Link>
                 </CardContent>
               </Card>
@@ -234,7 +216,7 @@ export default function Home() {
           <p className="mt-6 text-center text-sm text-slate-600">
             Still have questions?{' '}
             <Link to="/contact" onClick={() => trackCtaClick('faq', "Let's talk IT")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s talk IT <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Let&apos;s talk IT
             </Link>
           </p>
         </div>
@@ -248,7 +230,7 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">
-              <Link to="/contact" onClick={() => trackCtaClick('bottom_cta', "Let's Talk IT")}>Let&apos;s Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/contact" onClick={() => trackCtaClick('bottom_cta', "Let's Talk IT")}>Let&apos;s Talk IT</Link>
             </Button>
             <Button asChild size="lg" variant="onDark">
               <Link to="/it-cost-estimator" onClick={() => trackCtaClick('bottom_cta', 'Estimate IT cost')}>Estimate IT cost</Link>

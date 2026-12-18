@@ -1,0 +1,189 @@
+/* HRMS illustration system — tokens + motion.
+   Only transform / opacity / stroke-dashoffset are animated. No filters, no layout props. */
+:root {
+  --hx-ink: #1e1b4b;
+  --hx-muted: #64748b;
+  --hx-line: #e2e8f0;
+  --hx-indigo: #4f46e5;
+  --hx-indigo-100: #e0e7ff;
+  --hx-indigo-50: #eef2ff;
+  --hx-sky: #0284c7;
+  --hx-sky-100: #e0f2fe;
+  --hx-mint: #059669;
+  --hx-mint-100: #d1fae5;
+  --hx-amber: #d97706;
+  --hx-amber-100: #fef3c7;
+  --hx-rose: #e11d48;
+  --hx-rose-100: #ffe4e6;
+}
+
+.hx-svg { display: block; width: 100%; height: auto; font-family: inherit; color: var(--hx-ink); }
+.hx-ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hx-title { font-size: 13px; font-weight: 600; fill: var(--hx-ink); }
+.hx-sub { font-size: 11px; fill: var(--hx-muted); }
+.hx-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .12em; fill: var(--hx-muted); text-anchor: middle; }
+
+/* ---------- Data-flow connectors ---------- */
+.hx-track { fill: none; stroke: var(--hx-indigo-100); stroke-width: 2; }
+.hx-flow {
+  fill: none; stroke: var(--hx-indigo); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 6 8;
+  animation: hx-flow 1.2s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes hx-flow { to { stroke-dashoffset: -14; } }
+
+.hx-pulse-ring {
+  fill: var(--hx-indigo); opacity: 0;
+  transform-box: fill-box; transform-origin: center;
+  animation: hx-pulse 2.4s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes hx-pulse {
+  0%   { transform: scale(1);   opacity: .45; }
+  70%  { transform: scale(3.2); opacity: 0; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.hx-node rect.hx-card { fill: #fff; stroke: var(--hx-line); stroke-width: 1.5; }
+.hx-node-engine rect.hx-card { fill: var(--hx-indigo); stroke: var(--hx-indigo); }
+.hx-node-engine .hx-title { fill: #fff; }
+.hx-node-engine .hx-sub { fill: var(--hx-indigo-100); }
+.hx-node-engine .hx-ic { color: #fff; }
+
+/* ---------- Role cards ---------- */
+.hx-role {
+  position: relative; display: block; border-radius: 16px; outline: none;
+  transition: transform .25s ease; will-change: transform;
+  --accent: var(--hx-indigo); --tint: var(--hx-indigo-100);
+}
+.hx-role[data-role="manager"]  { --accent: var(--hx-sky);  --tint: var(--hx-sky-100); }
+.hx-role[data-role="employee"] { --accent: var(--hx-mint); --tint: var(--hx-mint-100); }
+/* Shadow painted once; only its opacity animates (compositor-only). */
+.hx-role::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 14px 30px -10px rgba(49, 46, 129, .35); opacity: 0; transition: opacity .25s ease;
+}
+.hx-role:hover, .hx-role:focus-visible { transform: translateY(-4px); }
+.hx-role:hover::after, .hx-role:focus-visible::after { opacity: 1; }
+.hx-role:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+
+.hx-role .hx-bg   { fill: #fff; stroke: var(--hx-line); stroke-width: 1.5; }
+.hx-role .hx-band { fill: var(--tint); }
+.hx-role .hx-deco { fill: #fff; opacity: .55; }
+.hx-role .hx-badge { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+.hx-role .hx-hero { color: var(--accent); transform-box: fill-box; transform-origin: center; transition: transform .3s ease; }
+.hx-role:hover .hx-hero, .hx-role:focus-visible .hx-hero { transform: scale(1.08) rotate(-4deg); }
+.hx-role .hx-dot { fill: var(--tint); }
+.hx-role .hx-tick { color: var(--accent); stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hx-role:hover .hx-tick, .hx-role:focus-visible .hx-tick { animation: hx-redraw .5s ease both; animation-delay: var(--d, 0s); }
+@keyframes hx-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hx-role .hx-bar { fill: var(--accent); transform-box: fill-box; transform-origin: left center; transform: scaleX(.25); transition: transform .35s ease; }
+.hx-role:hover .hx-bar, .hx-role:focus-visible .hx-bar { transform: scaleX(1); }
+
+.hx-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-flow, .hx-pulse-ring, .hx-role:hover .hx-tick, .hx-role:focus-visible .hx-tick { animation: none; }
+  .hx-role, .hx-role .hx-hero, .hx-role .hx-bar, .hx-role::after { transition: none; }
+}
+
+/* ---------- Hand-drawn spot illustrations ---------- */
+.hx-spot { --o: #1f2937; --coral: #f08a77; --coral-soft: #fde4de; --blue: #3b82f6; --blue-soft: #dbeafe; --mint: #34d399; max-width: 200px; }
+.hx-spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
+.hx-spot .hx-o { fill: none; stroke: var(--o); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hx-spot .hx-pen { stroke: var(--mint); stroke-width: 3.4; }
+.hx-spot .hx-handle { stroke-width: 3; }
+.hx-spot .hx-fill-coral { fill: var(--coral); } .hx-spot .hx-fill-coral-soft { fill: var(--coral-soft); }
+.hx-spot .hx-fill-blue { fill: var(--blue); } .hx-spot .hx-fill-blue-soft { fill: var(--blue-soft); }
+.hx-spot .hx-fill-mint { fill: var(--mint); }
+.hx-spot .hx-d { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hx-draw 1s ease forwards; animation-delay: var(--d, 0s); }
+@keyframes hx-draw { to { stroke-dashoffset: 0; } }
+.hx-spot .hx-float { animation: hx-float 3.2s ease-in-out infinite alternate; }
+@keyframes hx-float { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.hx-spot .hx-spark path { animation: hx-twinkle 2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes hx-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+.hx-spot .hx-badge-pop { transform-box: fill-box; transform-origin: center; animation: hx-pop .5s cubic-bezier(.3,1.6,.5,1) .6s both; }
+@keyframes hx-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hx-spot .hx-d { animation: none; stroke-dashoffset: 0; }
+  .hx-spot .hx-float, .hx-spot .hx-spark path, .hx-spot .hx-badge-pop { animation: none; }
+}
+
+/* ---------- Road hero ---------- */
+.hx-spot.hx-wide { max-width: 560px; }
+.hx-spot .hx-fill-white { fill: #fff; }
+.hx-spot .hx-road { fill: #eef2f7; }
+.hx-spot .hx-lane { stroke-dasharray: 10 12; stroke-width: 1.4; animation: hx-lane 1.1s linear infinite; }
+@keyframes hx-lane { to { stroke-dashoffset: 22; } }  /* lines stream toward the viewer */
+.hx-spot .hx-bus { animation: hx-bob .5s ease-in-out infinite alternate; }
+@keyframes hx-bob { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+.hx-spot .hx-cloud { animation: hx-drift 9s ease-in-out infinite alternate; }
+@keyframes hx-drift { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+.hx-spot .hx-sun { transform-box: fill-box; transform-origin: center; animation: hx-sun 4s ease-in-out infinite alternate; }
+@keyframes hx-sun { from { transform: scale(1); } to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hx-spot .hx-lane, .hx-spot .hx-bus, .hx-spot .hx-cloud, .hx-spot .hx-sun { animation: none; } }
+
+/* ---------- Spot library ---------- */
+.hx-spot .hx-fill-amber { fill: #fbbf24; }
+.hx-fig { margin: 0; text-align: center; }
+.hx-fig figcaption { margin-top: 4px; font-size: 12px; color: var(--hx-muted); }
+.hx-gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+/* ---------- Spot library 2 extras ---------- */
+.hx-spot .hx-pin { animation: hx-hop 1.6s ease-in-out infinite; }
+@keyframes hx-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+.hx-spot .hx-arrow { animation: hx-hit 2.4s ease-in-out infinite; }
+@keyframes hx-hit { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -3px); } }
+.hx-spot .hx-dotpulse { animation: hx-twinkle 1.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.hx-spot .hx-flame { transform-box: fill-box; transform-origin: bottom; animation: hx-flicker .7s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes hx-flicker { from { transform: scale(1, 1); } to { transform: scale(.85, 1.15); } }
+.hx-spot .hx-upload { animation: hx-rise 1.6s ease-in-out infinite; }
+@keyframes hx-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.hx-spot .hx-swing { transform-box: fill-box; transform-origin: 50% 0; animation: hx-swing 1.4s ease-in-out infinite alternate; }
+@keyframes hx-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.hx-spot .hx-grow { transform-box: fill-box; transform-origin: bottom; animation: hx-growy .8s cubic-bezier(.3,1.2,.5,1) both; animation-delay: var(--d, 0s); }
+@keyframes hx-growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hx-spot .hx-pin, .hx-spot .hx-arrow, .hx-spot .hx-dotpulse, .hx-spot .hx-flame, .hx-spot .hx-upload, .hx-spot .hx-swing, .hx-spot .hx-grow { animation: none; }
+}
+
+/* ---------- Spot library 3 extras ---------- */
+.hx-spot .hx-spin { transform-box: fill-box; transform-origin: center; animation: hx-spin 14s linear infinite; }
+@keyframes hx-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hx-spot .hx-spin { animation: none; } }
+
+/* ---------- Spot library 4 extras ---------- */
+.hx-spot .hx-scan { fill: var(--coral); opacity: .85; animation: hx-scan 1.8s ease-in-out infinite alternate; }
+@keyframes hx-scan { from { transform: translateY(0); } to { transform: translateY(70px); } }
+.hx-spot .hx-ring { transform-box: fill-box; transform-origin: 50% 100%; animation: hx-wiggle .5s ease-in-out infinite alternate; }
+@keyframes hx-wiggle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .hx-spot .hx-scan, .hx-spot .hx-ring { animation: none; } }
+
+/* ---------- IT library extras ---------- */
+.hx-spot .hx-fill-dark { fill: #1f2937; }
+.hx-spot .hx-plug { animation: hx-plug 1.4s ease-in-out infinite alternate; }
+@keyframes hx-plug { from { transform: translateX(-4px); } to { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .hx-spot .hx-plug { animation: none; } }
+
+/* ---------- IT library 2 extras ---------- */
+.hx-spot .hx-blink { transform-box: fill-box; transform-origin: center; animation: hx-blink 4s ease-in-out infinite; }
+@keyframes hx-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .hx-spot .hx-blink { animation: none; } }
+
+/* ---------- Hero scenes (auth / status pages) ---------- */
+.hx-spot .hx-fill-skin { fill: #f6c9a3; } .hx-spot .hx-fill-hair { fill: #1f2937; } .hx-spot .hx-fill-denim { fill: #64748b; }
+.hx-spot .hx-fill-coral-soft { fill: var(--coral-soft); }
+.hx-spot.hx-hero { max-width: 560px; }
+.hx-heroes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.hx-spot .hx-fall { animation: hx-fall 3.4s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes hx-fall { from { transform: translateY(-4px); opacity: 1; } to { transform: translateY(10px); opacity: .6; } }
+.hx-spot .hx-flag { transform-box: fill-box; transform-origin: top center; animation: hx-wave 2.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes hx-wave { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.hx-spot .hx-rev { animation-direction: reverse; } .hx-spot .hx-slow { animation-duration: 26s; }
+.hx-spot .hx-prog { transform-box: fill-box; transform-origin: left center; animation: hx-progress 3s ease-in-out infinite alternate; }
+@keyframes hx-progress { from { transform: scaleX(.3); } to { transform: scaleX(1.5); } }
+@media (prefers-reduced-motion: reduce) { .hx-spot .hx-fall, .hx-spot .hx-flag, .hx-spot .hx-prog { animation: none; } }
+
+/* ---------- Hero library 2 extras ---------- */
+.hx-spot .hx-fast { animation-duration: 8s; }

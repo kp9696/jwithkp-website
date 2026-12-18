@@ -16,7 +16,6 @@ export default function Services() {
   return (
     <Layout>
       <PageHero
-        eyebrow="Services"
         title="From infrastructure"
         accent="to innovation"
         lead="JwithKP Technology helps startups and growing businesses build secure IT infrastructure, develop applications and websites, and adopt the right technology, open source or commercial, whichever fits."
@@ -25,20 +24,15 @@ export default function Services() {
       <section className="section bg-slate-50">
         <div className="container">
           <SectionHead eyebrow="Core services" title="Nine ways we" accent="help">Each service has its own page with what we deliver, the tools we use and common questions.</SectionHead>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
             {homeServices.map((s) => (
-              <Card key={s.title}>
-                <CardContent className="flex h-full flex-col">
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand"><Icon name={s.icon} className="h-6 w-6" /></span>
-                  <CardTitle>{s.title}</CardTitle>
-                  <p className="mt-2 flex-1 text-slate-600">{s.text}</p>
-                  <Link to={s.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                    Learn more<span className="sr-only"> about {s.title}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </CardContent>
-              </Card>
+              <li key={s.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
+                <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{s.title}</h3>
+                <p className="flex-1 text-sm leading-relaxed text-slate-600">{s.text}</p>
+                <Link to={s.to} className="shrink-0 text-sm font-semibold text-brand hover:underline">View {s.title}</Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
       <section className="section">

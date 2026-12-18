@@ -10,7 +10,7 @@ export function SectionHead({ eyebrow, title, accent, children, center = true, d
     <div className={center ? 'mx-auto mb-10 max-w-3xl text-center' : 'mb-10 max-w-3xl'}>
       {eyebrow && <span className={`eyebrow ${dark ? 'eyebrow-dark' : ''}`}>{eyebrow}</span>}
       <h2 className={`h2 ${dark ? 'text-white' : ''}`}>
-        {title} {accent && <span className={dark ? 'text-cyan2' : 'text-brand'}>{accent}</span>}
+        {title} {accent}
       </h2>
       {children && <p className={`lead mt-4 ${dark ? '!text-slate-300' : ''}`}>{children}</p>}
     </div>
@@ -36,17 +36,20 @@ export function Breadcrumbs({ items }: { items: { label: string; to?: string }[]
 }
 
 /** Dark hero used by inner pages. */
-export function PageHero({ eyebrow, title, accent, lead, crumbs, children }: { eyebrow: string; title: string; accent?: string; lead: string; crumbs?: { label: string; to?: string }[]; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, accent, lead, crumbs, children, visual }: { eyebrow?: string; title: string; accent?: string; lead: string; crumbs?: { label: string; to?: string }[]; children?: ReactNode; visual?: ReactNode }) {
   return (
     <section className="bg-navy bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.35),transparent_55%)] py-16 sm:py-20">
-      <div className="container">
+      <div className={visual ? 'container grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]' : 'container'}>
+      <div className="min-w-0">
         {crumbs && <Breadcrumbs items={crumbs} />}
-        <span className="eyebrow eyebrow-dark">{eyebrow}</span>
+        {eyebrow && <span className="eyebrow eyebrow-dark">{eyebrow}</span>}
         <h1 className="max-w-3xl text-4xl text-white sm:text-5xl">
           {title} {accent && <span className="text-cyan2">{accent}</span>}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      </div>
+      {visual && <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8" aria-hidden="true">{visual}</div>}
       </div>
     </section>
   )

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { site } from '@/content/site'
 
 /** The JK mark. `onDark` picks the white-and-orange version for the navy header and footer. */
 export function LogoMark({ onDark = true, className = 'h-10 w-auto' }: { onDark?: boolean; className?: string }) {
@@ -8,7 +7,7 @@ export function LogoMark({ onDark = true, className = 'h-10 w-auto' }: { onDark?
 
 export function Logo({ light = true }: { light?: boolean }) {
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
+    <Link to="/" className="flex items-center gap-3">
       <LogoMark onDark={light} />
       <span className="leading-none">
         <span className={`block text-lg font-bold ${light ? 'text-white' : 'text-navy'}`}>JwithKP</span>
