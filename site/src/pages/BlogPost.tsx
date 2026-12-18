@@ -78,7 +78,7 @@ export default function BlogPost({ slug }: { slug: string }) {
               {related.map((r) => (
                 <Card key={r.slug} className="transition-shadow hover:shadow-lg">
                   <CardContent>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-brand">{r.tag}</span>
+                    <span className="text-sm font-semibold uppercase tracking-wider text-brand">{r.tag}</span>
                     <CardTitle className="mt-2 text-base"><Link to={`/${r.slug}`} className="hover:underline">{r.title}</Link></CardTitle>
                     <p className="mt-2 line-clamp-3 text-sm text-slate-600">{r.excerpt}</p>
                     <Link to={`/${r.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">

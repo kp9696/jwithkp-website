@@ -21,7 +21,7 @@ const featuredAudiences = whoWeHelp.filter(({ title }) =>
 )
 
 const featuredWhy = why.filter(({ title }) =>
-  ['One Technology Partner', 'Practical Cost Planning', 'Security Built In', 'Fully Documented'].includes(title),
+  ['One Technology Partner', 'Practical Cost Planning', 'Security and Backup Planning', 'Documentation and Handover'].includes(title),
 )
 
 export default function Home() {
@@ -33,19 +33,19 @@ export default function Home() {
         <div className="container grid items-center gap-8 py-10 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-20">
           <div>
             <span className="eyebrow eyebrow-dark">IT consulting and solutions in India</span>
-            <h1 className="text-3xl leading-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-tight">
-              You Focus on Your Business.{' '}
-              <span className="text-cyan2">We Take Care of Your IT.</span>
+            <h1 className="text-[2rem] leading-[1.1] text-white sm:text-5xl sm:leading-[1.1] lg:text-[3.25rem] lg:leading-[1.1]">
+              You focus on your business.{' '}
+              <span className="text-cyan2">We take care of your IT.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
               From IT infrastructure and cloud solutions to cybersecurity, networking, Microsoft 365 and software development — JwithKP helps businesses build reliable, secure technology environments.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore Services</Link>
+                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore services</Link>
               </Button>
               <Button asChild size="lg" variant="onDark">
-                <Link to="/contact" onClick={() => trackCtaClick('hero', "Let's Talk IT")}>Let's Talk IT</Link>
+                <Link to="/contact" onClick={() => trackCtaClick('hero', "Let's Talk IT")}>Let's talk IT</Link>
               </Button>
             </div>
             <p className="mt-4 text-sm text-slate-400">Free consultation. No obligation. Scope and price agreed in writing.</p>
@@ -64,16 +64,16 @@ export default function Home() {
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
             <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
               <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" width={320} height={125} loading="lazy" decoding="async" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-              <p className="text-xs font-semibold text-navy">Zhivo Consulting</p>
-              <span className="text-xs text-slate-600">Website development, Microsoft 365 &amp; business email setup</span>
+              <p className="text-sm font-semibold text-navy">Zhivo Consulting</p>
+              <span className="text-sm text-slate-600">Website development, Microsoft 365 &amp; business email setup</span>
             </div>
             <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
               <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" width={1080} height={1080} loading="lazy" decoding="async" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-              <p className="text-xs font-semibold text-navy">ZeroBS Products</p>
-              <span className="text-xs text-slate-600">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
+              <p className="text-sm font-semibold text-navy">ZeroBS Products</p>
+              <span className="text-sm text-slate-600">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
             </div>
           </div>
-          <p className="mt-4 text-center text-xs">
+          <p className="mt-4 text-center text-sm">
             <Link to="/projects" className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
               See example scenarios and problems we solve
             </Link>
@@ -112,7 +112,7 @@ export default function Home() {
             <p className="mt-1 text-sm text-slate-600">Get a written review of your infrastructure, security, Microsoft 365 and backup — with prioritized recommendations.</p>
           </div>
           <Button asChild size="lg" className="shrink-0">
-            <Link to="/it-assessment">Request an IT Assessment</Link>
+            <Link to="/it-assessment">Request an IT assessment</Link>
           </Button>
         </div>
       </section>
@@ -132,25 +132,20 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-6 text-center text-sm text-slate-600">
-            Facing any of these IT challenges?{' '}
+            Facing any of these challenges?{' '}
             <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s discuss how we can help
+              Let&apos;s talk IT
             </Link>
           </p>
           <div className="mt-10 border-t border-slate-100 pt-8">
             <p className="mb-3 text-sm font-semibold text-slate-500">Who we help</p>
             <div className="flex flex-wrap gap-2">
               {featuredAudiences.map((w) => (
-                <span key={w.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700">
+                <span key={w.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700">
                   {w.title}
                 </span>
               ))}
             </div>
-            <p className="mt-6 text-center">
-              <Button asChild variant="secondary">
-                <Link to="/contact">Talk to us about your business</Link>
-              </Button>
-            </p>
           </div>
         </div>
       </section>
@@ -179,7 +174,7 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-2">
             {[
               { icon: 'GitMerge', title: 'Open-source solutions', sub: 'Flexible & cost-effective', items: ['Proxmox VE', 'pfSense / OPNsense', 'Zabbix', 'Wazuh', 'Nextcloud', 'GLPI'], note: 'Licensing and support costs depend on the selected product and deployment.', to: '/solutions/open-source', cta: 'Explore open-source solutions' },
-              { icon: 'Building2', title: 'Commercial solutions', sub: 'Enterprise support', items: ['Microsoft Azure', 'Microsoft 365', 'Google Workspace', 'VMware', 'Fortinet', 'Sophos', 'Cisco'], note: 'Licensed platforms with vendor support and enterprise capabilities.', to: '/solutions/commercial', cta: 'Explore commercial solutions' },
+              { icon: 'Building2', title: 'Commercial Technology Implementation & Support', sub: 'Deployment, migration, troubleshooting and support', items: ['Microsoft Azure', 'Microsoft 365', 'Google Workspace', 'VMware', 'Fortinet', 'Sophos', 'Cisco'], note: 'Deployment and configuration, migration and integration, troubleshooting, technical consulting and ongoing support based on agreed scope. JWithKP is an independent IT consultancy and is not an authorized partner of these vendors. All trademarks belong to their respective owners.', to: '/solutions/commercial', cta: 'Explore commercial solutions' },
             ].map((c) => (
               <Card key={c.title}>
                 <CardContent>
@@ -230,7 +225,7 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">
-              <Link to="/contact" onClick={() => trackCtaClick('bottom_cta', "Let's Talk IT")}>Let&apos;s Talk IT</Link>
+              <Link to="/contact" onClick={() => trackCtaClick('bottom_cta', "Let's Talk IT")}>Let&apos;s talk IT</Link>
             </Button>
             <Button asChild size="lg" variant="onDark">
               <Link to="/it-cost-estimator" onClick={() => trackCtaClick('bottom_cta', 'Estimate IT cost')}>Estimate IT cost</Link>

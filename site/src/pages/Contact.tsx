@@ -102,7 +102,7 @@ export default function Contact() {
                   <div className="absolute -left-[9999px]" aria-hidden="true">
                     <label>Website<input tabIndex={-1} autoComplete="off" value={form.data.website} onChange={form.set('website')} /></label>
                   </div>
-                  <p className="text-xs text-slate-500">We use your details only to reply to this enquiry. See our <a className="underline" href="/privacy-policy">Privacy Policy</a>.</p>
+                  <p className="text-sm text-slate-500">We use your details only to reply to this enquiry. See our <a className="underline" href="/privacy-policy">Privacy Policy</a>.</p>
                   <Turnstile onToken={form.setToken} />
                   {form.serverMessage && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{form.serverMessage}</p>}
                   {form.status === 'failed' && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Sorry, something went wrong. Please email {site.email} or call {site.phone}.</p>}

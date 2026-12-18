@@ -56,7 +56,7 @@ export function MobileMenu({ open, onClose, toggleRef }: { open: boolean; onClos
             ))}
             <Button asChild className="mt-4 w-full" size="lg">
               <Link to={ctaLink}>
-                Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
           </nav>

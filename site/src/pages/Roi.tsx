@@ -66,7 +66,7 @@ export default function Roi() {
                   <select className={field} value={size} onChange={(e) => setSize(e.target.value)}>
                     {[['just-me', 'Just me'], ['2-10', '2–10'], ['11-25', '11–25'], ['26-50', '26–50'], ['51-200', '51–200'], ['200+', '200+']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   </select>
-                  <span className="mt-1 block text-xs font-normal text-slate-500">Only used to pre-select your team size on the contact form. It does not change the result.</span>
+                  <span className="mt-1 block text-sm font-normal text-slate-500">Only used to pre-select your team size on the contact form. It does not change the result.</span>
                 </label>
               </form>
             </CardContent>
@@ -76,9 +76,9 @@ export default function Roi() {
             <CardContent>
               <h2 className="text-xl">Your Savings Estimate</h2>
               <dl className="mt-5 grid gap-4 sm:grid-cols-3" aria-live="polite">
-                <div><dt className="text-xs uppercase tracking-wider text-slate-500">Current spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.current)}</dd></div>
-                <div><dt className="text-xs uppercase tracking-wider text-slate-500">Optimized spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.optimized)}</dd></div>
-                <div><dt className="text-xs uppercase tracking-wider text-slate-500">Annual savings</dt><dd className="text-xl font-bold text-brand">₹{inr(res.savings)}</dd></div>
+                <div><dt className="text-sm uppercase tracking-wider text-slate-500">Current spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.current)}</dd></div>
+                <div><dt className="text-sm uppercase tracking-wider text-slate-500">Optimized spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.optimized)}</dd></div>
+                <div><dt className="text-sm uppercase tracking-wider text-slate-500">Annual savings</dt><dd className="text-xl font-bold text-brand">₹{inr(res.savings)}</dd></div>
               </dl>
               <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${res.p}% lower`}><div className="h-full rounded-full bg-brand transition-[width] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]" style={{ width: `${Math.min(res.p, 100)}%` }} /></div>
               <p className="mt-2 text-sm text-slate-600">{res.p}% lower, based on your assumptions</p>
@@ -88,7 +88,7 @@ export default function Roi() {
                   <li key={r.key} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{r.short}: Save ₹{inr(r.saving)} ({r.p}%)</li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs text-slate-500">Based on the reductions you assume. It is not a promise of results, and not a result from a past client. Final savings depend on architecture, scale, support model and migration scope.</p>
+              <p className="mt-4 text-sm text-slate-500">Based on the reductions you assume. It is not a promise of results, and not a result from a past client. Final savings depend on architecture, scale, support model and migration scope.</p>
               <div className="mt-5"><Link to={`/contact?intent=call&size=${encodeURIComponent(size)}#enquiry`} className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">Talk to us about these numbers</Link></div>
             </CardContent>
           </Card>

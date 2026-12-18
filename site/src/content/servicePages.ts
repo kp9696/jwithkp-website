@@ -57,12 +57,12 @@ export const servicePages: ServicePageData[] = [
       "IT infrastructure",
       "built to last"
     ],
-    "lede": "Reliable servers, Proxmox/VMware virtualization, cloud, Microsoft 365, backup and monitoring — built for predictable costs, high uptime and clean migrations, with full documentation so you are never locked in.",
+    "lede": "Reliable servers, Proxmox/VMware virtualization, cloud, Microsoft 365, backup and monitoring — built for predictable costs, reliable operation and clean migrations, with documentation aligned to the agreed scope.",
     "h2": [
       "Infrastructure that",
       "runs without drama"
     ],
-    "sub": "From a first server setup to moving off VMware, we plan it, build it in stages and hand it over with full documentation.",
+    "sub": "From a first server setup to moving off VMware, we plan it, build it in stages and hand it over with documentation aligned to the agreed scope.",
     "cards": [
       {
         "icon": "Server",
@@ -132,11 +132,11 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Which Microsoft 365 plan should we choose?",
-        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps — enough for teams that work in the browser. Business Standard (₹860/user/month) adds desktop Word, Excel and Outlook, which most office-based staff need. Business Premium (₹1,830/user/month) includes endpoint security and device management. We recommend based on your roles, not a default plan for everyone."
+        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps — enough for teams that work in the browser. Business Standard (₹860/user/month) adds desktop Word, Excel and Outlook, which most office-based staff need. Business Premium (₹1,830/user/month) includes Defender for Business endpoint security and Entra ID P1 for Conditional Access. We recommend based on your roles, not a default plan for everyone. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
       },
       {
         "q": "Can you migrate our email from Gmail to Microsoft 365?",
-        "a": "Yes. We set up the tenant and accounts first, run email migration in the background, then switch the MX record once everyone is ready. A clean migration for a 10–20 person team usually takes one to two days with no lost email."
+        "a": "Yes. We set up the tenant and accounts first, run email migration in the background, then switch the MX record once everyone is ready. A clean migration for a 10–20 person team usually takes one to two days, depending on mailbox sizes and how much history is moved."
       }
     ],
     "related": [
@@ -199,7 +199,7 @@ export const servicePages: ServicePageData[] = [
       "Networks and firewalls",
       "planned and secured"
     ],
-    "lede": "Reliable, segmented wired and wireless networks, firewalls, VPNs and dual-ISP WAN failover — designed to reduce downtime, strengthen security posture and scale across offices with full documentation.",
+    "lede": "Reliable, segmented wired and wireless networks, firewalls, VPNs and dual-ISP WAN failover — designed to reduce downtime, strengthen security posture and scale across offices, with documentation aligned to the agreed scope.",
     "h2": [
       "Secure networks for",
       "offices and branches"
@@ -253,7 +253,7 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "Which firewall should we choose?",
-        "a": "Fortinet or Sophos suit teams that want a vendor support contract and a polished management console. pfSense or OPNsense suit teams that want flexibility without per-device licences. We recommend based on your requirements and budget."
+        "a": "Fortinet or Sophos suit teams that want a vendor support contract and a management console. pfSense or OPNsense suit teams that want flexibility without per-device licences. We recommend based on your requirements and budget."
       },
       {
         "q": "Can you set up WAN failover so we stay online if our ISP fails?",
@@ -321,7 +321,7 @@ export const servicePages: ServicePageData[] = [
     "description": "Wazuh SIEM, endpoint security, file integrity monitoring, vulnerability hardening and access control for growing businesses in India. Start with a free call.",
     "badge": "Cybersecurity",
     "h1": [
-      "Security built in,",
+      "Security planned in,",
       "not bolted on"
     ],
     "lede": "Endpoint security, Wazuh SIEM, file integrity monitoring, vulnerability hardening and access control — practical controls with clear alert and response boundaries, without false \"100% unhackable\" promises.",
@@ -452,7 +452,7 @@ export const servicePages: ServicePageData[] = [
       "Custom Software Built Around Real Workflows —",
       "Without Vendor Lock-In"
     ],
-    "lede": "Replace scattered spreadsheets, manual handoffs, and rigid off-the-shelf tools with web apps, internal systems, and integrations scoped clearly upfront and handed over with full documentation.",
+    "lede": "Replace scattered spreadsheets, manual handoffs, and rigid off-the-shelf tools with web apps, internal systems, and integrations scoped clearly upfront and handed over with documentation aligned to the agreed scope.",
     "h2": [
       "Applications that",
       "fit how you work"
@@ -462,7 +462,7 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "AppWindow",
         "title": "Custom Web Applications",
-        "text": "Internal portals and workflow apps with role-based access, clean UI, API/database setup, and full handover documentation."
+        "text": "Internal portals and workflow apps with role-based access, clean UI, API/database setup, and handover documentation aligned to the agreed scope."
       },
       {
         "icon": "Database",
@@ -548,6 +548,12 @@ export const servicePages: ServicePageData[] = [
   },
   {
     "kind": "services",
+    "deliverySteps": [
+      { "title": "Discovery", "description": "Agree the goals, the pages or products needed, and who signs off content." },
+      { "title": "Scope in writing", "description": "Confirm the pages, features, integrations and handover items before design starts." },
+      { "title": "Build and review", "description": "Build in stages and review each one with you before moving on." },
+      { "title": "Launch and handover", "description": "Go live with the agreed checks, then hand over documentation and access." }
+    ],
     "slug": "website-development",
     "path": "/services/website-development",
     "key": "website-development",
@@ -590,7 +596,7 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Gauge",
         "title": "Performance & hosting",
-        "text": "Fast hosting with a CDN and HTTPS from day one."
+        "text": "Pages built for speed, with optimised images, lean code and HTTPS. Hosting is agreed for each project."
       },
       {
         "icon": "Wrench",
@@ -618,7 +624,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Who looks after the site after launch?",
-        "a": "We can, on a small support plan, or you can take it over with full documentation."
+        "a": "We can, on a small support plan, or you can take it over with documentation aligned to the agreed scope."
       }
     ],
     "related": [
@@ -647,7 +653,7 @@ export const servicePages: ServicePageData[] = [
           },
           {
                 "title": "Architecture & Written Scope",
-                "description": "Define covered systems, monitoring scope and business-hours support terms."
+                "description": "Define covered systems, monitoring scope and support terms for Monday to Saturday, 10 AM to 7 PM."
           },
           {
                 "title": "Implementation & Validation",
@@ -726,7 +732,7 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "How fast do you respond?",
-        "a": "Support terms include a first response within 24 business hours. Exact hours, escalation paths and response targets are set out in your support agreement."
+        "a": "Support runs Monday to Saturday, 10 AM to 7 PM. Support terms include a first response within 24 business hours. Escalation paths and response targets are set out in your support agreement."
       },
       {
         "q": "What does an IT infrastructure assessment cover?",
@@ -834,7 +840,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "When should we choose commercial instead?",
-        "a": "When you want a vendor support contract, a polished console or built-in compliance features. See our commercial solutions."
+        "a": "When you want a vendor support contract, a management console or built-in compliance features. See our commercial solutions."
       }
     ],
     "related": [
@@ -861,19 +867,19 @@ export const servicePages: ServicePageData[] = [
     "key": "commercial",
     "crumb": "Commercial Solutions",
     "icon": "Building2",
-    "title": "Commercial IT Solutions & Enterprise Support",
-    "description": "Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco: licensed platforms with vendor support, implemented by JwithKP Technology. Book a free call.",
-    "badge": "Commercial Solutions",
+    "title": "Commercial Technology Implementation & Support | JwithKP",
+    "description": "Deployment, migration, troubleshooting and support for Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco. JWithKP is an independent IT consultancy, not an authorized vendor partner.",
+    "badge": "Commercial Technology",
     "h1": [
-      "Enterprise platforms,",
-      "with vendor support"
+      "Commercial Technology",
+      "Implementation & Support"
     ],
-    "lede": "When a licensed platform and a vendor support contract are the right call, we help you choose, implement and run it.",
+    "lede": "We deploy, configure, migrate, integrate, troubleshoot and support commercial platforms, based on the scope agreed with you.",
     "h2": [
-      "Commercial platforms",
-      "we implement"
+      "What we do",
+      "for commercial platforms"
     ],
-    "sub": "Licensed platforms with vendor support and enterprise capabilities, chosen to fit your budget and requirements.",
+    "sub": "Deployment and configuration, migration and integration, troubleshooting, technical consulting and ongoing support based on agreed scope. JWithKP is an independent IT consultancy and is not an authorized partner of these vendors. All trademarks belong to their respective owners.",
     "cards": [
       {
         "icon": "Mail",
@@ -893,17 +899,17 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Flame",
         "title": "Fortinet",
-        "text": "Firewalls and secure networking with a polished console."
+        "text": "Firewall and secure networking: deployment, configuration, troubleshooting and support."
       },
       {
         "icon": "ShieldCheck",
         "title": "Sophos",
-        "text": "Firewall and endpoint protection."
+        "text": "Firewall and endpoint protection: deployment, configuration and support."
       },
       {
         "icon": "Network",
         "title": "Cisco & Aruba",
-        "text": "Enterprise switching and wireless networks."
+        "text": "Enterprise switching and wireless networks: deployment, configuration and troubleshooting."
       }
     ],
     "open": null,
@@ -911,11 +917,11 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "Why choose a commercial platform?",
-        "a": "For a vendor support contract, purpose-built hardware, a polished console, or compliance features. The licence cost needs to fit your budget."
+        "a": "Some organizations need a vendor support contract, purpose-built hardware or specific compliance features. The licence cost needs to fit your budget, and we help you assess that."
       },
       {
         "q": "Which Microsoft 365 plan is right for an Indian business?",
-        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps. Business Standard (₹860/user/month) adds desktop Office apps. Business Premium (₹1,830/user/month) includes endpoint security and device management. We help you match the plan to each role rather than putting everyone on the same tier."
+        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps. Business Standard (₹860/user/month) adds desktop Office apps. Business Premium (₹1,830/user/month) includes Defender for Business endpoint security and Entra ID P1 for Conditional Access. We help you match the plan to each role rather than putting everyone on the same tier. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
       },
       {
         "q": "Can you help us reduce licensing costs?",
@@ -923,7 +929,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Do you resell licences?",
-        "a": "Pricing and licensing arrangements are agreed in writing per project. Ask us on a free call."
+        "a": "No. JWithKP is not an authorized reseller. We advise on which licences to buy and help set them up; licences are purchased through the vendor or an authorized reseller. Ask us on a free call."
       }
     ],
     "related": [

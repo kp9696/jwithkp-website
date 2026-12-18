@@ -112,7 +112,7 @@ export default function Estimator() {
             <p className="mt-4 rounded-xl bg-brand/10 p-4 text-sm font-medium text-navy">{verdict(r)}</p>
             <div ref={costScroll.ref} role="region" aria-label="Cost comparison table, scrolls sideways" tabIndex={costScroll.focusable ? 0 : undefined} className="scroll-x-cue mt-6 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <table className="w-full min-w-[640px] text-left text-sm">
-                <caption className="caption-top px-4 pb-2 pt-3 text-left text-xs text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
+                <caption className="caption-top px-4 pb-2 pt-3 text-left text-sm text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
                 <thead className="bg-slate-50 text-navy"><tr><th scope="col" className="p-3">Line item</th><th scope="col" className="p-3">Enterprise</th><th scope="col" className="p-3">Open source</th><th scope="col" className="p-3">Basis</th></tr></thead>
                 <tbody className="divide-y divide-slate-200 align-top">
                   {r.rows.map((row: { label: string; ent: string; os: string; basis: string }) => (
@@ -150,10 +150,10 @@ export default function Estimator() {
               {dataAgeWarning}
             </p>
           )}
-          <p className="mt-3 max-w-3xl text-slate-600">Every price below was read from the vendor’s own page on {asOf}. Vendors change prices, so check before you buy. Microsoft 365 prices are the standard with-Teams plans, paid yearly and excluding GST; Copilot is only included if you tick that option. Items priced in US dollars are converted at {DATA.fx.label}.</p>
+          <p className="mt-3 max-w-3xl text-slate-600">Every price below was read from the vendor’s own page on {asOf}. Vendors change prices, so check before you buy. Microsoft 365 prices are the standard with-Teams plans, paid yearly and excluding GST; Copilot is only included if you tick that option. Prices shown are indicative annual-billing rates per user/month. GST extra. Microsoft may change pricing and plan availability. Items priced in US dollars are converted at {DATA.fx.label}.</p>
           <div ref={vendorScroll.ref} role="region" aria-label="Vendor price table, scrolls sideways" tabIndex={vendorScroll.focusable ? 0 : undefined} className="scroll-x-cue mt-6 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <caption className="caption-top px-4 pb-2 pt-3 text-left text-xs text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
+              <caption className="caption-top px-4 pb-2 pt-3 text-left text-sm text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
               <thead className="bg-slate-50 text-navy"><tr><th scope="col" className="p-3">Vendor</th><th scope="col" className="p-3">Plan</th><th scope="col" className="p-3">Price</th><th scope="col" className="p-3">Notes</th><th scope="col" className="p-3">Source</th></tr></thead>
               <tbody className="divide-y divide-slate-200 align-top">
                 {(Object.values(DATA.prices) as { vendor: string; plan: string; amount: number; cur: string; unit: string; note: string; url: string }[]).map((p) => (

@@ -43,7 +43,7 @@ export function PageHero({ eyebrow, title, accent, lead, crumbs, children, visua
       <div className="min-w-0">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <span className="eyebrow eyebrow-dark">{eyebrow}</span>}
-        <h1 className="max-w-3xl text-4xl text-white sm:text-5xl">
+        <h1 className="max-w-3xl text-[2rem] leading-[1.1] text-white sm:text-5xl sm:leading-[1.1]">
           {title} {accent && <span className="text-cyan2">{accent}</span>}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>
@@ -74,11 +74,11 @@ export function CtaBanner({ text = "Whether you need IT infrastructure support, 
     <section className="section">
       <div className="container">
         <div className="rounded-3xl bg-navy bg-[radial-gradient(ellipse_at_top_left,rgba(34,211,238,0.22),transparent_50%)] px-6 py-14 text-center sm:px-12">
-          <h2 className="text-3xl text-white sm:text-4xl">Let’s Make Your IT Work Better for Your Business.</h2>
+          <h2 className="text-3xl text-white sm:text-4xl">Let’s make your IT work better for your business.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">{text}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">
-              <Link to={ctaLink}>Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to={ctaLink}>Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
             {pathname !== '/it-cost-estimator' && (
               <Button asChild size="lg" variant="onDark">

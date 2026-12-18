@@ -63,8 +63,8 @@ export default function Insights() {
                   />
                 )}
                 <CardContent className="flex flex-col justify-center p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand">{featured.tag}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand-dark">{featured.tag}</span>
                     <span className="text-slate-500">{fmt(docs[featured.slug]?.article.datePublished)}</span>
                     {readTime(docs[featured.slug]?.hero.meta) && (
                       <span className="text-slate-600">{readTime(docs[featured.slug]?.hero.meta)}</span>
@@ -101,8 +101,8 @@ export default function Insights() {
                       />
                     )}
                     <CardContent className="flex flex-1 flex-col">
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand">{c.tag}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-sm">
+                        <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand-dark">{c.tag}</span>
                         <span className="text-slate-500">{fmt(docs[c.slug]?.article.datePublished)}</span>
                         {readTime(docs[c.slug]?.hero.meta) && (
                           <span className="text-slate-600">{readTime(docs[c.slug]?.hero.meta)}</span>
