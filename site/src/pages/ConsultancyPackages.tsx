@@ -41,11 +41,11 @@ export default function ConsultancyPackages() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand">
                       <Icon name={pkg.icon} className="h-5 w-5" />
                     </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{pkg.type}</span>
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-700">{pkg.type}</span>
                   </div>
                   <CardTitle>{pkg.name}</CardTitle>
                   <p className="mt-2 flex-1 text-sm text-slate-600">{pkg.headline}</p>
-                  <p className="mt-3 text-xs font-semibold text-navy">{pkg.pricingNote}</p>
+                  <p className="mt-3 text-sm font-semibold text-navy">{pkg.pricingNote}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
                     <a href={`#${pkg.id}`} className="text-sm font-semibold text-brand hover:underline">
                       View scope
@@ -72,7 +72,7 @@ export default function ConsultancyPackages() {
               <CardContent className="p-6 sm:p-8">
                 <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-brand">{pkg.type}</span>
+                    <span className="text-sm font-semibold uppercase tracking-wider text-brand">{pkg.type}</span>
                     <h3 className="mt-1 text-2xl font-bold text-navy">{pkg.name}</h3>
                     <p className="mt-1 text-slate-600">{pkg.headline}</p>
                   </div>
@@ -122,7 +122,7 @@ export default function ConsultancyPackages() {
                         ))}
                       </ul>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-4 text-xs text-slate-600">
+                    <div className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
                       <p><strong className="text-navy">Estimated Duration:</strong> {pkg.duration}</p>
                       <p className="mt-2"><strong className="text-navy">Pricing ({pkg.pricingNote}):</strong> {pkg.pricingBasis}</p>
                     </div>

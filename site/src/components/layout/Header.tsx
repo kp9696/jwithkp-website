@@ -77,7 +77,7 @@ export function Header() {
                           className="rounded-xl px-4 py-3 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-brand"
                         >
                           <span className="block text-sm font-semibold text-navy">{c.label}</span>
-                          {c.description && <span className="mt-0.5 block text-xs text-slate-500">{c.description}</span>}
+                          {c.description && <span className="mt-0.5 block text-sm text-slate-500">{c.description}</span>}
                         </Link>
                       ))}
                     </div>
@@ -95,7 +95,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to={ctaLink}>
-              Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
           <button

@@ -84,7 +84,7 @@ export const consultancyPackages: ConsultancyPackage[] = [
     ctaLabel: 'Discuss Managed IT',
     icon: 'Headset',
     included: [
-      'Remote IT support during agreed business hours and user onboarding/offboarding',
+      'Remote IT support Monday to Saturday, 10 AM to 7 PM, and user onboarding/offboarding',
       'Server, network, firewall, VPN and Microsoft 365 administration',
       'Endpoint, patch-management and backup monitoring',
       'Monthly IT operations report and IT asset register maintenance',
@@ -117,7 +117,7 @@ export const packageProcess = [
   { title: '1. Discovery Call', description: 'Discuss your team size, current systems and business priorities with an engineer.' },
   { title: '2. Written Scope', description: 'Receive a clear written scope detailing inclusions, exclusions, timeline and pricing.' },
   { title: '3. Phased Execution', description: 'Deliver the assessment, setup or onboarding in structured stages with validation.' },
-  { title: '4. Handover & Reporting', description: 'Receive full documentation, checklists or ongoing monthly operations reports.' },
+  { title: '4. Handover & Reporting', description: 'Receive documentation, checklists or monthly operations reports, as aligned with the agreed scope.' },
 ]
 
 export const packageFaq = [
@@ -135,6 +135,6 @@ export const packageFaq = [
   },
   {
     q: 'Does Managed IT Retainer include 24×7 SOC monitoring?',
-    a: 'No. Managed IT Retainer covers remote IT administration and monitoring during agreed business hours. Emergency after-hours support is only included if separately contracted.',
+    a: 'No. Managed IT Retainer covers remote IT administration and monitoring Monday to Saturday, 10 AM to 7 PM. Emergency after-hours support is only included if separately contracted.',
   },
 ]

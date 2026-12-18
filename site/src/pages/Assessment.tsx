@@ -54,7 +54,7 @@ export default function Assessment() {
         <div className="container grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="min-w-0 max-w-3xl">
           <span className="eyebrow eyebrow-dark">IT Infrastructure Assessment</span>
-          <h1 className="text-4xl text-white sm:text-5xl">
+          <h1 className="text-[2rem] leading-[1.1] text-white sm:text-5xl sm:leading-[1.1]">
             Understand Your IT Infrastructure{' '}
             <span className="text-cyan2">Before It Becomes a Business Problem.</span>
           </h1>
@@ -122,7 +122,7 @@ export default function Assessment() {
           <div className="mx-auto max-w-2xl">
             <div className="mb-8 text-center">
               <span className="eyebrow">Request</span>
-              <h2 className="h2">Request an IT Assessment</h2>
+              <h2 className="h2">Request an IT assessment</h2>
               <p className="lead mt-3">Tell us about your business and what you want reviewed. We will confirm scope, turnaround (typically 3–5 working days) and quote in writing before beginning.</p>
             </div>
 
@@ -177,7 +177,7 @@ export default function Assessment() {
                       <label>Website<input tabIndex={-1} autoComplete="off" value={form.data.website} onChange={form.set('website')} /></label>
                     </div>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-sm text-slate-500">
                       We use your details only to reply to this enquiry. See our <Link className="underline" to="/privacy-policy">Privacy Policy</Link>.
                     </p>
                     <Turnstile onToken={form.setToken} />

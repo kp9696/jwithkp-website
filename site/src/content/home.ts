@@ -14,8 +14,8 @@ export const why = [
   { icon: 'Handshake', title: 'One Technology Partner', text: 'Infrastructure, networking, security and software from one team — no gaps between providers.' },
   { icon: 'Wallet', title: 'Practical Cost Planning', text: 'Open-source or commercial — recommended based on what you need, not what is fashionable.' },
   { icon: 'Target', title: 'Business-First Mindset', text: 'Every recommendation starts with your business requirements, not with our preferred tools.' },
-  { icon: 'Lock', title: 'Security Built In', text: 'Security and backup built into every infrastructure and application project from the start.' },
-  { icon: 'FileText', title: 'Fully Documented', text: 'Configurations, runbooks and admin access handed over at the end of every engagement.' },
+  { icon: 'Lock', title: 'Security and Backup Planning', text: 'Security and backup considerations incorporated into project planning, based on client requirements.' },
+  { icon: 'FileText', title: 'Documentation and Handover', text: 'Documentation and handover aligned with the agreed project scope.' },
   { icon: 'LifeBuoy', title: 'Continued Support', text: 'Ongoing maintenance, monitoring and consulting as your business and technology needs evolve.' },
 ]
 
@@ -42,6 +42,6 @@ export const homeFaq = [
   { q: 'Should I use the cloud or an office server?', a: 'Most small teams are better off in the cloud: there is no hardware to buy and costs start small. An office server makes sense when workloads are steady, data has to stay on-site, or cloud bills have grown large.' },
   { q: 'Google Workspace or Microsoft 365?', a: 'Google Workspace suits teams that work in the browser and want simple administration. Microsoft 365 suits teams that rely on desktop Word, Excel and Outlook, or need built-in device and security management.' },
   { q: 'Do I need a firewall?', a: 'If your team works from home and in the cloud, laptop security and strong sign-in matter more than an office firewall. Once you have an office, shared servers or a VPN, a business-grade firewall is worth having.' },
-  { q: 'What happens at night or on weekends?', a: 'We provide business-hours support, with first response within 24 business hours. We do not run a 24x7 security operations centre. Your agreement states the exact support hours.' },
+  { q: 'What happens at night or on weekends?', a: 'We provide managed IT support Monday to Saturday, 10 AM to 7 PM, with first response within 24 business hours. We do not run a 24x7 security operations centre. Your agreement states the exact support hours.' },
   { q: 'What kinds of projects do you take on?', a: 'IT infrastructure and cloud, network design and firewalls, cybersecurity, custom software and web applications, websites and e-commerce, and managed IT support, plus cost and migration work for what you already run.' },
 ]

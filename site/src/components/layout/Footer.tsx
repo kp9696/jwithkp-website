@@ -78,7 +78,7 @@ export function Footer() {
         <div className="container grid gap-6 py-8 md:grid-cols-[1fr_1.2fr] md:items-start"><Newsletter /></div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="container flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year === null ? '' : `${year} `}{site.legalName}. All rights reserved.
             {site.gstin ? ` GSTIN ${site.gstin}.` : ''}

@@ -91,7 +91,7 @@
    "faq": [
     {
      "q": "What is the difference between Microsoft 365 Business Basic and Business Standard?",
-     "a": "Basic (₹170/user/month) gives you web and mobile apps, Teams, email and 1 TB OneDrive. Standard (₹860/user/month) adds desktop Word, Excel, Outlook and PowerPoint on up to 5 devices. If your team works in the browser, Basic is usually enough. If they depend on desktop Office, Standard is the right call."
+     "a": "Basic (₹170/user/month) gives you business email, Teams and web versions of Word, Excel and PowerPoint. Standard (₹860/user/month) adds desktop Word, Excel, PowerPoint and Outlook. If your team works in the browser, Basic is usually enough. If they depend on desktop Office, Standard is the right call. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
     },
     {
      "q": "How long does a Microsoft 365 migration from Gmail take?",
@@ -103,7 +103,7 @@
     },
     {
      "q": "Do I need Microsoft 365 Business Premium, or is Standard enough?",
-     "a": "Standard is enough for most small teams whose main need is email and desktop Office. Premium adds Microsoft Defender for Business (endpoint security), Intune (device management) and Azure AD Premium P1 (conditional access). If you handle sensitive client data, need to manage company devices centrally, or want security controls without buying a separate EDR, Premium is worth the step up."
+     "a": "Standard is enough for most small teams whose main need is email and desktop Office. Premium adds Microsoft Defender for Business (endpoint security), Defender for Office 365 Plan 1 and Microsoft Entra ID P1 (conditional access). If you handle sensitive client data, need to manage company devices centrally, or want security controls without buying a separate EDR, Premium is worth the step up."
     }
    ]
   },
@@ -687,7 +687,7 @@
    "faq": [
     {
      "q": "What are the minimum hardware requirements to install Wazuh SIEM on Ubuntu 24.04?",
-     "a": "For a single-node all-in-one Wazuh 4.14 deployment monitoring up to roughly 100 agents, Wazuh recommends at least 4 vCPUs (8 vCPUs recommended), 8 GiB of RAM, and 50 GB or more of SSD/NVMe storage depending on alert retention."
+     "a": "For a single-node all-in-one Wazuh 4.14 deployment, the quickstart lists 4 vCPUs and 8 GiB of RAM for 1-25 agents, and 8 vCPUs and 8 GiB of RAM for 26 or more agents, with 50 GB or more of SSD/NVMe storage depending on alert retention."
     },
     {
      "q": "Which ports must be open for Wazuh Manager, Agents, and Dashboard?",
@@ -710,7 +710,7 @@
   "blog-install-configure-proxmox-backup-server": {
    "meta": {
     "title": "Install Proxmox Backup Server on Debian | JwithKP",
-    "description": "Install Proxmox Backup Server 4.1 on Debian 13 (Trixie): ISO vs Debian APT, datastores, Proxmox VE integration, encryption, verify, prune, GC, and remote sync.",
+    "description": "Install Proxmox Backup Server 4.2 on Debian 13 (Trixie): ISO vs Debian APT, datastores, Proxmox VE integration, encryption, verify, prune, GC, and remote sync.",
     "image": "/images/pbs-featured.webp"
    },
    "hero": {
@@ -719,7 +719,7 @@
      "How to Install and Configure Proxmox Backup Server",
      "on Debian"
     ],
-    "lead": "Complete step-by-step administrator guide covering PBS 4.1 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
+    "lead": "Complete step-by-step administrator guide covering PBS 4.2 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
     "meta": "Published December 14, 2026 | 16 min read"
    },
    "article": {
@@ -888,7 +888,7 @@
    "tag": "Virtualization · Open Source",
    "meta": "16 min read",
    "title": "How to Install and Configure Proxmox Backup Server on Debian",
-   "excerpt": "Step-by-step Proxmox Backup Server 4.1 setup on Debian 13 (Trixie): datastores, Proxmox VE integration, verify, prune, GC, encryption, and remote sync.",
+   "excerpt": "Step-by-step Proxmox Backup Server 4.2 setup on Debian 13 (Trixie): datastores, Proxmox VE integration, verify, prune, GC, encryption, and remote sync.",
    "image": "/images/pbs-featured.webp",
    "alt": "Isometric illustration of a Proxmox VE virtualization cluster sending encrypted backup chunks over TLS to a dedicated Proxmox Backup Server on Debian"
   },

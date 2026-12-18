@@ -43,7 +43,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
     <Layout>
       <PageHero eyebrow={page.badge} title={page.h1[0]} accent={page.h1[1]} lead={page.lede} crumbs={[parent, { label: page.crumb }]} visual={Art ? <Art className="w-full" /> : undefined}>
         <Button asChild size="lg">
-          <Link to={`/contact?service=${page.key}#enquiry`}>Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to={`/contact?service=${page.key}#enquiry`}>Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>
         <Button asChild size="lg" variant="onDark">
           <Link to="/it-assessment">Request IT Assessment</Link>
@@ -77,7 +77,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
               {page.deliverySteps.map((step, i) => (
                 <Card key={step.title}>
                   <CardContent>
-                    <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
+                    <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand-dark">
                       {i + 1}
                     </span>
                     <CardTitle className="text-base">{step.title}</CardTitle>

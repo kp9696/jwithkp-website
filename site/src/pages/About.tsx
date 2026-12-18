@@ -68,7 +68,7 @@ function TechLayersVisual() {
           </span>
           <div className="min-w-0">
             <p className="font-semibold text-navy">{item.label}</p>
-            <p className="text-xs text-slate-500">{item.sub}</p>
+            <p className="text-sm text-slate-500">{item.sub}</p>
           </div>
           <span className="ml-auto flex h-2 w-2 shrink-0 rounded-full bg-green-400" aria-hidden="true" />
         </motion.div>
