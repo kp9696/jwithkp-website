@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { serviceOptions } from '@/lib/enquiry'
 import { LatestRequestGuard } from '@/lib/latestRequest'
+import { EmptyInbox } from '@/components/illustrations/SpotLibrary'
 
 interface User { id: number; email: string; name: string; role: 'admin' | 'sales' }
 interface Row { id: number; reference: string; created_at: string; name: string; company: string; email: string; service: string; status: string; preview: string }
@@ -134,7 +135,7 @@ function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
                   <td className="p-3"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badge[r.status] ?? ''}`}>{r.status}</span></td>
                 </tr>
               ))}
-              {list && !list.items.length && <tr><td colSpan={4} className="p-8 text-center text-slate-500">No enquiries found.</td></tr>}
+              {list && !list.items.length && <tr><td colSpan={4} className="p-8 text-center text-slate-500"><EmptyInbox className="mx-auto mb-3 w-40" />No enquiries found.</td></tr>}
             </tbody>
           </table>
           {list && list.total > list.pageSize && (

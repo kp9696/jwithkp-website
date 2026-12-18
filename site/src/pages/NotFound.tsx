@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
+import { NotFoundHero } from '@/components/illustrations/HeroLibrary'
 
 export default function NotFound() {
   return (
     <Layout>
       <section className="section">
         <div className="container max-w-xl text-center">
+          <NotFoundHero className="mx-auto mb-8 w-full max-w-md" />
           <p className="eyebrow">Error 404</p>
           <h1 className="text-4xl">Page not found</h1>
           <p className="lead mt-4">The page you are looking for does not exist or has moved. Try one of these instead.</p>

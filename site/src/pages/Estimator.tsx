@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { X } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
+import { DashboardHero } from '@/components/illustrations/HeroLibrary2'
 import { DATA, compute, inr, money, range, verdict } from '@/lib/estimatorEngine'
 import { pricingAgeWarning } from '@/lib/pricingFreshness'
 import { useClientPricingAge } from '@/lib/useHydrationSafeTime'
@@ -19,6 +20,21 @@ const faq = [
   { q: 'Want these numbers worked out for your team?', a: 'Book a free 30-minute call. Tell us your team, tools and budget, and we will give you a written estimate you can rely on.' },
 ]
 
+/** Makes a horizontally scrolling wrapper keyboard-focusable only while it really overflows, so it adds no extra tab stop when everything fits. */
+function useScrollableRegion() {
+  const [el, setEl] = useState<HTMLDivElement | null>(null)
+  const [focusable, setFocusable] = useState(false)
+  useEffect(() => {
+    if (!el) return
+    const check = () => setFocusable(el.scrollWidth > el.clientWidth + 1)
+    check()
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [el])
+  return { ref: setEl, focusable }
+}
+
 export default function Estimator() {
   const [size, setSize] = useState('2-10')
   const [work, setWork] = useState('hybrid')
@@ -28,13 +44,15 @@ export default function Estimator() {
   const [copilot, setCopilot] = useState(false)
   const dataAgeDays = useClientPricingAge(DATA.asOf)
   const dataAgeWarning = pricingAgeWarning(dataAgeDays)
+  const costScroll = useScrollableRegion()
+  const vendorScroll = useScrollableRegion()
 
   const r = useMemo(() => compute({ size, work, hosting, apps, copilot: apps && copilot, security }), [size, work, hosting, apps, copilot, security])
   const unpriced = Array.from(new Set<string>(r.unpriced))
 
   return (
     <Layout>
-      <PageHero eyebrow="IT Cost Estimator" title="What could your IT cost?" accent="An honest estimate" lead="Enterprise and open-source tools side by side, priced from vendors’ own published list prices. A planning estimate, not a quote." crumbs={[{ label: 'IT Cost Estimator' }]} />
+      <PageHero title="What could your IT cost?" accent="An honest estimate" lead="Enterprise and open-source tools side by side, priced from vendors’ own published list prices. A planning estimate, not a quote." crumbs={[{ label: 'IT Cost Estimator' }]} visual={<DashboardHero className="w-full" />} />
 
       <section className="section">
         <div className="container grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -92,8 +110,9 @@ export default function Estimator() {
               </CardContent></Card>
             </div>
             <p className="mt-4 rounded-xl bg-brand/10 p-4 text-sm font-medium text-navy">{verdict(r)}</p>
-            <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+            <div ref={costScroll.ref} role="region" aria-label="Cost comparison table, scrolls sideways" tabIndex={costScroll.focusable ? 0 : undefined} className="scroll-x-cue mt-6 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <table className="w-full min-w-[640px] text-left text-sm">
+                <caption className="caption-top px-4 pb-2 pt-3 text-left text-xs text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
                 <thead className="bg-slate-50 text-navy"><tr><th scope="col" className="p-3">Line item</th><th scope="col" className="p-3">Enterprise</th><th scope="col" className="p-3">Open source</th><th scope="col" className="p-3">Basis</th></tr></thead>
                 <tbody className="divide-y divide-slate-200 align-top">
                   {r.rows.map((row: { label: string; ent: string; os: string; basis: string }) => (
@@ -132,8 +151,9 @@ export default function Estimator() {
             </p>
           )}
           <p className="mt-3 max-w-3xl text-slate-600">Every price below was read from the vendor’s own page on {asOf}. Vendors change prices, so check before you buy. Microsoft 365 prices are the standard with-Teams plans, paid yearly and excluding GST; Copilot is only included if you tick that option. Items priced in US dollars are converted at {DATA.fx.label}.</p>
-          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+          <div ref={vendorScroll.ref} role="region" aria-label="Vendor price table, scrolls sideways" tabIndex={vendorScroll.focusable ? 0 : undefined} className="scroll-x-cue mt-6 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
             <table className="w-full min-w-[760px] text-left text-sm">
+              <caption className="caption-top px-4 pb-2 pt-3 text-left text-xs text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
               <thead className="bg-slate-50 text-navy"><tr><th scope="col" className="p-3">Vendor</th><th scope="col" className="p-3">Plan</th><th scope="col" className="p-3">Price</th><th scope="col" className="p-3">Notes</th><th scope="col" className="p-3">Source</th></tr></thead>
               <tbody className="divide-y divide-slate-200 align-top">
                 {(Object.values(DATA.prices) as { vendor: string; plan: string; amount: number; cur: string; unit: string; note: string; url: string }[]).map((p) => (

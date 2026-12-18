@@ -6,6 +6,21 @@ import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/Icon'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
 import type { ServicePageData } from '@/content/servicePages'
+import type { ComponentType } from 'react'
+import { ServerRack, Firewall } from '@/components/illustrations/SpotLibraryIT'
+import { MonitoringDashboard, DevDesk } from '@/components/illustrations/SpotLibraryIT2'
+import { NetworkTopology } from '@/components/illustrations/SpotLibraryNet'
+import { PayrollFlow } from '@/components/illustrations/PayrollFlow'
+
+const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
+  'it-infrastructure': ServerRack,
+  'network-design': NetworkTopology,
+  cybersecurity: Firewall,
+  'managed-it': MonitoringDashboard,
+  'software-development': PayrollFlow,
+  'website-development': DevDesk,
+}
+
 
 function Chips({ title, icon, items }: { title: string; icon: string; items: string[] }) {
   return (
@@ -21,11 +36,12 @@ function Chips({ title, icon, items }: { title: string; icon: string; items: str
 }
 
 export default function ServicePage({ page }: { page: ServicePageData }) {
+  const Art = ILLUSTRATIONS[page.key]
   const parent = page.parent ?? (page.kind === 'services' ? { label: 'Services', to: '/services' } : { label: 'Solutions', to: '/solutions/open-source' })
   const hasTech = Boolean(page.open || page.comm)
   return (
     <Layout>
-      <PageHero eyebrow={page.badge} title={page.h1[0]} accent={page.h1[1]} lead={page.lede} crumbs={[parent, { label: page.crumb }]}>
+      <PageHero eyebrow={page.badge} title={page.h1[0]} accent={page.h1[1]} lead={page.lede} crumbs={[parent, { label: page.crumb }]} visual={Art ? <Art className="w-full" /> : undefined}>
         <Button asChild size="lg">
           <Link to={`/contact?service=${page.key}#enquiry`}>Let's Talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>

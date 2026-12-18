@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, CheckCircle2, Server, Network, ShieldCheck, Mail, HardDrive, Cloud } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { TeamBoardHero } from '@/components/illustrations/HeroLibrary2'
 import { FormField, formFieldClass } from '@/components/ui/form-field'
 import { Turnstile } from '@/components/Turnstile'
 import { type EnquiryInput } from '@/lib/enquiry'
@@ -22,12 +23,12 @@ const assessmentAreas = [
 ]
 
 const coverageItems = [
-  { icon: Server, title: 'Infrastructure & Servers', text: 'Server health, OS versions, patch status, documentation and admin access.' },
-  { icon: Network, title: 'Network & Firewall', text: 'Firewall configuration, network segmentation, VPN setup and device inventory.' },
-  { icon: ShieldCheck, title: 'Security Posture', text: 'Endpoint protection, access controls, MFA enforcement and security monitoring.' },
-  { icon: Mail, title: 'Microsoft 365', text: 'Tenant setup, security baseline, user management, MFA and admin practices.' },
-  { icon: HardDrive, title: 'Backup & Recovery', text: 'Backup coverage, restore testing, recovery documentation and DR readiness.' },
-  { icon: Cloud, title: 'Cloud Environment', text: 'Cloud resource inventory, security configuration, cost visibility and documentation.' },
+  { title: 'Infrastructure & Servers', text: 'Server health, OS versions, patch status, documentation and admin access.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
+  { title: 'Network & Firewall', text: 'Firewall configuration, network segmentation, VPN setup and device inventory.', to: '/services/network-design', link: 'Network Design' },
+  { title: 'Security Posture', text: 'Endpoint protection, access controls, MFA enforcement and security monitoring.', to: '/services/cybersecurity', link: 'Cybersecurity' },
+  { title: 'Microsoft 365', text: 'Tenant setup, security baseline, user management, MFA and admin practices.', to: '/solutions/commercial', link: 'Cloud & Microsoft 365' },
+  { title: 'Backup & Recovery', text: 'Backup coverage, restore testing, recovery documentation and DR readiness.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
+  { title: 'Cloud Environment', text: 'Cloud resource inventory, security configuration, cost visibility and documentation.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
 ]
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: 'it-assessment', budget: '', message: '', website: '', startedAt: 0 }
@@ -50,7 +51,8 @@ export default function Assessment() {
     <Layout>
       {/* Hero */}
       <section className="bg-navy bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.35),transparent_55%)] py-16 sm:py-20">
-        <div className="container max-w-3xl">
+        <div className="container grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="min-w-0 max-w-3xl">
           <span className="eyebrow eyebrow-dark">IT Infrastructure Assessment</span>
           <h1 className="text-4xl text-white sm:text-5xl">
             Understand Your IT Infrastructure{' '}
@@ -61,10 +63,12 @@ export default function Assessment() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <a href="#request">Request an Assessment <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
+              <a href="#request">Request an Assessment</a>
             </Button>
           </div>
           <p className="mt-4 text-sm text-slate-300">Typical turnaround: 3–5 working days · Quote confirmed in writing after scope discussion</p>
+        </div>
+        <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8" aria-hidden="true"><TeamBoardHero className="w-full" /></div>
         </div>
       </section>
 
@@ -78,21 +82,15 @@ export default function Assessment() {
               The assessment gives you a written overview across the areas below, with prioritized recommendations. Typical turnaround is 3–5 working days, and we confirm scope and quote in writing before any work begins (see <Link to="/it-consultancy-packages" className="font-semibold text-brand hover:underline">IT Consultancy Packages</Link> for full package inclusions and exclusions).
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
             {coverageItems.map((item) => (
-              <Card key={item.title}>
-                <CardContent className="flex gap-4">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                    <item.icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-navy">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                  </div>
-                </CardContent>
-              </Card>
+              <li key={item.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
+                <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{item.title}</h3>
+                <p className="flex-1 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                <Link to={item.to} className="shrink-0 text-sm font-semibold text-brand hover:underline">View {item.link}</Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -108,7 +106,7 @@ export default function Assessment() {
                 { n: '03', title: 'Next steps', text: 'A clear starting point for planning further work, whether with JwithKP or another provider.' },
               ].map((item) => (
                 <div key={item.n} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 text-center">
-                  <span className="mb-3 inline-block text-3xl font-bold text-brand/30">{item.n}</span>
+                  <span className="mb-3 inline-block text-3xl font-bold text-brand">{item.n}</span>
                   <h3 className="mb-2 font-semibold text-navy">{item.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-600">{item.text}</p>
                 </div>

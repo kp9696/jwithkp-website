@@ -10,6 +10,8 @@ import { budgetOptions, serviceOptions, servicePresetFromSearch, teamSizeOptions
 import { pushEvent, trackGenerateLead } from '@/lib/analytics'
 import { useEnquiryForm } from '@/lib/useEnquiryForm'
 import { site } from '@/content/site'
+import { SupportHero } from '@/components/illustrations/HeroLibrary2'
+import { SuccessHero } from '@/components/illustrations/HeroLibrary'
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: '', budget: '', teamSize: '', message: '', website: '', startedAt: 0 }
 
@@ -34,7 +36,7 @@ export default function Contact() {
 
   return (
     <Layout>
-      <PageHero eyebrow="Contact JwithKP Technology" title="Let's discuss your requirements:" accent="free 30-minute call" lead="Tell us what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between." crumbs={[{ label: 'Contact' }]} />
+      <PageHero eyebrow="Contact JwithKP Technology" title="Let's discuss your requirements:" accent="free 30-minute call" lead="Tell us what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between." crumbs={[{ label: 'Contact' }]} visual={<SupportHero className="w-full" />} />
       <section className="section" id="enquiry">
         <div className="container grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-5">
@@ -59,6 +61,7 @@ export default function Contact() {
             <CardContent className="p-6 sm:p-8">
               {form.status === 'sent' ? (
                 <div role="status" className="py-10 text-center">
+                  <SuccessHero className="mx-auto mb-4 w-full max-w-sm" />
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
                   <h2 className="mt-4 text-2xl">Thank you, we have your enquiry.</h2>
                   {form.reference && <p className="mt-3 inline-block rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-navy">Your reference: {form.reference}</p>}

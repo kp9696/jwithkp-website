@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
+import { DashboardHero } from '@/components/illustrations/HeroLibrary2'
 
 const safePercent = (v: number, t: number) => (t > 0 ? Math.round((v / t) * 100) : 0)
 const inr = (n: number) => (n >= 1e7 ? `${(n / 1e7).toFixed(2)} Cr` : n >= 1e5 ? `${(n / 1e5).toFixed(2)} L` : Math.round(n).toLocaleString('en-IN'))
@@ -43,7 +44,7 @@ export default function Roi() {
 
   return (
     <Layout>
-      <PageHero eyebrow="ROI Calculator (INR)" title="See what your IT licences cost," accent="and what could change" lead="Enter your current annual spending and how much lower you expect each cost to be after a change. The result comes from your own numbers, not a headline figure." crumbs={[{ label: 'ROI Calculator' }]} />
+      <PageHero eyebrow="ROI Calculator (INR)" title="See what your IT licences cost," accent="and what could change" lead="Enter your current annual spending and how much lower you expect each cost to be after a change. The result comes from your own numbers, not a headline figure." crumbs={[{ label: 'ROI Calculator' }]} visual={<DashboardHero className="w-full" />} />
       <section className="section">
         <div className="container grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Card>
