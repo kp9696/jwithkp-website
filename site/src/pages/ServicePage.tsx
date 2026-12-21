@@ -7,8 +7,9 @@ import { Icon, IconBadge } from '@/components/Icon'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
 import type { ServicePageData } from '@/content/servicePages'
 import type { ComponentType } from 'react'
-import { ServerRack, Firewall, CloudSync, CodeEditor, ApiConnect } from '@/components/illustrations/SpotLibraryIT'
-import { MonitoringDashboard, Containers, VpnTunnel } from '@/components/illustrations/SpotLibraryIT2'
+import { ServerRack, Firewall, CodeEditor, ApiConnect } from '@/components/illustrations/SpotLibraryIT'
+import { MonitoringDashboard, VpnTunnel } from '@/components/illustrations/SpotLibraryIT2'
+import { OpenSourceSolutionsArt, CommercialSolutionsArt } from '@/components/illustrations/SpotLibrarySolutions'
 import { NetworkTopology, NetworkSwitch } from '@/components/illustrations/SpotLibraryNet'
 import { WebsiteBuild, FileIntegrity, AssessmentReview, SaasPlatform } from '@/components/illustrations/SpotLibraryJwithkp'
 import { DualIsp } from '@/components/illustrations/SpotLibraryJwithkp2'
@@ -23,8 +24,8 @@ const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
   'managed-it': MonitoringDashboard,
   'software-development': CodeEditor,
   'website-development': WebsiteBuild,
-  'open-source': Containers,
-  commercial: CloudSync,
+  'open-source': OpenSourceSolutionsArt,
+  commercial: CommercialSolutionsArt,
 }
 
 const CARD_SPOTS: Record<string, Record<string, ComponentType<{ className?: string }>>> = {
