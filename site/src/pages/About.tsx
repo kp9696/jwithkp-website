@@ -12,36 +12,36 @@ import { site } from '@/content/site'
 const values = [
   {
     icon: 'Search',
-    title: 'Clarity Before Code or Configuration',
+    title: 'Clarity before code or configuration',
     text: 'We start by understanding how your team actually works, where bottlenecks live, and what risks matter most. Every recommendation ties back to real business needs.',
   },
   {
     icon: 'Layers',
-    title: 'Pragmatic Architecture',
-    text: 'We favor simple, robust and affordable setups over bloated stacks or unnecessary lock-in, spanning infrastructure, cloud, networking, security, virtualisation, backup and disaster recovery, and custom development.',
+    title: 'Pragmatic architecture',
+    text: 'We favor simple, reliable and affordable setups over bloated stacks or unnecessary lock-in, spanning infrastructure, cloud, networking, security, virtualization, backup and disaster recovery, and custom development.',
   },
   {
     icon: 'ClipboardList',
-    title: 'Accountable Execution',
+    title: 'Accountable execution',
     text: 'From initial assessment and migration planning through ongoing monitoring and support, you get direct, structured follow-through and care for your environment.',
   },
 ]
 
 
 const promises = [
-  { svg: '/images/icons/it-services/no-lock-in-icon-rich.svg', title: 'No lock-in', text: 'You keep every configuration, runbook and admin access. Credentials are handed over securely at project close.' },
+  { svg: '/images/icons/it-services/no-lock-in-icon-rich.svg', title: 'No lock-in', text: 'At handover you get every configuration, runbook and admin login, so you never depend on us.' },
   { svg: '/images/icons/it-services/no-unnecessary-tools-icon-rich.svg', title: 'No unnecessary tools', text: 'We only recommend what your stage and budget need. If a free or cheaper option does the job, we say so.' },
-  { svg: '/images/icons/it-services/no-borrowed-proof-icon-rich.svg', title: 'No borrowed proof', text: 'We do not create client logos or fabricate testimonials. The examples below are clearly marked as illustrations, not completed projects.' },
+  { svg: '/images/icons/it-services/no-borrowed-proof-icon-rich.svg', title: 'No borrowed proof', text: 'We do not create client logos or fabricate testimonials. Our delivered projects are listed on the Projects page; the scenarios are marked as illustrations.' },
   { svg: '/images/icons/it-services/no-overpromising-icon-rich.svg', title: 'No overpromising', text: 'We do not guarantee zero incidents. Our monitoring follows agreed escalation windows and our first response is within 24 business hours. We state only what we can commit to in your agreement.' },
 ]
 
 const audiences = [
-  { svg: '/images/icons/it-services/getting-started-icon-rich.svg', title: 'Getting Started', text: 'Build the right IT foundation from day one without over-engineering.' },
+  { svg: '/images/icons/it-services/getting-started-icon-rich.svg', title: 'Getting started', text: 'Build the right IT foundation from day one without over-engineering.' },
   { svg: '/images/icons/it-services/scale-icon-rich.svg', title: 'Scale', text: 'Scale technology reliably as headcount and complexity grow.' },
   { svg: '/images/icons/it-services/modernize-icon-rich.svg', title: 'Modernize', text: 'Modernize, secure and document existing environments.' },
   { svg: '/images/icons/it-services/founders-icon-rich.svg', title: 'Founders', text: 'Senior technical judgment without building a full internal team.' },
   { svg: '/images/icons/it-services/operations-icon-rich.svg', title: 'Operations', text: 'A capable partner for projects, overflow work and specialist areas.' },
-  { svg: '/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg', title: 'Cloud & Apps', text: 'Reliable cloud hosting, CI/CD, security hardening and infrastructure support.' },
+  { svg: '/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg', title: 'Cloud & apps', text: 'Reliable cloud hosting, CI/CD, security hardening and infrastructure support.' },
 ]
 
 const techLayers = [
@@ -95,7 +95,7 @@ export default function About() {
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
             <span className="eyebrow">Who we are</span>
-            <h2 className="h2">Technology That Works <span className="text-brand">Around Your Business</span></h2>
+            <h2 className="h2">Technology that works <span className="text-brand">around your business</span></h2>
             <p className="lead mt-4">
               Whether you are launching a new venture, stabilizing{' '}
               <Link to="/services/it-infrastructure" className="font-semibold text-brand hover:underline">core infrastructure</Link>,
@@ -121,7 +121,7 @@ export default function About() {
       {/* ── 3. What We Stand For + What We Won't Do ── */}
       <section className="section bg-slate-50">
         <div className="container">
-          <SectionHead eyebrow="Our principles" title="What We" accent="Stand For" />
+          <SectionHead eyebrow="Our principles" title="What we" accent="stand for" />
           <div className="grid gap-6 md:grid-cols-3">
             {values.map((v) => (
               <Card key={v.title}>
@@ -154,7 +154,7 @@ export default function About() {
       {/* ── 4. Who We Serve ── */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Who we serve" title="Built for Growing Businesses" accent="and Operational Teams">
+          <SectionHead eyebrow="Who we serve" title="Built for growing businesses" accent="and operational teams">
             Startups, SMBs, and operational teams that need senior technical judgment without a full internal team.
           </SectionHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -189,7 +189,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner text="Looking for an engineering-led IT partner? Book a free call to discuss your infrastructure, security or software goals." />
     </Layout>
   )
 }

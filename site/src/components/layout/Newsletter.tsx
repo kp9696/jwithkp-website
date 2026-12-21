@@ -24,7 +24,7 @@ export function Newsletter() {
 
   return (
     <div>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-white">Newsletter Signup</h3>
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-white">Newsletter signup</h3>
       <p className="mb-3 text-sm">Practical IT and security tips for founders and small teams, about once a month.</p>
       <form onSubmit={submit} className="grid gap-2" aria-label="Newsletter signup">
         <div className="flex flex-col gap-2 sm:flex-row">

@@ -75,7 +75,7 @@ export default function Checklist() {
           <FaqList items={faq} />
         </div>
       </section>
-      <div className="print:hidden"><CtaBanner text="Book a free 30-minute call. Tell us what you use today and we will point out the gaps that matter most." /></div>
+      <div className="print:hidden"><CtaBanner text="Tell us what you use today and we will point out the gaps that matter most." /></div>
     </Layout>
   )
 }

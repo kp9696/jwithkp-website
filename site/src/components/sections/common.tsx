@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Calculator } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { CTA_LABELS } from '@/content/conventions'
 import { ctaLink } from '@/content/nav'
 
 export function SectionHead({ eyebrow, title, accent, children, center = true, dark = false }: { eyebrow?: string; title: string; accent?: string; children?: ReactNode; center?: boolean; dark?: boolean }) {
@@ -78,11 +79,11 @@ export function CtaBanner({ text = "Whether you need IT infrastructure support, 
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">{text}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent">
-              <Link to={ctaLink}>Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to={ctaLink}>{CTA_LABELS.discoveryCall} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
             {pathname !== '/it-cost-estimator' && (
               <Button asChild size="lg" variant="onDark">
-                <Link to="/it-cost-estimator"><Calculator className="h-4 w-4" aria-hidden="true" /> Estimate my IT cost</Link>
+                <Link to="/it-cost-estimator"><Calculator className="h-4 w-4" aria-hidden="true" /> {CTA_LABELS.estimator}</Link>
               </Button>
             )}
           </div>

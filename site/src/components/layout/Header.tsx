@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { Logo } from './Logo'
 import { MobileMenu } from './MobileMenu'
 import { Button } from '@/components/ui/button'
+import { CTA_LABELS } from '@/content/conventions'
 import { ctaLink, mainNav } from '@/content/nav'
 import { cn } from '@/lib/utils'
 
@@ -95,7 +96,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to={ctaLink}>
-              Book a free call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {CTA_LABELS.discoveryCallCompact} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
           <button

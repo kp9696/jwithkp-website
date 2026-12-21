@@ -70,9 +70,9 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <Col title="IT Infrastructure Services" links={serviceLinks} />
-        <Col title="Commercial Solutions" links={[...solutionLinks, { label: 'JwithKP HRMS', to: site.hrmsUrl, external: true }]} />
-        <Col title="Open Source Resources" links={resources} />
+        <Col title="IT infrastructure services" links={serviceLinks} />
+        <Col title="Commercial solutions" links={[...solutionLinks, { label: 'JwithKP HRMS', to: site.hrmsUrl, external: true }]} />
+        <Col title="Open-source resources" links={resources} />
       </div>
       <div className="border-t border-white/10">
         <div className="container grid gap-6 py-8 md:grid-cols-[1fr_1.2fr] md:items-start"><Newsletter /></div>

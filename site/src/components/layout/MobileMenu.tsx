@@ -2,6 +2,7 @@ import { useEffect, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { CTA_LABELS } from '@/content/conventions'
 import { ctaLink, mainNav } from '@/content/nav'
 
 export function MobileMenu({ open, onClose, toggleRef }: { open: boolean; onClose: () => void; toggleRef: RefObject<HTMLButtonElement | null> }) {
@@ -48,7 +49,7 @@ export function MobileMenu({ open, onClose, toggleRef }: { open: boolean; onClos
         ))}
         <Button asChild className="mt-4 w-full" size="lg">
           <Link to={ctaLink}>
-            Book a free call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {CTA_LABELS.discoveryCallCompact} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
       </nav>

@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, PageHero } from '@/components/sections/common'
+import { CTA_LABELS } from '@/content/conventions'
 import { docs, postCards } from '@/content/docs'
 
 const fmt = (iso?: string | null) =>
@@ -62,20 +63,20 @@ export default function Insights() {
                     className={featuredImage.contain ? 'h-40 w-full bg-white object-contain p-4 md:h-full md:p-8' : 'h-56 w-full object-cover md:h-full'}
                   />
                 )}
-                <CardContent className="flex flex-col justify-center p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand-dark">{featured.tag}</span>
-                    <span className="text-slate-500">{fmt(docs[featured.slug]?.article.datePublished)}</span>
-                    {readTime(docs[featured.slug]?.hero.meta) && (
-                      <span className="text-slate-600">{readTime(docs[featured.slug]?.hero.meta)}</span>
-                    )}
-                  </div>
-                  <CardTitle className="mt-3 text-xl sm:text-2xl">
-                    <Link to={`/${featured.slug}`} className="hover:underline">{featured.title}</Link>
-                  </CardTitle>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{featured.excerpt}</p>
-                  <Link to={`/${featured.slug}`} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                    Read article<span className="sr-only"> {featured.title}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <CardContent className="flex min-w-0 flex-col justify-center p-6 sm:p-8">
+                  <Link to={`/${featured.slug}`} aria-describedby={`feat-desc-${featured.slug}`} className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-brand">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand-dark">{featured.tag}</span>
+                      <span className="text-slate-500">{fmt(docs[featured.slug]?.article.datePublished)}</span>
+                      {readTime(docs[featured.slug]?.hero.meta) && (
+                        <span className="text-slate-600">{readTime(docs[featured.slug]?.hero.meta)}</span>
+                      )}
+                    </div>
+                    <CardTitle className="mt-3 text-xl group-hover:underline sm:text-2xl">{featured.title}</CardTitle>
+                    <p id={`feat-desc-${featured.slug}`} className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{featured.excerpt}</p>
+                    <span aria-hidden="true" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand group-hover:underline">
+                      {CTA_LABELS.readArticle} <ArrowRight className="h-4 w-4" />
+                    </span>
                   </Link>
                 </CardContent>
               </div>
@@ -88,7 +89,7 @@ export default function Insights() {
               {rest.map((c) => {
                 const image = cardImage(c.slug, c.image)
                 return (
-                  <Card key={c.slug} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
+                  <Card key={c.slug} className="flex min-w-0 flex-col overflow-hidden transition-shadow hover:shadow-lg">
                     {image.src && (
                       <img
                         src={image.src}
@@ -100,20 +101,22 @@ export default function Insights() {
                         className={image.contain ? 'aspect-[16/9] w-full bg-white object-contain p-6' : 'aspect-[16/9] w-full object-cover'}
                       />
                     )}
-                    <CardContent className="flex flex-1 flex-col">
-                      <div className="flex flex-wrap items-center gap-2 text-sm">
-                        <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand-dark">{c.tag}</span>
-                        <span className="text-slate-500">{fmt(docs[c.slug]?.article.datePublished)}</span>
-                        {readTime(docs[c.slug]?.hero.meta) && (
-                          <span className="text-slate-600">{readTime(docs[c.slug]?.hero.meta)}</span>
-                        )}
-                      </div>
-                      <CardTitle className="mt-3"><Link to={`/${c.slug}`} className="hover:underline">{c.title}</Link></CardTitle>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{c.excerpt}</p>
-                      <Link to={`/${c.slug}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                        Read article<span className="sr-only"> {c.title}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    </CardContent>
+                    <Link to={`/${c.slug}`} aria-describedby={`card-desc-${c.slug}`} className="group flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-brand">
+                      <CardContent className="flex flex-1 flex-col">
+                        <div className="flex flex-wrap items-center gap-2 text-sm">
+                          <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-semibold text-brand-dark">{c.tag}</span>
+                          <span className="text-slate-500">{fmt(docs[c.slug]?.article.datePublished)}</span>
+                          {readTime(docs[c.slug]?.hero.meta) && (
+                            <span className="text-slate-600">{readTime(docs[c.slug]?.hero.meta)}</span>
+                          )}
+                        </div>
+                        <CardTitle className="mt-3 group-hover:underline">{c.title}</CardTitle>
+                        <p id={`card-desc-${c.slug}`} className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{c.excerpt}</p>
+                        <span aria-hidden="true" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand group-hover:underline">
+                          {CTA_LABELS.readArticle} <ArrowRight className="h-4 w-4" />
+                        </span>
+                      </CardContent>
+                    </Link>
                   </Card>
                 )
               })}
@@ -121,7 +124,7 @@ export default function Insights() {
           )}
         </div>
       </section>
-      <CtaBanner />
+      <CtaBanner text="Have questions about these IT guides or want help applying them? Book a free call with our team." />
     </Layout>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MessageCircle, Phone } from 'lucide-react'
+import { CTA_LABELS } from '@/content/conventions'
 import { site } from '@/content/site'
 import { trackContactClick } from '@/lib/analytics'
 
@@ -25,7 +26,7 @@ export function Floaters() {
       </a>
       <div role="region" aria-label="Quick contact" className={`fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-3 shadow-[0_-6px_20px_rgba(11,20,40,0.12)] transition-transform lg:hidden ${scrolled ? 'translate-y-0' : 'translate-y-full'}`} aria-hidden={!scrolled}>
         <a href={`tel:${site.phoneE164}`} tabIndex={scrolled ? 0 : -1} onClick={() => trackContactClick('phone', 'sticky_bar')} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-navy"><Phone className="h-4 w-4" aria-hidden="true" /> Call Us</a>
-        <Link to="/contact?intent=call#enquiry" tabIndex={scrolled ? 0 : -1} className="inline-flex h-11 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white">Book a Call</Link>
+        <Link to="/contact?intent=call#enquiry" tabIndex={scrolled ? 0 : -1} className="inline-flex h-11 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white">{CTA_LABELS.discoveryCallCompact}</Link>
       </div>
     </>
   )

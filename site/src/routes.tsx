@@ -70,8 +70,8 @@ const base: RouteDef[] = [
   {
     meta: {
       path: '/about',
-      title: 'About JwithKP Technology | IT Consulting for Startups',
-      description: 'JwithKP Technology helps startups and growing businesses in India build reliable IT infrastructure, cloud and security. Request an IT Assessment or book a free call.',
+      title: 'About JwithKP Technology: IT for Startups | JwithKP',
+      description: 'JwithKP Technology helps startups and SMBs in India build reliable IT infrastructure, cloud and security. Request an IT Assessment or book a free call.',
       breadcrumbs: [{ name: 'About', path: '/about' }],
       jsonLd: [{
         '@type': 'AboutPage',

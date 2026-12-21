@@ -10,7 +10,7 @@ import { budgetOptions, serviceOptions, servicePresetFromSearch, teamSizeOptions
 import { pushEvent, trackGenerateLead } from '@/lib/analytics'
 import { useEnquiryForm } from '@/lib/useEnquiryForm'
 import { site } from '@/content/site'
-import { SupportHero } from '@/components/illustrations/HeroLibrary2'
+import { FreeCall30 } from '@/components/illustrations/SpotLibraryJwithkp2'
 import { SuccessHero } from '@/components/illustrations/HeroLibrary'
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: '', budget: '', teamSize: '', message: '', website: '', startedAt: 0 }
@@ -36,11 +36,11 @@ export default function Contact() {
 
   return (
     <Layout>
-      <PageHero eyebrow="Contact JwithKP Technology" title="Let's discuss your requirements:" accent="free 30-minute call" lead="Tell us what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between." crumbs={[{ label: 'Contact' }]} visual={<SupportHero className="w-full" />} />
+      <PageHero eyebrow="Contact JwithKP Technology" title="Tell us what you need" lead="Book a free 30-minute call, or send a message with what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between." crumbs={[{ label: 'Contact' }]} visual={<FreeCall30 className="w-full max-w-xs" />} />
       <section className="section scroll-mt-20" id="enquiry">
         <div className="container grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-5">
-            <h2 className="text-2xl">Talk to us</h2>
+            <h2 className="text-2xl">Direct contact</h2>
             <ul className="space-y-4 text-slate-700">
               <li className="flex items-start gap-3"><Mail className="mt-0.5 h-5 w-5 text-brand" aria-hidden="true" /><a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a></li>
               <li className="flex items-start gap-3"><Phone className="mt-0.5 h-5 w-5 text-brand" aria-hidden="true" /><a href={`tel:${site.phoneE164}`} className="hover:underline">{site.phone}</a></li>

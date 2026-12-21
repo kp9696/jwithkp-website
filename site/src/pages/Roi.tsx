@@ -3,8 +3,9 @@ import { CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
+import { CTA_LABELS } from '@/content/conventions'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
-import { DashboardHero } from '@/components/illustrations/HeroLibrary2'
+import { Analytics } from '@/components/illustrations/SpotLibrary2'
 
 const safePercent = (v: number, t: number) => (t > 0 ? Math.round((v / t) * 100) : 0)
 const inr = (n: number) => (n >= 1e7 ? `${(n / 1e7).toFixed(2)} Cr` : n >= 1e5 ? `${(n / 1e5).toFixed(2)} L` : Math.round(n).toLocaleString('en-IN'))
@@ -44,12 +45,12 @@ export default function Roi() {
 
   return (
     <Layout>
-      <PageHero eyebrow="ROI Calculator (INR)" title="See what your IT licences cost," accent="and what could change" lead="Enter your current annual spending and how much lower you expect each cost to be after a change. The result comes from your own numbers, not a headline figure." crumbs={[{ label: 'ROI Calculator' }]} visual={<DashboardHero className="w-full" />} />
+      <PageHero eyebrow="ROI Calculator (INR)" title="See what your IT licenses cost," accent="and what could change" lead="Enter your current annual spending and how much lower you expect each cost to be after a change. The result comes from your own numbers, not a headline figure." crumbs={[{ label: 'ROI Calculator' }]} visual={<Analytics className="w-full max-w-xs" />} />
       <section className="section">
         <div className="container grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Card>
             <CardContent>
-              <h2 className="text-xl">IT Cost Optimizer</h2>
+              <h2 className="text-xl">IT cost optimizer</h2>
               <p className="mt-2 text-sm text-slate-600">Enter your current annual spending in INR, and how much lower you expect each cost to be after a change. The pre-filled numbers are examples: replace them with your own. We pre-fill 30% as an illustration only. It is not a market average or a promise, so replace it with figures from your own quotes.</p>
               <form className="mt-6 grid gap-5" onSubmit={(e) => e.preventDefault()}>
                 {cats.map((c) => (
@@ -74,7 +75,7 @@ export default function Roi() {
 
           <Card className="h-fit min-w-0">
             <CardContent>
-              <h2 className="text-xl">Your Savings Estimate</h2>
+              <h2 className="text-xl">Your savings estimate</h2>
               <dl className="mt-5 grid gap-4 sm:grid-cols-3" aria-live="polite">
                 <div><dt className="text-sm uppercase tracking-wider text-slate-500">Current spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.current)}</dd></div>
                 <div><dt className="text-sm uppercase tracking-wider text-slate-500">Optimized spend</dt><dd className="text-xl font-bold text-navy">₹{inr(res.optimized)}</dd></div>
@@ -89,7 +90,7 @@ export default function Roi() {
                 ))}
               </ul>
               <p className="mt-4 text-sm text-slate-500">Based on the reductions you assume. It is not a promise of results, and not a result from a past client. Final savings depend on architecture, scale, support model and migration scope.</p>
-              <div className="mt-5"><Link to={`/contact?intent=call&size=${encodeURIComponent(size)}#enquiry`} className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">Talk to us about these numbers</Link></div>
+              <div className="mt-5"><Link to={`/contact?intent=call&size=${encodeURIComponent(size)}#enquiry`} className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">{CTA_LABELS.discoveryCall}</Link></div>
             </CardContent>
           </Card>
         </div>

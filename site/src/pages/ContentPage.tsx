@@ -4,6 +4,13 @@ import { CtaBanner, PageHero } from '@/components/sections/common'
 import { docs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
 
+const PAGE_CTA_TEXT: Record<string, string> = {
+  projects: 'Planning an infrastructure, firewall or software rollout? Book a free call to discuss scope, timeline and handover.',
+  technologies: 'Comparing open-source and commercial platforms for your environment? Book a free call to review your options.',
+  industries: 'Need IT infrastructure, networking or security tailored to your industry workflows? Book a free call.',
+  'security-practices': 'Have questions about our security baseline or want a review of your environment? Book a free call.',
+}
+
 /** A long-form page whose body was converted from the previous site (projects, technologies, legal ...). */
 export default function ContentPage({ slug, crumb, cta = true }: { slug: string; crumb: string; cta?: boolean }) {
   const d = docs[slug]
@@ -18,7 +25,7 @@ export default function ContentPage({ slug, crumb, cta = true }: { slug: string;
           {html ? <HtmlContent html={html} /> : <div className="min-h-[40vh]" aria-busy="true" />}
         </div>
       </section>
-      {cta && <CtaBanner />}
+      {cta && <CtaBanner text={PAGE_CTA_TEXT[slug]} />}
     </Layout>
   )
 }

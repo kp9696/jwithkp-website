@@ -30,3 +30,22 @@ React + Vite + TypeScript + Tailwind site in `site/`, prerendered to static HTML
 ## SEO and sitemap
 - `sitemap.xml` is generated at build from `routes.tsx`; set `lastmod` per route (blog posts use `dateModified`). `/admin` and `/404` are noindex and excluded.
 - `public/.well-known/security.txt` has an Expires date: renew it yearly.
+
+## Illustrations
+- All SVG illustration components live in `site/src/components/illustrations/` (with motion rules in `hrms-motion.css`).
+- To add a new illustration, extract only the needed spot component into a tree-shakable library file using the shared `Spot` primitives, and mark decorative containers `aria-hidden="true"`.
+- Keep all animations compliant with `@media (prefers-reduced-motion: reduce)` (`hrms-motion.css` and `index.css`).
+- Follow honesty rules: never use illustrations to imply fake certifications, SLAs, guarantees, or unverified metrics.
+
+## Wording standards
+- Primary CTA: "Book a free call" (everywhere opening `/contact?intent=call`). Secondary CTA for the assessment: "Request an IT assessment"; general contact: "Contact us". Retire "Book a Call", "Book a free 30-minute call" (as button), "Talk to us", "Get in touch", "Free consultation", and "start a conversation" ("free 30-minute call" is allowed in body copy and `/contact` H1/title).
+- Open source: lowercase "open-source" as an adjective ("open-source tools") and "open source" as a noun ("we use open source"); use sentence case in headings/nav ("Open-source solutions"), never "Open-Source" or "Opensource" in prose.
+- Microsoft naming: "Microsoft 365" everywhere (keep "formerly Office 365" for historical context and official SKUs/commands/URLs).
+- Audience: "startups and growing businesses" site-wide; "SMBs" in technical blogs; replace "SME(s)" with "SMBs" (keep "MSME" only for Indian government classification).
+- Products: "Proxmox VE", "Proxmox Backup Server" ("PBS" only after first full mention on a page), "VMware".
+- Titles and descriptions: every title ends with " | JwithKP" (Home excepted) and stays <= 60 chars; descriptions stay 120-160 chars (decoded).
+- Spelling: American English in all prose (headings, body, meta descriptions, `llms.txt`): license, organization, optimize, stabilize, virtualization, center, aging, color, authorized, prioritize, modeled, utilization. Apply to prose only, never code, commands, product names, URLs or quoted text.
+- Headings: sentence case for every H2/H3 on marketing pages (first word plus proper nouns and acronyms only). Blog post titles/H1 may keep their case; leave numbered headings in blog posts, convert un-numbered Title Case ones.
+- Punctuation: typographic apostrophe ’ in rendered prose, never mixed with straight '; spaced em dash " — ". Do not change inside code, JSON keys, attribute values or product names.
+- Related posts: share a topic or tag with the current post; showing two is fine, never fill slots with unrelated posts just to reach three.
+- Support wording: business-hours support only; "first response within 24 business hours"; never imply a 24x7 SOC.

@@ -69,14 +69,14 @@ let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft
     ]
   };
 
-  // People per team-size band (min, max). "200+" is modelled as 200-300.
+  // People per team-size band (min, max). "200+" is modeled as 200-300.
   let BANDS: Record<BandKey, readonly [number, number, string]> = {
     'just-me': [1, 1, 'Just me'],
     '2-10': [2, 10, '2–10 people'],
     '11-25': [11, 25, '11–25 people'],
     '26-50': [26, 50, '26–50 people'],
     '51-200': [51, 200, '51–200 people'],
-    '200+': [200, 300, '200+ people (modelled as 200–300)']
+    '200+': [200, 300, '200+ people (modeled as 200–300)']
   };
 
   function inr(p: { cur: string; amount: number }): number { return p.cur === 'USD' ? p.amount * DATA.fx.usdInr : p.amount; }
@@ -120,10 +120,10 @@ let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft
         // already includes Defender): the cost over Standard is the difference.
         prm = inr(input.copilot ? P.mPrmCop : P.mPremium);
         dLo = min * def; dHi = max * (prm - std);
-        dBasis = 'Either the Defender for Business add-on on Standard (' + money(def) + ' per user), or a step up to Business Premium (' + money(prm - std) + ' per user more than Standard). Premium already includes Defender, so it is counted once. Open-source side: the protection and disk encryption built into the operating system, with no extra licence.';
+        dBasis = 'Either the Defender for Business add-on on Standard (' + money(def) + ' per user), or a step up to Business Premium (' + money(prm - std) + ' per user more than Standard). Premium already includes Defender, so it is counted once. Open-source side: the protection and disk encryption built into the operating system, with no extra license.';
       } else {
         dLo = min * def; dHi = max * def;
-        dBasis = 'Microsoft Defender for Business add-on (' + money(def) + ' per user). Open-source side: the protection and disk encryption built into the operating system, with no extra licence.';
+        dBasis = 'Microsoft Defender for Business add-on (' + money(def) + ' per user). Open-source side: the protection and disk encryption built into the operating system, with no extra license.';
       }
       rows.push({ label: 'Device security', ent: range(dLo, dHi), os: money(0), basis: dBasis });
       ent.lo += dLo; ent.hi += dHi;
@@ -147,8 +147,8 @@ let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft
         ent: 'Not priced: SIEM vendors (Splunk, Microsoft Sentinel) charge by log volume',
         os: osText,
         basis: input.hosting === 'own'
-          ? 'Wazuh has no licence fee. It runs on a server you already own, so there is no monthly rent, but you supply the hardware, power and upkeep.'
-          : 'Wazuh has no licence fee, but a cloud server big enough for it is a real cost. Priced as one AWS Lightsail server sized from the Wazuh hardware table.'
+          ? 'Wazuh has no license fee. It runs on a server you already own, so there is no monthly rent, but you supply the hardware, power and upkeep.'
+          : 'Wazuh has no license fee, but a cloud server big enough for it is a real cost. Priced as one AWS Lightsail server sized from the Wazuh hardware table.'
       });
       unpriced.push('Enterprise SIEM (Splunk, Microsoft Sentinel)');
       if (osCost !== null) { os.lo += osCost; os.hi += osCost; }
@@ -156,7 +156,7 @@ let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft
 
     // Things we never price here
     unpriced.push('Hardware (laptops, routers, servers): you provide it');
-    unpriced.push('Backup storage and Veeam licences (quoted by vendors and partners)');
+    unpriced.push('Backup storage and Veeam licenses (quoted by vendors and partners)');
     if (input.work !== 'remote') unpriced.push('Office firewall and Wi-Fi equipment (Fortinet or pfSense hardware)');
     unpriced.push('GST');
     unpriced.push('JwithKP setup and support fees');
@@ -166,10 +166,10 @@ let MS_PLANS = 'https://www.microsoft.com/en-in/microsoft-365/business/microsoft
 
   function verdict(r: EstimateResult): string {
     let text;
-    if (r.os.hi < r.ent.lo) text = 'On the lines priced here, the open-source option costs less every month in licences and hosting.';
-    else if (r.os.lo > r.ent.hi) text = 'On the lines priced here, the open-source option costs more every month, mainly because hosting a monitoring server in the cloud costs more than per-user licences for a team this size.';
+    if (r.os.hi < r.ent.lo) text = 'On the lines priced here, the open-source option costs less every month in licenses and hosting.';
+    else if (r.os.lo > r.ent.hi) text = 'On the lines priced here, the open-source option costs more every month, mainly because hosting a monitoring server in the cloud costs more than per-user licenses for a team this size.';
     else text = 'The two ranges overlap. Which one costs less depends on the plans you need, and on who will host and maintain the tools.';
-    if (r.entIncomplete) text += ' The enterprise column leaves out SIEM licences, which vendors quote separately, so this comparison favours the enterprise option.';
+    if (r.entIncomplete) text += ' The enterprise column leaves out SIEM licenses, which vendors quote separately, so this comparison favors the enterprise option.';
     return text;
   }
 

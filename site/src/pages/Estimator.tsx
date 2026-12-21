@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
-import { DashboardHero } from '@/components/illustrations/HeroLibrary2'
+import { CostEstimator } from '@/components/illustrations/SpotLibraryJwithkp2'
 import { DATA, compute, inr, money, range, verdict } from '@/lib/estimatorEngine'
 import { pricingAgeWarning } from '@/lib/pricingFreshness'
 import { useClientPricingAge } from '@/lib/useHydrationSafeTime'
@@ -14,8 +14,8 @@ const select = 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 p
 
 const faq = [
   { q: 'Is this a quote?', a: 'No. It is a planning estimate based on published list prices. Final costs depend on the plans you choose, discounts, how much you use and exchange rates. We confirm real numbers in a written estimate after a free call.' },
-  { q: 'Why is open source not always cheaper?', a: 'Open-source tools have no licence fee, but someone has to host, secure and maintain them. For a small team, a cloud server for monitoring can cost more each month than per-user licences. It gets cheaper as the team grows, or when you already own the hardware.' },
-  { q: 'What is left out?', a: 'Hardware, backup storage, Veeam and enterprise SIEM licences, firewalls, GST and our own fees. Some of these vendors do not publish prices, so we do not guess them.' },
+  { q: 'Why is open source not always cheaper?', a: 'Open-source tools have no license fee, but someone has to host, secure and maintain them. For a small team, a cloud server for monitoring can cost more each month than per-user licenses. It gets cheaper as the team grows, or when you already own the hardware.' },
+  { q: 'What is left out?', a: 'Hardware, backup storage, Veeam and enterprise SIEM licenses, firewalls, GST and our own fees. Some of these vendors do not publish prices, so we do not guess them.' },
   { q: 'How current are the prices?', a: 'Each price was read from the vendor’s page on the date shown in the sources table. Vendors change prices without notice, so treat the figures as a starting point and check the vendor page before buying.' },
   { q: 'Want these numbers worked out for your team?', a: 'Book a free 30-minute call. Tell us your team, tools and budget, and we will give you a written estimate you can rely on.' },
 ]
@@ -52,7 +52,7 @@ export default function Estimator() {
 
   return (
     <Layout>
-      <PageHero title="What could your IT cost?" accent="An honest estimate" lead="Enterprise and open-source tools side by side, priced from vendors’ own published list prices. A planning estimate, not a quote." crumbs={[{ label: 'IT Cost Estimator' }]} visual={<DashboardHero className="w-full" />} />
+      <PageHero title="What could your IT cost?" accent="An honest estimate" lead="Enterprise and open-source tools side by side, priced from vendors’ own published list prices. A planning estimate, not a quote." crumbs={[{ label: 'IT Cost Estimator' }]} visual={<CostEstimator className="w-full max-w-xs" />} />
 
       <section className="section">
         <div className="container grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -121,7 +121,7 @@ export default function Estimator() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-sm text-slate-600">Monthly figures exclude GST and are shown as ranges because plans and team size vary. Open-source tools have no licence fee, but someone has to set them up, secure them and keep them updated. That effort is not in this table. Items priced in US dollars use the exchange rate shown below.</p>
+            <p className="mt-4 text-sm text-slate-600">Monthly figures exclude GST and are shown as ranges because plans and team size vary. Open-source tools have no license fee, but someone has to set them up, secure them and keep them updated. That effort is not in this table. Items priced in US dollars use the exchange rate shown below.</p>
           </div>
         </div>
       </section>
@@ -136,7 +136,7 @@ export default function Estimator() {
           </div>
           <div>
             <h3 className="text-lg">One-time costs and our fees</h3>
-            <p className="mt-2 text-slate-600">The tools above are subscriptions, so there is no one-time licence cost in the table. Your one-time costs are the hardware you buy and the setup work.</p>
+            <p className="mt-2 text-slate-600">The tools above are subscriptions, so there is no one-time license cost in the table. Your one-time costs are the hardware you buy and the setup work.</p>
             <p className="mt-3 text-slate-600">IT retainers and larger projects are quoted after a free call. Our fees are separate from the tool costs above.</p>
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function Estimator() {
           <FaqList items={faq} />
         </div>
       </section>
-      <CtaBanner text="Book a free 30-minute call. Tell us your team, tools and budget, and we will give you a written estimate you can rely on." />
+      <CtaBanner text="Tell us your team, tools and budget, and we will give you a written estimate you can rely on." />
     </Layout>
   )
 }
