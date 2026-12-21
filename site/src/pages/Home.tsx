@@ -4,8 +4,8 @@ import { site } from '@/content/site'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { IconBadge } from '@/components/Icon'
 import { FaqList, SectionHead } from '@/components/sections/common'
+import { OpenSourceSolutionsArt, CommercialSolutionsArt } from '@/components/illustrations/SpotLibrarySolutions'
 import { TechnologyEcosystemAnimation } from '@/components/sections/TechnologyEcosystemAnimation'
 import { BlindSpot, ServerDown, UntestedBackup } from '@/components/illustrations/SpotLibraryJwithkp'
 import { FreeCall30 } from '@/components/illustrations/SpotLibraryJwithkp2'
@@ -235,6 +235,7 @@ export default function Home() {
               {[
                 {
                   icon: 'GitMerge',
+                  Art: OpenSourceSolutionsArt,
                   title: 'Open-source solutions',
                   sub: 'Flexible & cost-effective',
                   flexibility: 'More control over self-hosted or cloud servers without per-seat software lock-in.',
@@ -246,6 +247,7 @@ export default function Home() {
                 },
                 {
                   icon: 'Building2',
+                  Art: CommercialSolutionsArt,
                   title: 'Commercial technology implementation & support',
                   sub: 'Deployment, migration, troubleshooting and support',
                   flexibility: 'Cloud and enterprise ecosystems with native vendor integrations.',
@@ -259,7 +261,9 @@ export default function Home() {
                 <Card key={c.title} className="flex flex-col">
                   <CardContent className="flex flex-1 flex-col">
                     <div className="flex items-center gap-3">
-                      <IconBadge name={c.icon} size="md" tone={c.icon === 'GitMerge' ? 'emerald' : 'blue'} />
+                      <div className="h-14 w-14 shrink-0" aria-hidden="true">
+                        <c.Art className="h-full w-full" />
+                      </div>
                       <div>
                         <CardTitle className="mb-1">{c.title}</CardTitle>
                         <p className="text-sm text-slate-600">{c.sub}</p>
