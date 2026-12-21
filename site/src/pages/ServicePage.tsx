@@ -7,21 +7,64 @@ import { Icon, IconBadge } from '@/components/Icon'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
 import type { ServicePageData } from '@/content/servicePages'
 import type { ComponentType } from 'react'
-import { ServerRack, Firewall, CloudSync } from '@/components/illustrations/SpotLibraryIT'
-import { MonitoringDashboard, DevDesk, Containers } from '@/components/illustrations/SpotLibraryIT2'
-import { NetworkTopology } from '@/components/illustrations/SpotLibraryNet'
-import { PayrollFlow } from '@/components/illustrations/PayrollFlow'
+import { ServerRack, Firewall, CloudSync, CodeEditor, ApiConnect } from '@/components/illustrations/SpotLibraryIT'
+import { MonitoringDashboard, Containers, VpnTunnel } from '@/components/illustrations/SpotLibraryIT2'
+import { NetworkTopology, NetworkSwitch } from '@/components/illustrations/SpotLibraryNet'
+import { WebsiteBuild, FileIntegrity, AssessmentReview, SaasPlatform } from '@/components/illustrations/SpotLibraryJwithkp'
+import { DualIsp } from '@/components/illustrations/SpotLibraryJwithkp2'
+import { EndpointProtection, PatchManagement, MigrationCutover, RunbookDocs, SmartAlerts, RemoteSupport } from '@/components/illustrations/SpotLibraryITSvc2'
+import { AuditLogs, AccessControl, IncidentAlert } from '@/components/illustrations/SpotLibraryIT3'
+import { QuotationPricing, ContractRenewal, DealPipeline, OnboardingChecklist } from '@/components/illustrations/SpotLibraryOps'
 
 const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
   'it-infrastructure': ServerRack,
   'network-design': NetworkTopology,
   cybersecurity: Firewall,
   'managed-it': MonitoringDashboard,
-  'software-development': PayrollFlow,
-  'website-development': DevDesk,
+  'software-development': CodeEditor,
+  'website-development': WebsiteBuild,
   'open-source': Containers,
   commercial: CloudSync,
 }
+
+const CARD_SPOTS: Record<string, Record<string, ComponentType<{ className?: string }>>> = {
+  'network-design': {
+    'Network Architecture': NetworkTopology,
+    'Firewall Installation & Management': Firewall,
+    'VLAN & Network Segmentation': NetworkSwitch,
+    'VPN & Secure Connectivity': VpnTunnel,
+    'WAN Failover & Optimization': DualIsp,
+    'Network Monitoring & Traffic Analysis': MonitoringDashboard,
+  },
+  cybersecurity: {
+    'Endpoint Security': EndpointProtection,
+    'Wazuh SIEM Deployment': AuditLogs,
+    'File Integrity Monitoring': FileIntegrity,
+    'Access Control & Identity': AccessControl,
+    'Vulnerability Assessment & Hardening': PatchManagement,
+    'Security Event Investigation': IncidentAlert,
+    'Security Policies & Baseline': RunbookDocs,
+  },
+  'software-development': {
+    'Custom Web Applications': CodeEditor,
+    'ERP & CRM Systems': DealPipeline,
+    'HRMS (Ready-Made or Custom)': OnboardingChecklist,
+    'SaaS Platforms': SaasPlatform,
+    'Integrations & APIs': ApiConnect,
+    'Maintenance & Support': RemoteSupport,
+  },
+  'managed-it': {
+    'IT Infrastructure Assessment': AssessmentReview,
+    'Remote Support': RemoteSupport,
+    'Annual Maintenance': ContractRenewal,
+    'Monitoring & Alerting': SmartAlerts,
+    'Patching & Maintenance': PatchManagement,
+    'IT Consulting & Migration Planning': MigrationCutover,
+    'Onboarding & Offboarding': OnboardingChecklist,
+  },
+}
+
+const DELIVERY_SPOTS = [AssessmentReview, QuotationPricing, MigrationCutover, RunbookDocs]
 
 
 function Chips({ title, icon, items }: { title: string; icon: string; items: string[] }) {
@@ -45,7 +88,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
     <Layout>
       <PageHero eyebrow={page.badge} title={page.h1[0]} accent={page.h1[1]} lead={page.lede} crumbs={[parent, { label: page.crumb }]} visual={Art ? <Art className="w-full" /> : undefined}>
         <Button asChild size="lg">
-          <Link to={`/contact?service=${page.key}#enquiry`}>Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to={`/contact?service=${page.key}#enquiry`}>Let’s talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>
         <Button asChild size="lg" variant="onDark">
           <Link to="/it-assessment">Request IT Assessment</Link>
@@ -56,17 +99,22 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
         <div className="container">
           <SectionHead eyebrow="What we deliver" title={page.h2[0]} accent={page.h2[1]}>{page.sub}</SectionHead>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {page.cards.map((c) => (
-              <Card key={c.title}>
-                <CardContent>
-                  {c.svg
-                    ? <img src={c.svg} alt="" aria-hidden="true" width={56} height={56} loading="lazy" decoding="async" className="mb-4 h-14 w-14 object-contain" />
-                    : <IconBadge name={c.icon} size="lg" className="mb-4" />}
-                  <CardTitle>{c.title}</CardTitle>
-                  <p className="mt-2 text-slate-600">{c.text}</p>
-                </CardContent>
-              </Card>
-            ))}
+            {page.cards.map((c) => {
+              const CardSpot = CARD_SPOTS[page.slug]?.[c.title]
+              return (
+                <Card key={c.title}>
+                  <CardContent>
+                    {c.svg
+                      ? <img src={c.svg} alt="" aria-hidden="true" width={56} height={56} loading="lazy" decoding="async" className="mb-4 h-14 w-14 object-contain" />
+                      : CardSpot
+                        ? <div className="mb-4 h-14 w-14" aria-hidden="true"><CardSpot className="h-full w-full" /></div>
+                        : <IconBadge name={c.icon} size="lg" className="mb-4" />}
+                    <CardTitle>{c.title}</CardTitle>
+                    <p className="mt-2 text-slate-600">{c.text}</p>
+                  </CardContent>
+                </Card>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -75,21 +123,38 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
         <section className="section">
           <div className="container">
             <SectionHead eyebrow="How we deliver" title="Our delivery" accent="process">
-              A structured, documented approach from initial discovery through handover.
+              {page.slug === 'it-infrastructure' ? 'A structured, documented approach from initial discovery through handover.' : undefined}
             </SectionHead>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {page.deliverySteps.map((step, i) => (
-                <Card key={step.title}>
-                  <CardContent>
-                    <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand-dark">
-                      {i + 1}
-                    </span>
-                    <CardTitle className="text-base">{step.title}</CardTitle>
-                    <p className="mt-2 text-sm text-slate-600">{step.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
+              {page.deliverySteps.map((step, i) => {
+                const StepSpot = DELIVERY_SPOTS[i]
+                return (
+                  <Card key={step.title}>
+                    <CardContent>
+                      {StepSpot && (
+                        <div className="mb-3 h-14 w-14" aria-hidden="true">
+                          <StepSpot className="h-full w-full" />
+                        </div>
+                      )}
+                      <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand-dark">
+                        {i + 1}
+                      </span>
+                      <CardTitle className="text-base">{step.title}</CardTitle>
+                      <p className="mt-2 text-sm text-slate-600">{step.description}</p>
+                    </CardContent>
+                  </Card>
+                )
+              })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {page.howWeWork && (
+        <section className="section">
+          <div className="container max-w-3xl">
+            <h2 className="h2">How we work</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">{page.howWeWork}</p>
           </div>
         </section>
       )}

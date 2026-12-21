@@ -4,6 +4,7 @@ import { Layout } from '@/components/layout/Layout'
 import { HtmlContent } from '@/components/HtmlContent'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, FaqList, PageHero } from '@/components/sections/common'
+import { CTA_LABELS } from '@/content/conventions'
 import { docs, postCards, postSlugs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
 import NotFound from '@/pages/NotFound'
@@ -39,11 +40,37 @@ export default function BlogPost({ slug }: { slug: string }) {
   const html = useHtml(slug)
   if (!d) return <NotFound />
 
-  // Related: same tag first, then fill with others
+  // Related: shared topics first, then same tag, then keyword match. Never fill slots with unrelated posts.
+  const myTopics = new Set(d.hero.topics ?? [])
   const badge = (d.hero.badge ?? '').trim().toLowerCase()
-  const sameTag = postCards.filter((c) => c.slug !== slug && c.tag.trim().toLowerCase() === badge && postSlugs.includes(c.slug))
-  const others = postCards.filter((c) => c.slug !== slug && c.tag.trim().toLowerCase() !== badge && postSlugs.includes(c.slug))
-  const related = [...sameTag, ...others].slice(0, 3)
+  const keywords = new Set(
+    `${d.hero.badge ?? ''} ${d.meta.title} ${slug}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 4 && !['with', 'your', 'complete', 'guide', 'install', 'configure', 'setup', 'jwithkp', 'blog', 'ubuntu', 'server'].includes(w)),
+  )
+  const scorePost = (c: (typeof postCards)[number]) => {
+    const sharedTopics = (c.topics ?? []).filter((t) => myTopics.has(t)).length
+    if (sharedTopics === 0) return 0
+    let score = sharedTopics * 10
+    if (c.tag.trim().toLowerCase() === badge) score += 5
+    const hay = `${c.tag} ${c.title} ${c.excerpt} ${c.slug}`.toLowerCase()
+    for (const kw of keywords) {
+      if (hay.includes(kw)) score += 1
+    }
+    return score
+  }
+  const related = postCards
+    .filter((c) => c.slug !== slug && postSlugs.includes(c.slug))
+    .map((c) => ({
+      c,
+      score: scorePost(c),
+      date: docs[c.slug]?.article.datePublished ?? '',
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.date.localeCompare(a.date))
+    .slice(0, 3)
+    .map((x) => x.c)
 
   const h1 = d.hero.h1 ?? [(d.article.headline ?? d.meta.title).replace(/\s*\|\s*JwithKP$/i, ''), '']
   return (
@@ -77,21 +104,23 @@ export default function BlogPost({ slug }: { slug: string }) {
             <div className="grid gap-6 md:grid-cols-3">
               {related.map((r) => (
                 <Card key={r.slug} className="transition-shadow hover:shadow-lg">
-                  <CardContent>
-                    <span className="text-sm font-semibold uppercase tracking-wider text-brand">{r.tag}</span>
-                    <CardTitle className="mt-2 text-base"><Link to={`/${r.slug}`} className="hover:underline">{r.title}</Link></CardTitle>
-                    <p className="mt-2 line-clamp-3 text-sm text-slate-600">{r.excerpt}</p>
-                    <Link to={`/${r.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                      Read<span className="sr-only"> {r.title}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </CardContent>
+                  <Link to={`/${r.slug}`} aria-describedby={`rel-desc-${r.slug}`} className="group block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-brand">
+                    <CardContent>
+                      <span className="text-sm font-semibold uppercase tracking-wider text-brand">{r.tag}</span>
+                      <CardTitle className="mt-2 text-base group-hover:underline">{r.title}</CardTitle>
+                      <p id={`rel-desc-${r.slug}`} className="mt-2 line-clamp-3 text-sm text-slate-600">{r.excerpt}</p>
+                      <span aria-hidden="true" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand group-hover:underline">
+                        {CTA_LABELS.readArticle} <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </CardContent>
+                  </Link>
                 </Card>
               ))}
             </div>
           </div>
         </section>
       )}
-      <CtaBanner />
+      <CtaBanner text={`Need help with ${d.hero.badge || 'this topic'} in your environment? Book a free call to discuss your requirements.`} />
     </Layout>
   )
 }

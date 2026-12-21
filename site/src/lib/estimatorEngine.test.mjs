@@ -36,7 +36,7 @@ test('compute strong security adds Wazuh cloud server cost and flags entIncomple
   const res = compute({ size: '11-25', apps: true, security: 'strong', hosting: 'cloud' })
   assert.equal(res.rows.length, 4)
   assert.equal(res.entIncomplete, true)
-  assert.ok(verdict(res).includes('SIEM licences'))
+  assert.ok(verdict(res).includes('SIEM licenses'))
 })
 
 test('compute strong security above 100 endpoints marks Wazuh as unpriced', () => {

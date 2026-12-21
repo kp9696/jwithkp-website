@@ -11,7 +11,7 @@ export const serviceLinks: NavItem[] = [
 ]
 
 export const solutionLinks: NavItem[] = [
-  { label: 'Open-Source Solutions', to: '/solutions/open-source', description: 'Flexible and cost-effective' },
+  { label: 'Open-source solutions', to: '/solutions/open-source', description: 'Flexible and cost-effective' },
   { label: 'Commercial Solutions', to: '/solutions/commercial', description: 'Implementation and support for commercial technology' },
   { label: 'Technologies', to: '/technologies', description: 'The platforms we implement and support' },
   { label: 'IT Cost Estimator', to: '/it-cost-estimator', description: 'Plan your IT budget' },

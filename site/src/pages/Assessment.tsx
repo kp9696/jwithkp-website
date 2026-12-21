@@ -5,6 +5,8 @@ import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { TeamBoardHero } from '@/components/illustrations/HeroLibrary2'
+import { RunbookDocs } from '@/components/illustrations/SpotLibraryITSvc2'
+import { ScopeExclusions, FreeCall30 } from '@/components/illustrations/SpotLibraryJwithkp2'
 import { FormField, formFieldClass } from '@/components/ui/form-field'
 import { Turnstile } from '@/components/Turnstile'
 import { type EnquiryInput } from '@/lib/enquiry'
@@ -23,12 +25,12 @@ const assessmentAreas = [
 ]
 
 const coverageItems = [
-  { title: 'Infrastructure & Servers', text: 'Server health, OS versions, patch status, documentation and admin access.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
-  { title: 'Network & Firewall', text: 'Firewall configuration, network segmentation, VPN setup and device inventory.', to: '/services/network-design', link: 'Network Design' },
-  { title: 'Security Posture', text: 'Endpoint protection, access controls, MFA enforcement and security monitoring.', to: '/services/cybersecurity', link: 'Cybersecurity' },
+  { title: 'Infrastructure & servers', text: 'Server health, OS versions, patch status, documentation and admin access.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
+  { title: 'Network & firewall', text: 'Firewall configuration, network segmentation, VPN setup and device inventory.', to: '/services/network-design', link: 'Network Design' },
+  { title: 'Security controls', text: 'Endpoint protection, access controls, MFA enforcement and security monitoring.', to: '/services/cybersecurity', link: 'Cybersecurity' },
   { title: 'Microsoft 365', text: 'Tenant setup, security baseline, user management, MFA and admin practices.', to: '/solutions/commercial', link: 'Cloud & Microsoft 365' },
-  { title: 'Backup & Recovery', text: 'Backup coverage, restore testing, recovery documentation and DR readiness.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
-  { title: 'Cloud Environment', text: 'Cloud resource inventory, security configuration, cost visibility and documentation.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
+  { title: 'Backup & recovery', text: 'Backup coverage, restore testing, recovery documentation and DR readiness.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
+  { title: 'Cloud environment', text: 'Cloud resource inventory, security configuration, cost visibility and documentation.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
 ]
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: 'it-assessment', budget: '', message: '', website: '', startedAt: 0 }
@@ -101,12 +103,15 @@ export default function Assessment() {
             <h2 className="h2 text-center">What you receive</h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-3">
               {[
-                { n: '01', title: 'Written summary', text: 'A plain-language document listing what is in place, what is missing and what is a risk.' },
-                { n: '02', title: 'Prioritized list', text: 'Recommended actions ordered by impact, so you know what to fix first without wasting budget.' },
-                { n: '03', title: 'Next steps', text: 'A clear starting point for planning further work, whether with JwithKP or another provider.' },
+                { n: '01', Spot: RunbookDocs, title: 'Written summary', text: 'A plain-language document listing what is in place, what is missing and what is a risk.' },
+                { n: '02', Spot: ScopeExclusions, title: 'Prioritized list', text: 'Recommended actions ordered by impact, so you know what to fix first without wasting budget.' },
+                { n: '03', Spot: FreeCall30, title: 'Next steps', text: 'A clear starting point for planning further work, whether with JwithKP or another provider.' },
               ].map((item) => (
                 <div key={item.n} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 text-center">
-                  <span className="mb-3 inline-block text-3xl font-bold text-brand">{item.n}</span>
+                  <div className="mx-auto mb-3 h-14 w-14" aria-hidden="true">
+                    <item.Spot className="h-full w-full" />
+                  </div>
+                  <span className="mb-1 inline-block text-xs font-bold tracking-widest text-brand">{item.n}</span>
                   <h3 className="mb-2 font-semibold text-navy">{item.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-600">{item.text}</p>
                 </div>

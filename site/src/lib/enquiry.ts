@@ -17,7 +17,7 @@ const serviceLabels: Record<ServiceId, string> = {
   'managed-it': 'IT Monitoring & Managed Support',
   'software-development': 'Web Application Development',
   'website-development': 'Website Development',
-  'open-source': 'Open-Source Solutions',
+  'open-source': 'Open-source solutions',
   commercial: 'Commercial IT Solutions',
 }
 

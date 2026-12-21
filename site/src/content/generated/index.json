@@ -1,1031 +1,1183 @@
 {
- "docs": {
-  "blog-how-to-setup-microsoft-365-in-your-organization": {
-   "meta": {
-    "title": "How to Set Up Microsoft 365 for Your Business",
-    "description": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
-    "image": "/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Microsoft 365",
-    "h1": [
-     "How to Set Up Microsoft 365 in Your Organization:",
-     "A Complete Step-by-Step Guide"
-    ],
-    "lead": "From choosing the right subscription and verifying your custom domain to configuring DNS, Exchange Online, Teams, OneDrive, SharePoint, and MFA security.",
-    "meta": "Published December 7, 2026 | 11 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-07",
-    "dateModified": "2026-12-07",
-    "headline": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
-    "image": "https://www.jwithkp.com/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
-   },
-   "faq": []
-  },
-  "blog-microsoft-365-vs-google-workspace": {
-   "meta": {
-    "title": "Microsoft 365 vs Google Workspace: Business Guide | JwithKP",
-    "description": "Compare Microsoft 365 vs Google Workspace for small businesses across Outlook vs Gmail, Docs, Teams, Drive, security, pricing tiers, and migration.",
-    "image": "/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Productivity",
-    "h1": [
-     "Microsoft 365 vs Google Workspace:",
-     "Which Is Better for Small Businesses?"
-    ],
-    "lead": "Choosing the right productivity platform can improve business communication, collaboration, security, and operational efficiency. Compare both platforms and find the right fit for your organization.",
-    "meta": "Published December 2, 2026 | Updated December 7, 2026 | By JwithKP Technology | 10 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-02",
-    "dateModified": "2026-12-07",
-    "headline": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
-    "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "Can Microsoft 365 and Google Workspace be used together?",
-     "a": "Yes. Some businesses keep Microsoft 365 for email and desktop Office while using Google Drive or Meet for specific workflows. It is not uncommon, though managing two platforms adds administration overhead. Most businesses eventually standardize on one."
+  "docs": {
+    "blog-how-to-setup-microsoft-365-in-your-organization": {
+      "meta": {
+        "title": "How to Set Up Microsoft 365 for Your Business",
+        "description": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
+        "image": "/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Microsoft 365",
+        "h1": [
+          "How to Set Up Microsoft 365 in Your Organization:",
+          "A Complete Step-by-Step Guide"
+        ],
+        "lead": "From choosing the right subscription and verifying your custom domain to configuring DNS, Exchange Online, Teams, OneDrive, SharePoint, and MFA security.",
+        "meta": "Published December 7, 2026 | 7 min read",
+        "topics": [
+          "microsoft-365",
+          "microsoft"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "headline": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
+        "image": "https://www.jwithkp.com/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
+      },
+      "faq": []
     },
-    {
-     "q": "Which is easier to administer for a small business without a dedicated IT team?",
-     "a": "Google Workspace is generally considered simpler to administer for smaller teams — the Admin Console is straightforward and there are fewer configuration layers. Microsoft 365 has more options and power, which can mean more complexity for a first-time administrator."
+    "blog-microsoft-365-vs-google-workspace": {
+      "meta": {
+        "title": "Microsoft 365 vs Google Workspace: Business Guide | JwithKP",
+        "description": "Compare Microsoft 365 vs Google Workspace for small businesses across Outlook vs Gmail, Docs, Teams, Drive, security, pricing tiers, and migration.",
+        "image": "/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Productivity",
+        "h1": [
+          "Microsoft 365 vs Google Workspace:",
+          "Which Is Better for Small Businesses?"
+        ],
+        "lead": "Choosing the right productivity platform can improve business communication, collaboration, security, and operational efficiency. Compare both platforms and find the right fit for your organization.",
+        "meta": "Published December 2, 2026 | Updated December 7, 2026 | By JwithKP Technology | 7 min read",
+        "topics": [
+          "microsoft-365",
+          "microsoft"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-07",
+        "headline": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
+        "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "Can Microsoft 365 and Google Workspace be used together?",
+          "a": "Yes. Some businesses keep Microsoft 365 for email and desktop Office while using Google Drive or Meet for specific workflows. It is not uncommon, though managing two platforms adds administration overhead. Most businesses eventually standardize on one."
+        },
+        {
+          "q": "Which is easier to administer for a small business without a dedicated IT team?",
+          "a": "Google Workspace is generally considered simpler to administer for smaller teams — the Admin Console is straightforward and there are fewer configuration layers. Microsoft 365 has more options and power, which can mean more complexity for a first-time administrator."
+        },
+        {
+          "q": "Does Google Workspace have desktop applications like Word and Excel?",
+          "a": "Google Workspace is primarily browser-based. It offers Docs, Sheets and Slides online, with limited offline capability. It does not include Microsoft Word or Excel. If your business depends on the full desktop Office suite, Microsoft 365 is the better fit."
+        },
+        {
+          "q": "How difficult is it to migrate email from Gmail to Microsoft 365?",
+          "a": "A clean migration for a small team is usually straightforward using Microsoft’s migration tools. The critical steps are verifying your domain, preparing all accounts before switching DNS, and migrating existing email before the MX record change. Rushing the DNS cutover is the most common source of problems."
+        },
+        {
+          "q": "Which platform is more secure?",
+          "a": "Both platforms can provide strong security. The actual level depends on correct configuration, MFA enforcement, access policies and device management — not on the platform alone. Simply purchasing either subscription does not make your business secure."
+        }
+      ]
     },
-    {
-     "q": "Does Google Workspace have desktop applications like Word and Excel?",
-     "a": "Google Workspace is primarily browser-based. It offers Docs, Sheets and Slides online, with limited offline capability. It does not include Microsoft Word or Excel. If your business depends on the full desktop Office suite, Microsoft 365 is the better fit."
+    "blog-microsoft-365-india": {
+      "meta": {
+        "title": "Microsoft 365 for Indian Businesses: Plans & Setup | JwithKP",
+        "description": "Compare Microsoft 365 Business Basic, Standard and Premium for Indian businesses. INR pricing, GST, tenant setup, email migration and security explained.",
+        "image": "/images/og-blog-microsoft-365-india-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Microsoft 365",
+        "h1": [
+          "Microsoft 365 for Indian Businesses:",
+          "Plans, Setup and Migration"
+        ],
+        "lead": "Which Microsoft 365 plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what Indian businesses should watch for on licensing and compliance.",
+        "meta": "Published December 1, 2026 | 7 min read",
+        "topics": [
+          "microsoft-365",
+          "microsoft"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "headline": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
+        "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-india-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "What is the difference between Microsoft 365 Business Basic and Business Standard?",
+          "a": "Basic (₹170/user/month) gives you business email, Teams and web versions of Word, Excel and PowerPoint. Standard (₹860/user/month) adds desktop Word, Excel, PowerPoint and Outlook. If your team works in the browser, Basic is usually enough. If they depend on desktop Office, Standard is the right call. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
+        },
+        {
+          "q": "How long does a Microsoft 365 migration from Gmail take?",
+          "a": "A clean migration for a 10-20 person team typically takes one to two days: tenant setup and DNS on day one, email migration running overnight, MX record switch on day two. Larger or more complex environments take longer. The risk is not in speed — it is in missing DNS steps or switching the MX record before accounts are ready."
+        },
+        {
+          "q": "Is Microsoft 365 billing in INR for Indian businesses?",
+          "a": "Yes. Microsoft 365 Business plans are billed in INR through Microsoft India. GST is charged on top of the listed price. You can pay by credit or debit card, net banking or UPI through the Microsoft 365 admin center."
+        },
+        {
+          "q": "Do I need Microsoft 365 Business Premium, or is Standard enough?",
+          "a": "Standard is enough for most small teams whose main need is email and desktop Office. Premium adds Microsoft Defender for Business (endpoint security), Defender for Office 365 Plan 1 and Microsoft Entra ID P1 (conditional access). If you handle sensitive client data, need to manage company devices centrally, or want security controls without buying a separate EDR, Premium is worth the step up."
+        }
+      ]
     },
-    {
-     "q": "How difficult is it to migrate email from Gmail to Microsoft 365?",
-     "a": "A clean migration for a small team is usually straightforward using Microsoft's migration tools. The critical steps are verifying your domain, preparing all accounts before switching DNS, and migrating existing email before the MX record change. Rushing the DNS cutover is the most common source of problems."
+    "blog-cybersecurity-best-practices-2026": {
+      "meta": {
+        "title": "10 Cybersecurity Best Practices for 2026 | JwithKP",
+        "description": "Discover 10 cybersecurity best practices for businesses in 2026, including MFA, endpoint security, ransomware protection, network security, and monitoring.",
+        "image": "/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Cybersecurity",
+        "h1": [
+          "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
+          ""
+        ],
+        "lead": "Cyber threats are evolving faster than ever. This guide covers 10 practical cybersecurity practices that organizations of any size can put in place to protect data, employees, and customers.",
+        "meta": "Published July 17, 2026 | 7 min read",
+        "topics": [
+          "security"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-07-17",
+        "dateModified": "2026-07-17",
+        "headline": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
+        "image": "https://www.jwithkp.com/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "Why is cybersecurity important for small businesses?",
+          "a": "Cybersecurity for small businesses is critical because SMBs are frequently targeted — they hold valuable data but often have fewer security controls than large enterprises. A single breach can cause financial losses, operational downtime, and lasting reputational damage."
+        },
+        {
+          "q": "What is the biggest cybersecurity threat today?",
+          "a": "Phishing, ransomware, compromised credentials, and social engineering remain the most common threats in 2026. Ransomware protection and MFA together address the majority of real-world attack vectors."
+        },
+        {
+          "q": "How often should businesses perform security audits?",
+          "a": "At minimum annually, with additional assessments after major infrastructure changes or security incidents. Continuous monitoring with automated alerting is the recommended standard for mature IT security programs."
+        },
+        {
+          "q": "What is multi-factor authentication (MFA)?",
+          "a": "MFA requires users to verify their identity using two or more methods — such as a password combined with a one-time code or biometric. It is the most effective single control against credential-based attacks and a non-negotiable part of any cybersecurity best practices framework."
+        },
+        {
+          "q": "What should a business do after a cyberattack?",
+          "a": "Isolate affected systems immediately, notify the right people and regulators as required, investigate the root cause, restore data from verified backups, and conduct a post-incident review to prevent recurrence."
+        }
+      ]
     },
-    {
-     "q": "Which platform is more secure?",
-     "a": "Both platforms can provide strong security. The actual level depends on correct configuration, MFA enforcement, access policies and device management — not on the platform alone. Simply purchasing either subscription does not make your business secure."
+    "blog-jwithkp-hrms-pricing": {
+      "meta": {
+        "title": "HRMS Pricing: Simple, Transparent Plans | JwithKP",
+        "description": "Explore JwithKP HRMS pricing across Free, Growth, Scale and Enterprise plans, with clear features and employee limits. Compare plans.",
+        "image": "/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
+      },
+      "hero": {
+        "badge": "HRMS Pricing",
+        "h1": [
+          "JwithKP HRMS Pricing: Simple, Transparent Plans",
+          ""
+        ],
+        "lead": "Choosing an HRMS should not feel like solving a puzzle. We built JwithKP HRMS to give growing teams powerful HR tools with clear, predictable pricing.",
+        "meta": "Published April 27, 2026 | 4 min read",
+        "topics": [
+          "hrms"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-04-27",
+        "dateModified": "2026-11-19",
+        "headline": "JwithKP HRMS Pricing: Simple, Transparent Plans",
+        "image": "https://www.jwithkp.com/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "Is there a free plan in JwithKP HRMS?",
+          "a": "Yes. JwithKP HRMS offers a Free plan for up to 5 employees with no credit card requirement and no time limit."
+        },
+        {
+          "q": "What is included in the Growth plan?",
+          "a": "The Growth plan includes payroll automation, compliance calculations, GPS attendance, asset management, leave accrual, expense and loan management, and priority support for up to 50 employees."
+        },
+        {
+          "q": "Does JwithKP HRMS include API and SSO access?",
+          "a": "Yes. API access and SSO are included in the Scale plan and Enterprise plan."
+        },
+        {
+          "q": "Are there hidden charges or setup fees?",
+          "a": "No. JwithKP HRMS pricing is transparent with no hidden add-ons and no setup fees."
+        },
+        {
+          "q": "What happens when we grow beyond 5 employees on the Free plan?",
+          "a": "The Free plan covers up to 5 employees. Once you pass that, you move to Growth, which covers up to 50 employees and adds payroll and compliance features."
+        },
+        {
+          "q": "Is the price per employee or per plan?",
+          "a": "Each plan has a fixed monthly price and an employee limit, so the cost per employee depends on how full the plan is."
+        },
+        {
+          "q": "Can we upgrade later as the team grows?",
+          "a": "Yes. You can start on the Free plan and upgrade as your team grows."
+        }
+      ]
+    },
+    "blog-nextcloud-vs-microsoft365": {
+      "meta": {
+        "title": "Nextcloud vs Microsoft 365 for Indian Businesses | JwithKP",
+        "description": "Compare Nextcloud and Microsoft 365 from a business perspective including cost, control, collaboration experience, and support considerations.",
+        "image": "/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Collaboration",
+        "h1": [
+          "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
+          ""
+        ],
+        "lead": "This is rarely a simple feature comparison. The better decision usually depends on how much a business values recurring cost control, data ownership, user expectations, and the internal capacity required to support the chosen platform.",
+        "meta": "Published March 30, 2026 | 4 min read",
+        "topics": [
+          "microsoft-365",
+          "microsoft",
+          "open-source",
+          "collaboration"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-03-30",
+        "dateModified": "2026-11-19",
+        "headline": "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
+        "image": "https://www.jwithkp.com/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "Is Nextcloud free?",
+          "a": "The community edition has no license fee, but running it is not free: you pay for servers or hosting, storage, backups and administration time. Paid enterprise subscriptions with vendor support are also available."
+        },
+        {
+          "q": "Can Nextcloud fully replace Microsoft 365?",
+          "a": "For file sharing, calendars, contacts and browser-based document editing, often yes. Teams that rely on Exchange email, desktop Office integration or Teams meetings usually keep some Microsoft services, which is why a hybrid approach is common."
+        },
+        {
+          "q": "Who looks after a self-hosted Nextcloud server?",
+          "a": "Someone has to. That means regular updates, backups with restore tests, monitoring and security hardening. It can be your own IT person or an IT partner such as JwithKP."
+        },
+        {
+          "q": "Can we run Microsoft 365 and Nextcloud together?",
+          "a": "Yes. Some businesses keep Microsoft 365 for email and Office apps while using Nextcloud for file sharing or for data that must stay on their own servers."
+        }
+      ]
+    },
+    "blog-ntopng-network-monitoring": {
+      "meta": {
+        "title": "ntopng: Network Traffic Monitoring Guide | JwithKP",
+        "description": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify unusual activity, and improve visibility across modern IT environments.",
+        "image": "/images/og-blog-ntopng-network-monitoring-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Network Monitoring",
+        "h1": [
+          "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
+          ""
+        ],
+        "lead": "For businesses that want better visibility into their network, ntopng is a practical way to monitor traffic, analyze bandwidth, identify top talkers, and improve operational awareness without stepping into unnecessary complexity.",
+        "meta": "Published April 6, 2026 | 3 min read",
+        "topics": [
+          "network",
+          "monitoring"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-04-06",
+        "dateModified": "2026-04-06",
+        "headline": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
+        "image": "https://www.jwithkp.com/images/og-blog-ntopng-network-monitoring-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "What is ntopng used for?",
+          "a": "ntopng is used for monitoring network traffic, analyzing bandwidth usage, identifying top talkers, reviewing application traffic, and improving visibility across business networks."
+        },
+        {
+          "q": "Is ntopng free?",
+          "a": "ntopng offers open-source and commercial editions. The right choice depends on the size of the environment, reporting requirements, and business needs."
+        },
+        {
+          "q": "Can ntopng help with bandwidth monitoring?",
+          "a": "Yes. Bandwidth monitoring is one of the most useful ntopng features. It helps identify which users, devices, or applications are consuming the most network resources."
+        },
+        {
+          "q": "Can ntopng help with security monitoring?",
+          "a": "ntopng is not a full SIEM by itself, but it can still support security visibility by helping teams identify unusual traffic, suspicious destinations, and abnormal communication patterns."
+        },
+        {
+          "q": "Is ntopng suitable for business networks?",
+          "a": "Yes. ntopng is suitable for many business environments, especially where teams need practical traffic visibility, better troubleshooting, and stronger operational awareness."
+        }
+      ]
+    },
+    "blog-open-source-startup-cost-savings": {
+      "meta": {
+        "title": "How Open Source Helps Startups Cut IT Costs | JwithKP",
+        "description": "Learn how startups can reduce software and infrastructure costs with open-source tools while maintaining security, flexibility, and scalability.",
+        "image": "/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Cost Optimization",
+        "h1": [
+          "How Open Source Helps Startups Save Costs Without Cutting Corners",
+          ""
+        ],
+        "lead": "Startups rarely have the luxury of waste. Every software decision affects runway, hiring flexibility, and speed of execution. Open-source tools can reduce cost pressure significantly, but the bigger advantage is that they often give startups more control, faster experimentation, and better long-term flexibility when used properly.",
+        "meta": "Published April 2, 2026 | 4 min read",
+        "topics": [
+          "open-source",
+          "cost"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-04-02",
+        "dateModified": "2026-04-02",
+        "headline": "How Open-source Solutions Help Startups Save Costs Without Cutting Corners",
+        "image": "https://www.jwithkp.com/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
+      },
+      "faq": []
+    },
+    "blog-proxmox-vmware-alternative": {
+      "meta": {
+        "title": "Why Proxmox Is a Strong VMware Alternative | JwithKP",
+        "description": "Learn when Proxmox is a strong VMware alternative, what to evaluate before migration, and how Indian businesses can think about virtualization cost and control.",
+        "image": "/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Infrastructure",
+        "h1": [
+          "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
+          ""
+        ],
+        "lead": "For many businesses, the real question is not whether Proxmox can replace VMware in theory. It is whether it can deliver the right balance of reliability, cost control, and operational simplicity in the environment the team actually runs every day.",
+        "meta": "Published March 30, 2026 | 3 min read",
+        "topics": [
+          "virtualization",
+          "open-source"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-03-30",
+        "dateModified": "2026-04-02",
+        "headline": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
+        "image": "https://www.jwithkp.com/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "Can Proxmox completely replace VMware ESXi in production?",
+          "a": "Yes. Proxmox VE combines enterprise KVM virtualization, LXC containers, High-Availability clustering, and native Proxmox Backup Server integration, matching VMware capabilities for SMBs and mid-market enterprises."
+        },
+        {
+          "q": "How much can Indian businesses save by migrating from VMware to Proxmox?",
+          "a": "Savings depend on your environment, but eliminating per-core recurring hypervisor subscriptions and vendor lock-in can cut virtualization licensing costs significantly. We estimate the saving by comparing your current annual VMware subscription with a Proxmox VE support subscription for the same number of CPU sockets, before one-time migration effort. Your actual saving depends on your VMware edition, core count and renewal terms. How we calculate it ."
+        },
+        {
+          "q": "Is live VM migration supported in Proxmox?",
+          "a": "Yes. Proxmox VE supports live migration of running virtual machines between cluster nodes, with little or no interruption for most workloads, using shared storage (NFS, iSCSI, Ceph) or local ZFS replication."
+        }
+      ]
+    },
+    "blog-top-15-hrms-features": {
+      "meta": {
+        "title": "Top 15 HRMS Features Every Company Needs | JwithKP",
+        "description": "Discover 15 essential HRMS features for 2026, including payroll, attendance, leave management, cloud HRMS, and compliance tools for growing businesses.",
+        "image": "/images/og-blog-top-15-hrms-features-1200x630.webp"
+      },
+      "hero": {
+        "badge": "HRMS",
+        "h1": [
+          "Top 15 HRMS Features Every Company Needs in 2026",
+          ""
+        ],
+        "lead": "A complete guide for modern businesses evaluating HR software — covering the features that separate a capable HRMS from one that simply adds another layer of admin work.",
+        "meta": "Published July 16, 2026 | 8 min read",
+        "topics": [
+          "hrms"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-07-16",
+        "dateModified": "2026-07-16",
+        "headline": "Top 15 HRMS Features Every Company Needs in 2026",
+        "image": "https://www.jwithkp.com/images/og-blog-top-15-hrms-features-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "What is the most important feature of an HRMS?",
+          "a": "Payroll software, an attendance management system, employee records, leave management software, and security are considered the most essential HRMS features. Together they cover the core of every HR operation."
+        },
+        {
+          "q": "Is an HRMS suitable for small businesses?",
+          "a": "Yes. Cloud HRMS solutions are scalable and work well for startups, small businesses, and large enterprises alike. JwithKP HRMS offers a Free plan for teams just starting out, with paid tiers that scale as headcount grows."
+        },
+        {
+          "q": "How does an HRMS improve productivity?",
+          "a": "By automating repetitive HR tasks such as payroll processing, leave approvals, attendance tracking, and document management, HR teams can focus on strategic work rather than manual administration."
+        },
+        {
+          "q": "What industries benefit from HRMS software?",
+          "a": "HRMS solutions are widely used in IT, healthcare, manufacturing, retail, education, finance, logistics, hospitality, and government organizations — anywhere headcount and HR processes need to scale."
+        },
+        {
+          "q": "Can an HRMS integrate with payroll and attendance systems?",
+          "a": "Yes. Most modern HRMS platforms support integrations with payroll software, biometric devices, ERP systems, accounting tools, Microsoft 365, Google Workspace, and other business applications."
+        }
+      ]
+    },
+    "blog-wazuh-security-smb": {
+      "meta": {
+        "title": "How Wazuh Improves SMB Security Affordably | JwithKP",
+        "description": "A practical guide to using Wazuh for security visibility, alerting and monitoring in a small business, without the cost of larger SIEM platforms.",
+        "image": "/images/og-blog-wazuh-security-smb-1200x630.webp"
+      },
+      "hero": {
+        "badge": "Security",
+        "h1": [
+          "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
+          ""
+        ],
+        "lead": "For many growing businesses, better security visibility is not blocked by awareness. It is blocked by the assumption that serious monitoring requires a budget and tooling model designed for much larger enterprises.",
+        "meta": "Published March 30, 2026 | 4 min read",
+        "topics": [
+          "security",
+          "open-source"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-03-30",
+        "dateModified": "2026-11-19",
+        "headline": "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
+        "image": "https://www.jwithkp.com/images/og-blog-wazuh-security-smb-1200x630.webp"
+      },
+      "faq": [
+        {
+          "q": "Is Wazuh free to use?",
+          "a": "The software is open source with no license fee. You still pay for the server resources and storage it needs, and for the time to deploy, tune and run it."
+        },
+        {
+          "q": "Does Wazuh replace antivirus or endpoint protection?",
+          "a": "No. Wazuh adds visibility and alerting. It is typically used alongside endpoint protection, patching and good access control, not instead of them."
+        },
+        {
+          "q": "Do we need a dedicated security team to run Wazuh?",
+          "a": "Not necessarily, but someone must own the alerts. For a small business, that can be a trained IT person or an IT partner who reviews alerts and handles tuning."
+        },
+        {
+          "q": "How long does a Wazuh rollout take?",
+          "a": "It depends on scope. A focused pilot on a handful of systems is quick; a full rollout depends on how many systems, log sources and reports you need, and how much tuning is required."
+        }
+      ]
+    },
+    "projects": {
+      "meta": {
+        "title": "Projects & Example IT Scenarios | JwithKP",
+        "description": "Two delivered client projects (website, Microsoft 365, email, e-commerce) plus illustrative IT scenarios that show how we work. Scenarios are examples.",
+        "image": "/images/tech-visual-2.webp"
+      },
+      "hero": {
+        "badge": "Projects",
+        "h1": [
+          "Selected Projects &",
+          "IT Solutions"
+        ],
+        "lead": "Two delivered client projects — Zhivo Consulting and ZeroBS Products — are listed first, followed by illustrative IT scenarios showing how we would approach common situations. Scenarios are examples, not past client work.",
+        "meta": ""
+      },
+      "article": {
+        "datePublished": null,
+        "dateModified": null,
+        "headline": null,
+        "image": null
+      },
+      "faq": []
+    },
+    "technologies": {
+      "meta": {
+        "title": "Technologies: Enterprise & Open Source | JwithKP",
+        "description": "Explore JwithKP technologies for virtualization, security, collaboration, monitoring, networking, backup, analytics, and business systems.",
+        "image": "/images/tech-visual-2.webp"
+      },
+      "hero": {
+        "badge": "Technologies",
+        "h1": [
+          "Open Source Where It Fits,",
+          "Commercial Where It Matters"
+        ],
+        "lead": "We combine established open-source platforms with selected commercial technologies to build environments that are secure, maintainable and budget-conscious. The goal is not more tools — it is the right ones for your business, team, and growth stage.",
+        "meta": ""
+      },
+      "article": {
+        "datePublished": null,
+        "dateModified": null,
+        "headline": null,
+        "image": null
+      },
+      "faq": [
+        {
+          "q": "Should the stack be fully open source?",
+          "a": "Not always. Many businesses get the best result from a hybrid model that uses open-source where it adds value and commercial tooling where support, compliance, or user expectations matter more."
+        },
+        {
+          "q": "Can the stack change over time?",
+          "a": "Yes. Good architecture makes it easier to start with one model and evolve toward a broader platform strategy as the business grows."
+        }
+      ]
+    },
+    "industries": {
+      "meta": {
+        "title": "IT by Industry for Startups & SMBs | JwithKP",
+        "description": "How JwithKP shapes IT for software startups, D2C brands, services firms, clinics, education, manufacturing, logistics and retail. No certifications claimed.",
+        "image": "/images/custom-network-design-1400.webp"
+      },
+      "hero": {
+        "badge": "Industries",
+        "h1": [
+          "IT shaped around how",
+          "your business works"
+        ],
+        "lead": "A software startup, a clinic and a factory all need email, secure devices, backups and a dependable network, but for different reasons. This page shows what usually matters in each setting. We have delivered two client projects so far (see Projects) and do not claim sector track records or certifications.",
+        "meta": ""
+      },
+      "article": {
+        "datePublished": null,
+        "dateModified": null,
+        "headline": null,
+        "image": null
+      },
+      "faq": [
+        {
+          "q": "Do you have experience in my industry?",
+          "a": "We have delivered two client projects so far (see the Projects page) and do not claim sector track records. What we can offer is a clear plan for the IT basics in your setting. The example scenarios there show how we think."
+        },
+        {
+          "q": "Do you work with regulated sectors?",
+          "a": "We can help with everyday IT such as email, devices, access and backups. We do not claim certifications or empanelment, and we do not promise that a setup meets a specific regulation. If you need a certified provider, ask us and we will tell you plainly where we stand."
+        },
+        {
+          "q": "Do different industries need different stacks?",
+          "a": "Often yes. The same platform can be used very differently depending on branch complexity, how sensitive the data is, and how people work."
+        },
+        {
+          "q": "Can you adapt one core setup across multiple sites?",
+          "a": "Yes. A common base can be reused while policies, security controls and reporting are tuned for each location."
+        }
+      ]
+    },
+    "security-practices": {
+      "meta": {
+        "title": "Security Practices, Controls & Limits | JwithKP",
+        "description": "How JwithKP works with your systems, what we do not claim, how this website handles your data, and how to report a security problem to us.",
+        "image": "/images/og-home-1200x630.jpg"
+      },
+      "hero": {
+        "badge": "Security Practices",
+        "h1": [
+          "How we handle",
+          "security"
+        ],
+        "lead": "JwithKP is a small, founder-led practice. Rather than show badges, this page says plainly how we work, what we do not claim, and how to report a problem, so you can check it against what we actually do.",
+        "meta": ""
+      },
+      "article": {
+        "datePublished": null,
+        "dateModified": null,
+        "headline": null,
+        "image": null
+      },
+      "faq": []
+    },
+    "privacy-policy": {
+      "meta": {
+        "title": "Privacy Policy & Data Protection | JwithKP",
+        "description": "How JwithKP collects, uses, shares and keeps personal data, your rights under India’s DPDP Act, 2023, and how to contact us or raise a grievance.",
+        "image": "/images/tech-visual-1.webp"
+      },
+      "hero": {
+        "badge": "Trust & Transparency",
+        "h1": [
+          "Privacy Policy",
+          ""
+        ],
+        "lead": "This page explains what personal information JwithKP collects through this website and when you contact us, why we use it, who it is shared with, how long we keep it, and how you can use your rights under India’s Digital Personal Data Protection Act, 2023 (the DPDP Act).",
+        "meta": "Effective date: December 21, 2026"
+      },
+      "article": {
+        "datePublished": null,
+        "dateModified": null,
+        "headline": null,
+        "image": null
+      },
+      "faq": []
+    },
+    "terms": {
+      "meta": {
+        "title": "Terms & Conditions of Service | JwithKP",
+        "description": "Terms for using the JwithKP website, the free 30-minute call, proposals, fees, cancellation, handover and our planning tools. Read before you engage us.",
+        "image": "/images/tech-visual-1.webp"
+      },
+      "hero": {
+        "badge": "Trust & Transparency",
+        "h1": [
+          "Terms & Conditions",
+          ""
+        ],
+        "lead": "These terms cover how you may use this website, and how conversations, proposals and projects with JwithKP work before and after a formal agreement is signed.",
+        "meta": "Effective date: December 21, 2026"
+      },
+      "article": {
+        "datePublished": null,
+        "dateModified": null,
+        "headline": null,
+        "image": null
+      },
+      "faq": []
+    },
+    "blog-create-azure-network-connection-windows-365": {
+      "meta": {
+        "title": "Create an Azure Network Connection for Windows 365 | JwithKP",
+        "description": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Intune: prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
+        "image": "/images/w365-anc-overview.webp"
+      },
+      "hero": {
+        "badge": "Microsoft Azure · Windows 365",
+        "h1": [
+          "How to Create an Azure Network Connection",
+          "for Windows 365 Cloud PCs"
+        ],
+        "lead": "Step-by-step guide to configuring an Azure Network Connection (ANC) in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Entra Join, health checks and troubleshooting.",
+        "meta": "Published December 9, 2026 | 5 min read",
+        "topics": [
+          "microsoft",
+          "azure",
+          "network"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "headline": "How to Create an Azure Network Connection (ANC) for Windows 365 Cloud PCs",
+        "image": "/images/w365-anc-overview.webp"
+      },
+      "faq": []
+    },
+    "blog-install-configure-nextcloud-ubuntu": {
+      "meta": {
+        "title": "Install & Configure Nextcloud on Ubuntu Server | JwithKP",
+        "description": "Complete step-by-step guide to installing Nextcloud 35.0.3 on Ubuntu Server 24.04 LTS with Apache, PHP, MariaDB, Redis caching, HTTPS and security hardening.",
+        "image": "/images/nextcloud-featured.webp"
+      },
+      "hero": {
+        "badge": "Open Source · Private Cloud",
+        "h1": [
+          "How to Install and Configure Nextcloud",
+          "on Ubuntu Server 24.04 LTS"
+        ],
+        "lead": "Complete step-by-step guide covering Nextcloud 35.0.3 prerequisites, SHA256 verification, Apache, PHP, MariaDB, HTTPS, Redis caching, backups and hardening.",
+        "meta": "Published December 10, 2026 | 4 min read",
+        "topics": [
+          "open-source",
+          "collaboration",
+          "nextcloud"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "headline": "How to Install and Configure Nextcloud on Ubuntu Server – Complete Step-by-Step Guide",
+        "image": "/images/nextcloud-featured.webp"
+      },
+      "faq": []
+    },
+    "blog-install-proxmox-ve-bare-metal-server": {
+      "meta": {
+        "title": "Install & Configure Proxmox VE on Bare Metal | JwithKP",
+        "description": "Install Proxmox VE 9.3 on bare metal: ISO checks, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA. Step-by-step admin guide.",
+        "image": "/images/proxmox-featured.webp"
+      },
+      "hero": {
+        "badge": "Virtualization · Open Source",
+        "h1": [
+          "How to Install and Configure Proxmox VE",
+          "on a Bare-Metal Server"
+        ],
+        "lead": "Complete step-by-step administrator guide covering Proxmox VE 9.3 installation, Linux bridges (vmbr0), LVM-thin/ZFS storage, VM templates, PBS backups and 3-node HA.",
+        "meta": "Published December 10, 2026 | Updated December 11, 2026 | 14 min read",
+        "topics": [
+          "virtualization",
+          "open-source"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-11",
+        "headline": "How to Install and Configure Proxmox VE on a Bare-Metal Server – Complete Step-by-Step Guide",
+        "image": "/images/proxmox-featured.webp"
+      },
+      "faq": []
+    },
+    "blog-install-configure-wazuh-siem-ubuntu-server": {
+      "meta": {
+        "title": "Install & Configure Wazuh SIEM on Ubuntu 24.04 | JwithKP",
+        "description": "Install and configure Wazuh 4.14 SIEM on Ubuntu 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+        "image": "/images/wazuh-featured.webp"
+      },
+      "hero": {
+        "badge": "Cybersecurity · Open Source",
+        "h1": [
+          "How to Install and Configure Wazuh SIEM",
+          "on Ubuntu Server 24.04"
+        ],
+        "lead": "Complete step-by-step guide covering Wazuh 4.14 all-in-one installation on Ubuntu 24.04 LTS, Linux and Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+        "meta": "Published December 14, 2026 | 10 min read",
+        "topics": [
+          "security",
+          "open-source",
+          "monitoring"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "headline": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04 – Complete Step-by-Step Guide",
+        "image": "/images/wazuh-featured.webp"
+      },
+      "faq": [
+        {
+          "q": "What are the minimum hardware requirements to install Wazuh SIEM on Ubuntu 24.04?",
+          "a": "For a single-node all-in-one Wazuh 4.14 deployment, the quickstart lists 4 vCPUs and 8 GiB of RAM for 1-25 agents, and 8 vCPUs and 8 GiB of RAM for 26 or more agents, with 50 GB or more of SSD/NVMe storage depending on alert retention."
+        },
+        {
+          "q": "Which ports must be open for Wazuh Manager, Agents, and Dashboard?",
+          "a": "Open TCP 443 for admin access to the Wazuh Dashboard, TCP 1514 for encrypted agent event reporting, and TCP 1515 for agent enrollment. Internally, the Dashboard and Filebeat use TCP 9200 for the Indexer and TCP 55000 for the Wazuh Server API."
+        },
+        {
+          "q": "Can Wazuh monitor both Ubuntu Linux servers and Windows endpoints?",
+          "a": "Yes. Linux endpoints install the wazuh-agent package from the official Wazuh APT repository, while Windows endpoints use the official MSI installer via PowerShell and run the wazuhsvc service."
+        },
+        {
+          "q": "Is it safe to enable Wazuh Active Response immediately in production?",
+          "a": "No. Start in alert-only mode for 1 to 2 weeks to tune noisy rules, always add admin and VPN IPs to the allowlist, and always set a timeout on firewall-drop rules to avoid locking out legitimate users."
+        },
+        {
+          "q": "How do I retrieve the Wazuh Dashboard admin password after installation?",
+          "a": "Run sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt in the directory where wazuh-install.sh ran, then rotate the default passwords before production use."
+        }
+      ]
+    },
+    "blog-install-configure-proxmox-backup-server": {
+      "meta": {
+        "title": "Install Proxmox Backup Server on Debian | JwithKP",
+        "description": "Install Proxmox Backup Server 4.2 on Debian 13 (Trixie): ISO vs Debian APT, datastores, Proxmox VE integration, encryption, verify, prune, GC, and remote sync.",
+        "image": "/images/pbs-featured.webp"
+      },
+      "hero": {
+        "badge": "Virtualization · Open Source",
+        "h1": [
+          "How to Install and Configure Proxmox Backup Server",
+          "on Debian"
+        ],
+        "lead": "Complete step-by-step administrator guide covering PBS 4.2 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
+        "meta": "Published December 14, 2026 | 11 min read",
+        "topics": [
+          "virtualization",
+          "open-source",
+          "backup"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "headline": "How to Install and Configure Proxmox Backup Server on Debian – Complete Step-by-Step Guide",
+        "image": "/images/pbs-featured.webp"
+      },
+      "faq": [
+        {
+          "q": "Can I install Proxmox Backup Server on Ubuntu Server?",
+          "a": "No. Proxmox officially supports only the official PBS ISO installer or installation on top of a supported Debian release (Debian 13 Trixie for PBS 4.x, or Debian 12 Bookworm for PBS 3.x). Ubuntu is not supported."
+        },
+        {
+          "q": "Which port does Proxmox Backup Server use for Web UI and Proxmox VE backups?",
+          "a": "Proxmox Backup Server listens on HTTPS TCP port 8007 via the proxmox-backup-proxy service for both the web interface and Proxmox VE backup/restore traffic."
+        },
+        {
+          "q": "Why is disk space not freed immediately after pruning old PBS backups?",
+          "a": "Pruning only removes snapshot manifests. Actual chunk files in .chunks/ are shared across deduplicated snapshots and are reclaimed later by Garbage Collection after a roughly 24-hour safety window."
+        },
+        {
+          "q": "What happens if I lose my Proxmox Backup Server client encryption key?",
+          "a": "Because PBS uses zero-knowledge client-side AES-256-GCM encryption, losing both the Proxmox VE host and your backed-up encryption key makes snapshot recovery impossible. Always back up the key offline."
+        },
+        {
+          "q": "Does a local Proxmox Backup Server replace off-site disaster recovery?",
+          "a": "No. A co-located PBS protects against VM corruption or accidental deletion, but not site-wide fire, theft, or physical loss. Use PBS Remote Sync jobs to replicate backups to an off-site PBS node."
+        }
+      ]
+    },
+    "blog-install-configure-zabbix-ubuntu-server": {
+      "meta": {
+        "title": "Install Zabbix on Ubuntu 24.04: Complete Guide",
+        "description": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
+        "image": "/images/zabbix-featured.webp"
+      },
+      "hero": {
+        "badge": "Monitoring · Open Source",
+        "h1": [
+          "How to Install and Configure Zabbix",
+          "on Ubuntu Server 24.04"
+        ],
+        "lead": "Complete step-by-step Zabbix 8.0 LTS guide on Ubuntu 24.04 with MariaDB, Apache, Linux & Windows Agent setup, triggers, dashboards, and hardening.",
+        "meta": "Published December 14, 2026 | 22 min read",
+        "topics": [
+          "monitoring",
+          "open-source"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "headline": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
+        "image": "/images/zabbix-featured.webp"
+      },
+      "faq": [
+        {
+          "q": "What is Zabbix used for?",
+          "a": "Zabbix is an open-source monitoring platform used to track server health, CPU, memory, disk capacity, network interfaces, services, virtual machines, and applications from a centralized dashboard."
+        },
+        {
+          "q": "Is Zabbix free and open source?",
+          "a": "Yes. Zabbix is released under open-source licensing with no per-host, per-metric, or enterprise feature paywalls."
+        },
+        {
+          "q": "Can Zabbix monitor Windows and Linux servers?",
+          "a": "Yes. Zabbix provides native packages for Ubuntu and other Linux distributions as well as official MSI installers for Windows servers and workstations."
+        },
+        {
+          "q": "What is the difference between Zabbix Agent and Agent 2?",
+          "a": "Classic Zabbix Agent is written in C, whereas Zabbix Agent 2 is written in Go with native concurrency, persistent connections, and built-in plugins for services such as Docker, systemd, MySQL, and PostgreSQL."
+        },
+        {
+          "q": "Does Zabbix support network monitoring?",
+          "a": "Yes. Zabbix monitors switches, routers, and firewalls via SNMP, ICMP ping, and interface discovery templates."
+        },
+        {
+          "q": "Can Zabbix monitor multiple office locations?",
+          "a": "Yes. You can deploy a Zabbix Proxy at remote offices or cloud VPCs to collect metrics locally and forward them securely to the central Zabbix Server."
+        },
+        {
+          "q": "Is Zabbix suitable for production environments?",
+          "a": "Yes. Zabbix 8.0 LTS is designed for production deployments when paired with dedicated database storage, TLS encryption, restricted firewall rules, and tested backups."
+        },
+        {
+          "q": "How do I back up Zabbix?",
+          "a": "Back up both the Zabbix MariaDB/PostgreSQL database (using mysqldump or pg_dump) and /etc/zabbix configuration files to off-node storage, and test restores regularly."
+        }
+      ]
+    },
+    "blog-deploy-fortigate-firewall-smb-200-users": {
+      "meta": {
+        "title": "FortiGate Firewall for SMBs: 200-User Deployment",
+        "description": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
+        "image": "/images/fortigate-smb-featured.webp"
+      },
+      "hero": {
+        "badge": "Network Security · Fortinet",
+        "h1": [
+          "How to Deploy FortiGate Firewall",
+          "for a Small Business with Up to 200 Users"
+        ],
+        "lead": "A practical, documentation-based deployment guide covering model selection, VLAN segmentation, firewall policy, IPsec VPN, SD-WAN, high availability and ongoing operations on FortiOS 8.0.",
+        "meta": "Published December 15, 2026 | 69 min read",
+        "topics": [
+          "network",
+          "security",
+          "fortinet"
+        ]
+      },
+      "article": {
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "headline": "How to Deploy FortiGate Firewall for a Small Business with Up to 200 Users",
+        "image": "/images/fortigate-smb-featured.webp"
+      },
+      "faq": [
+        {
+          "q": "Which FortiGate model is right for 200 users?",
+          "a": "The FortiGate 120G is a comfortable fit for a 200-user site that needs several security profiles, two WAN links, a dedicated management port and room to grow. The 70G or 71G can work for a smaller budget and lower inspection load, while the 90G or 91G sits in between. Size against measured throughput and the datasheet threat-protection figure, not the user count alone."
+        },
+        {
+          "q": "Do I need FortiGuard subscriptions with a FortiGate?",
+          "a": "Yes, if you want current antivirus, IPS, web filtering, application control and similar signature-based protection. The hardware purchase does not automatically include ongoing FortiGuard updates. Confirm the bundle, term and renewal cost before you commit to the design."
+        },
+        {
+          "q": "Can a FortiGate replace an existing router and firewall?",
+          "a": "In many small businesses it can replace the edge router and firewall because it provides routing, NAT, VLAN interfaces, DHCP, VPN and security inspection. You may still need a core switch, wireless controller or ISP modem. Check that the FortiGate has enough ports, PoE or FortiLink capacity for the rest of the network."
+        },
+        {
+          "q": "Does FortiOS 8.0 still support SSL VPN?",
+          "a": "FortiOS 8.0 removed SSL VPN tunnel mode. Plan remote access around IPsec IKEv2 with a current FortiClient release, or check the migration guidance for your exact FortiOS build. Do not design a new remote-access service around the old SSL VPN tunnel workflow."
+        },
+        {
+          "q": "How many public IP addresses do I need?",
+          "a": "One public address per service you publish through a virtual IP is the simplest model, and outbound users can share a single WAN address through NAT. You do not need a public address per user. If two ISPs are used, decide which ISP owns each published service and test inbound reachability on both paths."
+        },
+        {
+          "q": "Should a small business use active-passive or active-active HA?",
+          "a": "Active-passive is usually easier to operate and troubleshoot, and it is the default recommendation for most single-site SMBs. Active-active is supported on these models but does not automatically double throughput for every traffic pattern. Choose it only after a design review and failover testing."
+        },
+        {
+          "q": "Does HA share FortiGuard licenses between two FortiGates?",
+          "a": "Not generally. Single FortiGuard license sharing in an active-passive cluster is limited to specific F-series models ordered with an HA SKU. A FortiGate 70G or 120G pair should each have its own subscriptions and support entitlement unless Fortinet documentation for the exact SKU says otherwise."
+        },
+        {
+          "q": "Can I manage the FortiGate remotely?",
+          "a": "Manage it through an IPsec VPN or a dedicated out-of-band management network. Do not expose the administrative GUI or SSH to the internet. Restrict administrator trusted hosts, use unique named accounts and enable multi-factor authentication where your deployment supports it."
+        }
+      ]
     }
-   ]
   },
-  "blog-microsoft-365-india": {
-   "meta": {
-    "title": "Microsoft 365 for Indian Businesses: Plans & Setup | JwithKP",
-    "description": "Compare Microsoft 365 Business Basic, Standard and Premium for Indian businesses. INR pricing, GST, tenant setup, email migration and security explained.",
-    "image": "/images/og-blog-microsoft-365-india-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Microsoft 365",
-    "h1": [
-     "Microsoft 365 for Indian Businesses:",
-     "Plans, Setup and Migration"
-    ],
-    "lead": "Which Microsoft 365 plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what Indian businesses should watch for on licensing and compliance.",
-    "meta": "Published December 1, 2026 | 8 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-01",
-    "dateModified": "2026-12-01",
-    "headline": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
-    "image": "https://www.jwithkp.com/images/og-blog-microsoft-365-india-1200x630.webp"
-   },
-   "faq": [
+  "cards": [
     {
-     "q": "What is the difference between Microsoft 365 Business Basic and Business Standard?",
-     "a": "Basic (₹170/user/month) gives you business email, Teams and web versions of Word, Excel and PowerPoint. Standard (₹860/user/month) adds desktop Word, Excel, PowerPoint and Outlook. If your team works in the browser, Basic is usually enough. If they depend on desktop Office, Standard is the right call. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
+      "slug": "blog-deploy-fortigate-firewall-smb-200-users",
+      "tag": "Network Security · Fortinet",
+      "meta": "69 min read",
+      "title": "How to Deploy FortiGate Firewall for SMBs (Up to 200 Users)",
+      "excerpt": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
+      "image": "/images/fortigate-smb-featured.webp",
+      "alt": "Isometric illustration of a FortiGate firewall protecting employee, guest, server, and internet network segments for a small business",
+      "topics": [
+        "network",
+        "security",
+        "fortinet"
+      ]
     },
     {
-     "q": "How long does a Microsoft 365 migration from Gmail take?",
-     "a": "A clean migration for a 10-20 person team typically takes one to two days: tenant setup and DNS on day one, email migration running overnight, MX record switch on day two. Larger or more complex environments take longer. The risk is not in speed — it is in missing DNS steps or switching the MX record before accounts are ready."
+      "slug": "blog-install-configure-zabbix-ubuntu-server",
+      "tag": "Monitoring · Open Source",
+      "meta": "22 min read",
+      "title": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
+      "excerpt": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
+      "image": "/images/zabbix-featured.webp",
+      "alt": "Isometric illustration of a central Zabbix monitoring server on Ubuntu collecting metrics from Linux, Windows, and network devices",
+      "topics": [
+        "monitoring",
+        "open-source"
+      ]
     },
     {
-     "q": "Is Microsoft 365 billing in INR for Indian businesses?",
-     "a": "Yes. Microsoft 365 Business plans are billed in INR through Microsoft India. GST is charged on top of the listed price. You can pay by credit or debit card, net banking or UPI through the Microsoft 365 admin centre."
+      "slug": "blog-install-configure-proxmox-backup-server",
+      "tag": "Virtualization · Open Source",
+      "meta": "11 min read",
+      "title": "How to Install and Configure Proxmox Backup Server on Debian",
+      "excerpt": "Step-by-step Proxmox Backup Server 4.2 setup on Debian 13 (Trixie): datastores, Proxmox VE integration, verify, prune, GC, encryption, and remote sync.",
+      "image": "/images/pbs-featured.webp",
+      "alt": "Isometric illustration of a Proxmox VE virtualization cluster sending encrypted backup chunks over TLS to a dedicated Proxmox Backup Server on Debian",
+      "topics": [
+        "virtualization",
+        "open-source",
+        "backup"
+      ]
     },
     {
-     "q": "Do I need Microsoft 365 Business Premium, or is Standard enough?",
-     "a": "Standard is enough for most small teams whose main need is email and desktop Office. Premium adds Microsoft Defender for Business (endpoint security), Defender for Office 365 Plan 1 and Microsoft Entra ID P1 (conditional access). If you handle sensitive client data, need to manage company devices centrally, or want security controls without buying a separate EDR, Premium is worth the step up."
+      "slug": "blog-install-configure-wazuh-siem-ubuntu-server",
+      "tag": "Cybersecurity · Open Source",
+      "meta": "10 min read",
+      "title": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04",
+      "excerpt": "Step-by-step Wazuh 4.14 installation on Ubuntu 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+      "image": "/images/wazuh-featured.webp",
+      "alt": "Isometric illustration of a central Wazuh SIEM server on Ubuntu receiving encrypted security telemetry from Linux, Windows, and cloud endpoints",
+      "topics": [
+        "security",
+        "open-source",
+        "monitoring"
+      ]
+    },
+    {
+      "slug": "blog-install-proxmox-ve-bare-metal-server",
+      "tag": "Virtualization · Open Source",
+      "meta": "14 min read",
+      "title": "How to Install and Configure Proxmox VE on a Bare-Metal Server",
+      "excerpt": "Step-by-step Proxmox VE 9.3 bare-metal install: ISO check, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA.",
+      "image": "/images/proxmox-featured.webp",
+      "alt": "Proxmox VE bare-metal virtualization server running VMs and containers",
+      "topics": [
+        "virtualization",
+        "open-source"
+      ]
+    },
+    {
+      "slug": "blog-install-configure-nextcloud-ubuntu",
+      "tag": "Open Source · Private Cloud",
+      "meta": "December 10, 2026 · 4 min read",
+      "title": "How to Install and Configure Nextcloud on Ubuntu Server",
+      "excerpt": "Step-by-step Nextcloud 35.0.3 deployment on Ubuntu 24.04 LTS with Apache, PHP, MariaDB, Redis caching, Let’s Encrypt HTTPS and backup hardening.",
+      "image": "/images/nextcloud-featured.webp",
+      "alt": "Nextcloud private cloud architecture on Ubuntu Server 24.04 LTS",
+      "topics": [
+        "open-source",
+        "collaboration",
+        "nextcloud"
+      ]
+    },
+    {
+      "slug": "blog-create-azure-network-connection-windows-365",
+      "tag": "Microsoft Azure · Windows 365",
+      "meta": "December 9, 2026 · 5 min read",
+      "title": "How to Create an Azure Network Connection for Windows 365",
+      "excerpt": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
+      "image": "/images/w365-anc-overview.webp",
+      "alt": "Windows 365 Cloud PC connected to an Azure Virtual Network via Azure Network Connection",
+      "topics": [
+        "microsoft",
+        "azure",
+        "network"
+      ]
+    },
+    {
+      "slug": "blog-how-to-setup-microsoft-365-in-your-organization",
+      "tag": "Microsoft 365",
+      "meta": "Microsoft 365 December 7, 2026",
+      "title": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
+      "excerpt": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
+      "image": "/images/m365-guide-hero-1200.webp",
+      "alt": "Microsoft 365 business productivity environment showing a professional office workspace",
+      "topics": [
+        "microsoft-365",
+        "microsoft"
+      ]
+    },
+    {
+      "slug": "blog-microsoft-365-vs-google-workspace",
+      "tag": "Productivity",
+      "meta": "Productivity December 2, 2026",
+      "title": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
+      "excerpt": "Compare Microsoft 365 vs Google Workspace on email, desktop vs browser apps, security, licensing, and migration.",
+      "image": "/images/m365-vs-gw-hero-1200.webp",
+      "alt": "Microsoft 365 vs Google Workspace comparison overview",
+      "topics": [
+        "microsoft-365",
+        "microsoft"
+      ]
+    },
+    {
+      "slug": "blog-microsoft-365-india",
+      "tag": "Microsoft 365",
+      "meta": "Microsoft 365 December 1, 2026",
+      "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
+      "excerpt": "Which plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what to watch for on licensing and compliance.",
+      "image": "/images/custom-cloud-collab-800.webp",
+      "alt": "Microsoft 365 collaboration tools for Indian businesses",
+      "topics": [
+        "microsoft-365",
+        "microsoft"
+      ]
+    },
+    {
+      "slug": "blog-cybersecurity-best-practices-2026",
+      "tag": "Cybersecurity",
+      "meta": "Cybersecurity July 17, 2026",
+      "title": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
+      "excerpt": "From MFA and endpoint security to ransomware protection and incident response — a complete cybersecurity guide for businesses of all sizes.",
+      "image": "/images/custom-security-ops-1400.webp",
+      "alt": "Top 10 cybersecurity best practices for businesses in 2026",
+      "topics": [
+        "security"
+      ]
+    },
+    {
+      "slug": "blog-top-15-hrms-features",
+      "tag": "HRMS",
+      "meta": "HRMS July 16, 2026",
+      "title": "Top 15 HRMS Features Every Company Needs in 2026",
+      "excerpt": "A complete guide to the must-have HRMS features — covering payroll, attendance, leave, recruitment, performance management, compliance, and security for modern businesses.",
+      "image": "/images/tech-visual-2-960.webp",
+      "alt": "Top 15 HRMS features every company needs in 2026",
+      "topics": [
+        "hrms"
+      ]
+    },
+    {
+      "slug": "blog-jwithkp-hrms-pricing",
+      "tag": "HRMS",
+      "meta": "HRMS April 27, 2026",
+      "title": "JwithKP HRMS Pricing: Simple, Transparent Plans",
+      "excerpt": "A complete breakdown of Free, Growth, Scale, and Enterprise plans with clear features, employee limits, and no surprise add-ons.",
+      "image": "/images/custom-hero-security-1200.webp",
+      "alt": "HRMS pricing and workforce management overview",
+      "topics": [
+        "hrms"
+      ]
+    },
+    {
+      "slug": "blog-ntopng-network-monitoring",
+      "tag": "Network Monitoring",
+      "meta": "Network Monitoring April 6, 2026",
+      "title": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
+      "excerpt": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify top talkers, and improve operational visibility.",
+      "image": "/images/custom-traffic-monitor-1200.webp",
+      "alt": "ntopng traffic analytics dashboard screenshot",
+      "topics": [
+        "network",
+        "monitoring"
+      ]
+    },
+    {
+      "slug": "blog-open-source-startup-cost-savings",
+      "tag": "Cost Optimization",
+      "meta": "Cost Optimization April 2, 2026",
+      "title": "How Open-source Solutions Help Startups Save Costs Without Cutting Corners",
+      "excerpt": "A startup-focused look at where open-source tools reduce software spend, improve flexibility, and support secure scaling without unnecessary license overhead.",
+      "image": "/images/custom-cloud-collab-800.webp",
+      "alt": "Startup team working with open-source infrastructure",
+      "topics": [
+        "open-source",
+        "cost"
+      ]
+    },
+    {
+      "slug": "blog-proxmox-vmware-alternative",
+      "tag": "Infrastructure",
+      "meta": "Infrastructure March 30, 2026",
+      "title": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
+      "excerpt": "A practical look at where Proxmox fits best, what businesses should evaluate before migration, and how to think about savings beyond the license line item.",
+      "image": "/images/custom-hero-infra-1200.webp",
+      "alt": "Virtualization server infrastructure",
+      "topics": [
+        "virtualization",
+        "open-source"
+      ]
+    },
+    {
+      "slug": "blog-wazuh-security-smb",
+      "tag": "Security",
+      "meta": "Security March 30, 2026",
+      "title": "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
+      "excerpt": "Understand where Wazuh adds value, where it needs planning, and how to approach SIEM and endpoint visibility with realistic operational expectations.",
+      "image": "/images/wazuh.webp",
+      "alt": "Security monitoring dashboards",
+      "topics": [
+        "security",
+        "open-source"
+      ]
+    },
+    {
+      "slug": "blog-nextcloud-vs-microsoft365",
+      "tag": "Collaboration",
+      "meta": "Collaboration March 30, 2026",
+      "title": "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
+      "excerpt": "A business-first comparison of data control, recurring cost, collaboration experience, user expectations, and support complexity.",
+      "image": "/images/nextcloud.jpg",
+      "alt": "Cloud and self-hosted collaboration systems",
+      "topics": [
+        "microsoft-365",
+        "microsoft",
+        "open-source",
+        "collaboration"
+      ]
     }
-   ]
-  },
-  "blog-cybersecurity-best-practices-2026": {
-   "meta": {
-    "title": "10 Cybersecurity Best Practices for 2026 | JwithKP",
-    "description": "Discover 10 cybersecurity best practices for businesses in 2026, including MFA, endpoint security, ransomware protection, network security, and monitoring.",
-    "image": "/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Cybersecurity",
-    "h1": [
-     "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
-     ""
-    ],
-    "lead": "Cyber threats are evolving faster than ever. This guide covers the 10 proven cybersecurity best practices every organization — from startups to enterprises — should implement today to protect data, employees, and customers.",
-    "meta": "Published July 17, 2026 | 9 min read"
-   },
-   "article": {
-    "datePublished": "2026-07-17",
-    "dateModified": "2026-07-17",
-    "headline": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
-    "image": "https://www.jwithkp.com/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "Why is cybersecurity important for small businesses?",
-     "a": "Cybersecurity for small businesses is critical because SMBs are frequently targeted — they hold valuable data but often have fewer security controls than large enterprises. A single breach can cause financial losses, operational downtime, and lasting reputational damage."
-    },
-    {
-     "q": "What is the biggest cybersecurity threat today?",
-     "a": "Phishing, ransomware, compromised credentials, and social engineering remain the most common threats in 2026. Ransomware protection and MFA together address the majority of real-world attack vectors."
-    },
-    {
-     "q": "How often should businesses perform security audits?",
-     "a": "At minimum annually, with additional assessments after major infrastructure changes or security incidents. Continuous monitoring with automated alerting is the recommended standard for mature IT security programs."
-    },
-    {
-     "q": "What is Multi-Factor Authentication (MFA)?",
-     "a": "MFA requires users to verify their identity using two or more methods — such as a password combined with a one-time code or biometric. It is the most effective single control against credential-based attacks and a non-negotiable part of any cybersecurity best practices framework."
-    },
-    {
-     "q": "What should a business do after a cyberattack?",
-     "a": "Isolate affected systems immediately, notify stakeholders and regulators as required, investigate the root cause, restore data from verified backups, and conduct a post-incident review to prevent recurrence."
-    }
-   ]
-  },
-  "blog-jwithkp-hrms-pricing": {
-   "meta": {
-    "title": "HRMS Pricing: Simple, Transparent Plans | JwithKP",
-    "description": "Explore JwithKP HRMS pricing across Free, Growth, Scale and Enterprise plans, with clear features, employee limits and no hidden charges. Compare plans.",
-    "image": "/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
-   },
-   "hero": {
-    "badge": "HRMS Pricing",
-    "h1": [
-     "JwithKP HRMS Pricing - Simple, Transparent, No Hidden Charges",
-     ""
-    ],
-    "lead": "Choosing an HRMS should not feel like solving a puzzle. We built JwithKP HRMS to give growing teams powerful HR tools with clear, predictable pricing.",
-    "meta": "Published April 27, 2026 | 8 min read"
-   },
-   "article": {
-    "datePublished": "2026-04-27",
-    "dateModified": "2026-11-19",
-    "headline": "JwithKP HRMS Pricing - Simple, Transparent, No Hidden Charges",
-    "image": "https://www.jwithkp.com/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "Is there a free plan in JwithKP HRMS?",
-     "a": "Yes. JwithKP HRMS offers a Free plan for up to 5 employees with no credit card requirement and no time limit."
-    },
-    {
-     "q": "What is included in the Growth plan?",
-     "a": "The Growth plan includes payroll automation, compliance calculations, GPS attendance, asset management, leave accrual, expense and loan management, and priority support for up to 50 employees."
-    },
-    {
-     "q": "Does JwithKP HRMS include API and SSO access?",
-     "a": "Yes. API access and SSO are included in the Scale plan and Enterprise plan."
-    },
-    {
-     "q": "Are there hidden charges or setup fees?",
-     "a": "No. JwithKP HRMS pricing is transparent with no hidden add-ons and no setup fees."
-    },
-    {
-     "q": "What happens when we grow beyond 5 employees on the Free plan?",
-     "a": "The Free plan covers up to 5 employees. Once you pass that, you move to Growth, which covers up to 50 employees and adds payroll and compliance features."
-    },
-    {
-     "q": "Is the price per employee or per plan?",
-     "a": "Each plan has a fixed monthly price and an employee limit, so the cost per employee depends on how full the plan is."
-    },
-    {
-     "q": "Can we upgrade later as the team grows?",
-     "a": "Yes. You can start on the Free plan and upgrade as your team grows."
-    }
-   ]
-  },
-  "blog-nextcloud-vs-microsoft365": {
-   "meta": {
-    "title": "Nextcloud vs Microsoft 365 for Indian Businesses | JwithKP",
-    "description": "Compare Nextcloud and Microsoft 365 from a business perspective including cost, control, collaboration experience, and support considerations.",
-    "image": "/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Collaboration",
-    "h1": [
-     "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
-     ""
-    ],
-    "lead": "This is rarely a simple feature comparison. The better decision usually depends on how much a business values recurring cost control, data ownership, user expectations, and the internal capacity required to support the chosen platform.",
-    "meta": "Published March 30, 2026 | 6 min read"
-   },
-   "article": {
-    "datePublished": "2026-03-30",
-    "dateModified": "2026-11-19",
-    "headline": "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
-    "image": "https://www.jwithkp.com/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "Is Nextcloud free?",
-     "a": "The community edition has no licence fee, but running it is not free: you pay for servers or hosting, storage, backups and administration time. Paid enterprise subscriptions with vendor support are also available."
-    },
-    {
-     "q": "Can Nextcloud fully replace Microsoft 365?",
-     "a": "For file sharing, calendars, contacts and browser-based document editing, often yes. Teams that rely on Exchange email, desktop Office integration or Teams meetings usually keep some Microsoft services, which is why a hybrid approach is common."
-    },
-    {
-     "q": "Who looks after a self-hosted Nextcloud server?",
-     "a": "Someone has to. That means regular updates, backups with restore tests, monitoring and security hardening. It can be your own IT person or an IT partner such as JwithKP."
-    },
-    {
-     "q": "Can we run Microsoft 365 and Nextcloud together?",
-     "a": "Yes. Some businesses keep Microsoft 365 for email and Office apps while using Nextcloud for file sharing or for data that must stay on their own servers."
-    }
-   ]
-  },
-  "blog-ntopng-network-monitoring": {
-   "meta": {
-    "title": "ntopng: Network Traffic Monitoring Guide | JwithKP",
-    "description": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify unusual activity, and improve visibility across modern IT environments.",
-    "image": "/images/og-blog-ntopng-network-monitoring-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Network Monitoring",
-    "h1": [
-     "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
-     ""
-    ],
-    "lead": "For businesses that want better visibility into their network, ntopng is a practical way to monitor traffic, analyze bandwidth, identify top talkers, and improve operational awareness without stepping into unnecessary complexity.",
-    "meta": "Published April 6, 2026 | 8 min read"
-   },
-   "article": {
-    "datePublished": "2026-04-06",
-    "dateModified": "2026-04-06",
-    "headline": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
-    "image": "https://www.jwithkp.com/images/og-blog-ntopng-network-monitoring-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "What is ntopng used for?",
-     "a": "ntopng is used for monitoring network traffic, analyzing bandwidth usage, identifying top talkers, reviewing application traffic, and improving visibility across business networks."
-    },
-    {
-     "q": "Is ntopng free?",
-     "a": "ntopng offers open-source and commercial editions. The right choice depends on the size of the environment, reporting requirements, and business needs."
-    },
-    {
-     "q": "Can ntopng help with bandwidth monitoring?",
-     "a": "Yes. Bandwidth monitoring is one of the most useful ntopng features. It helps identify which users, devices, or applications are consuming the most network resources."
-    },
-    {
-     "q": "Can ntopng help with security monitoring?",
-     "a": "ntopng is not a full SIEM by itself, but it can still support security visibility by helping teams identify unusual traffic, suspicious destinations, and abnormal communication patterns."
-    },
-    {
-     "q": "Is ntopng suitable for business networks?",
-     "a": "Yes. ntopng is suitable for many business environments, especially where teams need practical traffic visibility, better troubleshooting, and stronger operational awareness."
-    }
-   ]
-  },
-  "blog-open-source-startup-cost-savings": {
-   "meta": {
-    "title": "How Open Source Helps Startups Cut IT Costs | JwithKP",
-    "description": "Learn how startups can reduce software and infrastructure costs with open-source tools while maintaining security, flexibility, and scalability.",
-    "image": "/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Cost Optimization",
-    "h1": [
-     "How Open-Source Solutions Help Startups Save Costs Without Cutting Corners",
-     ""
-    ],
-    "lead": "Startups rarely have the luxury of waste. Every software decision affects runway, hiring flexibility, and speed of execution. Open-source tools can reduce cost pressure significantly, but the bigger advantage is that they often give startups more control, faster experimentation, and better long-term flexibility when used properly.",
-    "meta": "Published April 2, 2026 | 5 min read"
-   },
-   "article": {
-    "datePublished": "2026-04-02",
-    "dateModified": "2026-04-02",
-    "headline": "How Open-Source Solutions Help Startups Save Costs Without Cutting Corners",
-    "image": "https://www.jwithkp.com/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
-   },
-   "faq": []
-  },
-  "blog-proxmox-vmware-alternative": {
-   "meta": {
-    "title": "Why Proxmox Is a Strong VMware Alternative | JwithKP",
-    "description": "Learn when Proxmox is a strong VMware alternative, what to evaluate before migration, and how Indian businesses can think about virtualization cost and control.",
-    "image": "/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Infrastructure",
-    "h1": [
-     "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
-     ""
-    ],
-    "lead": "For many businesses, the real question is not whether Proxmox can replace VMware in theory. It is whether it can deliver the right balance of reliability, cost control, and operational simplicity in the environment the team actually runs every day.",
-    "meta": "Published March 30, 2026 | 6 min read"
-   },
-   "article": {
-    "datePublished": "2026-03-30",
-    "dateModified": "2026-04-02",
-    "headline": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
-    "image": "https://www.jwithkp.com/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "Can Proxmox completely replace VMware ESXi in production?",
-     "a": "Yes. Proxmox VE combines enterprise KVM virtualization, LXC containers, High-Availability clustering, and native Proxmox Backup Server integration, matching VMware capabilities for SMBs and mid-market enterprises."
-    },
-    {
-     "q": "How much can Indian businesses save by migrating from VMware to Proxmox?",
-     "a": "Savings depend on your environment, but eliminating per-core recurring hypervisor subscriptions and vendor lock-in can cut virtualization licensing costs significantly. We estimate the saving by comparing your current annual VMware subscription with a Proxmox VE support subscription for the same number of CPU sockets, before one-time migration effort. Your actual saving depends on your VMware edition, core count and renewal terms. How we calculate it ."
-    },
-    {
-     "q": "Is live VM migration supported in Proxmox?",
-     "a": "Yes. Proxmox VE supports live migration of running virtual machines between cluster nodes, with little or no interruption for most workloads, using shared storage (NFS, iSCSI, Ceph) or local ZFS replication."
-    }
-   ]
-  },
-  "blog-top-15-hrms-features": {
-   "meta": {
-    "title": "Top 15 HRMS Features Every Company Needs | JwithKP",
-    "description": "Discover 15 essential HRMS features for 2026, including payroll, attendance, leave management, cloud HRMS, and compliance tools for growing businesses.",
-    "image": "/images/og-blog-top-15-hrms-features-1200x630.webp"
-   },
-   "hero": {
-    "badge": "HRMS",
-    "h1": [
-     "Top 15 HRMS Features Every Company Needs in 2026",
-     ""
-    ],
-    "lead": "A complete guide for modern businesses evaluating HR software — covering the features that separate a capable HRMS from one that simply adds another layer of admin work.",
-    "meta": "Published July 16, 2026 | 10 min read"
-   },
-   "article": {
-    "datePublished": "2026-07-16",
-    "dateModified": "2026-07-16",
-    "headline": "Top 15 HRMS Features Every Company Needs in 2026",
-    "image": "https://www.jwithkp.com/images/og-blog-top-15-hrms-features-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "What is the most important feature of an HRMS?",
-     "a": "Payroll software, an attendance management system, employee records, leave management software, and security are considered the most essential HRMS features. Together they cover the core of every HR operation."
-    },
-    {
-     "q": "Is an HRMS suitable for small businesses?",
-     "a": "Yes. Cloud HRMS solutions are scalable and work well for startups, small businesses, and large enterprises alike. JwithKP HRMS offers a Free plan for teams just starting out, with paid tiers that scale as headcount grows."
-    },
-    {
-     "q": "How does an HRMS improve productivity?",
-     "a": "By automating repetitive HR tasks such as payroll processing, leave approvals, attendance tracking, and document management, HR teams can focus on strategic work rather than manual administration."
-    },
-    {
-     "q": "What industries benefit from HRMS software?",
-     "a": "HRMS solutions are widely used in IT, healthcare, manufacturing, retail, education, finance, logistics, hospitality, and government organizations — anywhere headcount and HR processes need to scale."
-    },
-    {
-     "q": "Can an HRMS integrate with payroll and attendance systems?",
-     "a": "Yes. Most modern HRMS platforms support integrations with payroll software, biometric devices, ERP systems, accounting tools, Microsoft 365, Google Workspace, and other business applications."
-    }
-   ]
-  },
-  "blog-wazuh-security-smb": {
-   "meta": {
-    "title": "How Wazuh Improves SMB Security Affordably | JwithKP",
-    "description": "A practical guide to using Wazuh for security visibility, alerting and monitoring in a small business, without the cost of larger SIEM platforms.",
-    "image": "/images/og-blog-wazuh-security-smb-1200x630.webp"
-   },
-   "hero": {
-    "badge": "Security",
-    "h1": [
-     "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
-     ""
-    ],
-    "lead": "For many growing businesses, better security visibility is not blocked by awareness. It is blocked by the assumption that serious monitoring requires a budget and tooling model designed for much larger enterprises.",
-    "meta": "Published March 30, 2026 | 6 min read"
-   },
-   "article": {
-    "datePublished": "2026-03-30",
-    "dateModified": "2026-11-19",
-    "headline": "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
-    "image": "https://www.jwithkp.com/images/og-blog-wazuh-security-smb-1200x630.webp"
-   },
-   "faq": [
-    {
-     "q": "Is Wazuh free to use?",
-     "a": "The software is open source with no licence fee. You still pay for the server resources and storage it needs, and for the time to deploy, tune and run it."
-    },
-    {
-     "q": "Does Wazuh replace antivirus or endpoint protection?",
-     "a": "No. Wazuh adds visibility and alerting. It is typically used alongside endpoint protection, patching and good access control, not instead of them."
-    },
-    {
-     "q": "Do we need a dedicated security team to run Wazuh?",
-     "a": "Not necessarily, but someone must own the alerts. For a small business, that can be a trained IT person or an IT partner who reviews alerts and handles tuning."
-    },
-    {
-     "q": "How long does a Wazuh rollout take?",
-     "a": "It depends on scope. A focused pilot on a handful of systems is quick; a full rollout depends on how many systems, log sources and reports you need, and how much tuning is required."
-    }
-   ]
-  },
-  "projects": {
-   "meta": {
-    "title": "Projects & Example IT Scenarios | JwithKP",
-    "description": "Illustrative IT scenarios, not past client work: startups, a clinic, an office firewall, a two-site network, an internal tool and infrastructure cost planning.",
-    "image": "/images/tech-visual-2.webp"
-   },
-   "hero": {
-    "badge": "Projects",
-    "h1": [
-     "Selected Projects &",
-     "IT Solutions"
-    ],
-    "lead": "Explore selected client engagements and illustrative IT scenarios that demonstrate how JwithKP approaches website development, cloud solutions, infrastructure and business technology requirements.",
-    "meta": ""
-   },
-   "article": {
-    "datePublished": null,
-    "dateModified": null,
-    "headline": null,
-    "image": null
-   },
-   "faq": []
-  },
-  "technologies": {
-   "meta": {
-    "title": "Technologies: Enterprise & Open Source | JwithKP",
-    "description": "Explore JwithKP technologies for virtualization, security, collaboration, monitoring, networking, backup, analytics, and business systems.",
-    "image": "/images/tech-visual-2.webp"
-   },
-   "hero": {
-    "badge": "Technologies",
-    "h1": [
-     "Open Source Where It Fits,",
-     "Commercial Where It Matters"
-    ],
-    "lead": "We combine proven open-source platforms with selected commercial technologies to build environments that are secure, maintainable, and cost-aware. The goal is not more tools — it is the right ones for your business, team, and growth stage.",
-    "meta": ""
-   },
-   "article": {
-    "datePublished": null,
-    "dateModified": null,
-    "headline": null,
-    "image": null
-   },
-   "faq": [
-    {
-     "q": "Should the stack be fully open source?",
-     "a": "Not always. Many businesses get the best result from a hybrid model that uses open-source where it adds value and commercial tooling where support, compliance, or user expectations matter more."
-    },
-    {
-     "q": "Can the stack change over time?",
-     "a": "Yes. Good architecture makes it easier to start with one model and evolve toward a broader platform strategy as the business grows."
-    }
-   ]
-  },
-  "industries": {
-   "meta": {
-    "title": "IT by Industry for Startups & SMEs | JwithKP",
-    "description": "How JwithKP shapes IT for software startups, D2C brands, services firms, clinics, education, manufacturing, logistics and retail. No certifications claimed.",
-    "image": "/images/custom-network-design-1400.webp"
-   },
-   "hero": {
-    "badge": "Industries",
-    "h1": [
-     "IT shaped around how",
-     "your business works"
-    ],
-    "lead": "A software startup, a clinic and a factory all need email, secure devices, backups and a dependable network, but for different reasons. This page shows what usually matters in each setting. JwithKP is a new practice, so we describe how we would approach your setup rather than claim sector track records or certifications.",
-    "meta": ""
-   },
-   "article": {
-    "datePublished": null,
-    "dateModified": null,
-    "headline": null,
-    "image": null
-   },
-   "faq": [
-    {
-     "q": "Do you have experience in my industry?",
-     "a": "JwithKP is a new practice, so we do not claim sector track records. What we can offer is a clear plan for the IT basics in your setting. The example scenarios show how we think."
-    },
-    {
-     "q": "Do you work with regulated sectors?",
-     "a": "We can help with everyday IT such as email, devices, access and backups. We do not claim certifications or empanelment, and we do not promise that a setup meets a specific regulation. If you need a certified provider, ask us and we will tell you plainly where we stand."
-    },
-    {
-     "q": "Do different industries need different stacks?",
-     "a": "Often yes. The same platform can be used very differently depending on branch complexity, how sensitive the data is, and how people work."
-    },
-    {
-     "q": "Can you adapt one core setup across multiple sites?",
-     "a": "Yes. A common base can be reused while policies, security controls and reporting are tuned for each location."
-    }
-   ]
-  },
-  "security-practices": {
-   "meta": {
-    "title": "Security Practices, Controls & Limits | JwithKP",
-    "description": "How JwithKP works with your systems, what we do not claim, how this website handles your data, and how to report a security problem to us.",
-    "image": "/images/og-home-1200x630.jpg"
-   },
-   "hero": {
-    "badge": "Security Practices",
-    "h1": [
-     "How we handle",
-     "security"
-    ],
-    "lead": "JwithKP is a small, founder-led practice. Rather than show badges, this page says plainly how we work, what we do not claim, and how to report a problem, so you can check it against what we actually do.",
-    "meta": ""
-   },
-   "article": {
-    "datePublished": null,
-    "dateModified": null,
-    "headline": null,
-    "image": null
-   },
-   "faq": []
-  },
-  "privacy-policy": {
-   "meta": {
-    "title": "Privacy Policy & Data Protection | JwithKP",
-    "description": "How JwithKP collects, uses, shares and keeps personal data, your rights under India's DPDP Act, 2023, and how to contact us or raise a grievance.",
-    "image": "/images/tech-visual-1.webp"
-   },
-   "hero": {
-    "badge": "Trust & Transparency",
-    "h1": [
-     "Privacy Policy",
-     ""
-    ],
-    "lead": "This page explains what personal information JwithKP collects through this website and when you contact us, why we use it, who it is shared with, how long we keep it, and how you can use your rights under India’s Digital Personal Data Protection Act, 2023 (the DPDP Act).",
-    "meta": "Effective date: December 7, 2026"
-   },
-   "article": {
-    "datePublished": null,
-    "dateModified": null,
-    "headline": null,
-    "image": null
-   },
-   "faq": []
-  },
-  "terms": {
-   "meta": {
-    "title": "Terms & Conditions of Service | JwithKP",
-    "description": "Terms for using the JwithKP website, the free 30-minute call, proposals, fees, cancellation, handover and our planning tools. Read before you engage us.",
-    "image": "/images/tech-visual-1.webp"
-   },
-   "hero": {
-    "badge": "Trust & Transparency",
-    "h1": [
-     "Terms & Conditions",
-     ""
-    ],
-    "lead": "These terms cover how you may use this website, and how conversations, proposals and projects with JwithKP work before and after a formal agreement is signed.",
-    "meta": "Effective date: December 7, 2026"
-   },
-   "article": {
-    "datePublished": null,
-    "dateModified": null,
-    "headline": null,
-    "image": null
-   },
-   "faq": []
-  },
-  "blog-create-azure-network-connection-windows-365": {
-   "meta": {
-    "title": "Create an Azure Network Connection for Windows 365 | JwithKP",
-    "description": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Intune: prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
-    "image": "/images/w365-anc-overview.webp"
-   },
-   "hero": {
-    "badge": "Microsoft Azure · Windows 365",
-    "h1": [
-     "How to Create an Azure Network Connection",
-     "for Windows 365 Cloud PCs"
-    ],
-    "lead": "Step-by-step guide to configuring an Azure Network Connection (ANC) in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Entra Join, health checks and troubleshooting.",
-    "meta": "December 9, 2026 · 8 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-09",
-    "dateModified": "2026-12-09",
-    "headline": "How to Create an Azure Network Connection (ANC) for Windows 365 Cloud PCs",
-    "image": "/images/w365-anc-overview.webp"
-   },
-   "faq": []
-  },
-  "blog-install-configure-nextcloud-ubuntu": {
-   "meta": {
-    "title": "Install & Configure Nextcloud on Ubuntu Server | JwithKP",
-    "description": "Complete step-by-step guide to installing Nextcloud 35.0.3 on Ubuntu Server 24.04 LTS with Apache, PHP, MariaDB, Redis caching, HTTPS and security hardening.",
-    "image": "/images/nextcloud-featured.webp"
-   },
-   "hero": {
-    "badge": "Open Source · Private Cloud",
-    "h1": [
-     "How to Install and Configure Nextcloud",
-     "on Ubuntu Server 24.04 LTS"
-    ],
-    "lead": "Complete step-by-step guide covering Nextcloud 35.0.3 prerequisites, SHA256 verification, Apache, PHP, MariaDB, HTTPS, Redis caching, backups and hardening.",
-    "meta": "December 9, 2026 · 12 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-09",
-    "dateModified": "2026-12-09",
-    "headline": "How to Install and Configure Nextcloud on Ubuntu Server – Complete Step-by-Step Guide",
-    "image": "/images/nextcloud-featured.webp"
-   },
-   "faq": []
-  },
-  "blog-install-proxmox-ve-bare-metal-server": {
-   "meta": {
-    "title": "Install & Configure Proxmox VE on Bare Metal | JwithKP",
-    "description": "Install Proxmox VE 9.3 on bare metal: ISO checks, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA. Step-by-step admin guide.",
-    "image": "/images/proxmox-featured.webp"
-   },
-   "hero": {
-    "badge": "Virtualization · Open Source",
-    "h1": [
-     "How to Install and Configure Proxmox VE",
-     "on a Bare-Metal Server"
-    ],
-    "lead": "Complete step-by-step administrator guide covering Proxmox VE 9.3 installation, Linux bridges (vmbr0), LVM-thin/ZFS storage, VM templates, PBS backups and 3-node HA.",
-    "meta": "Published December 10, 2026 | Updated December 11, 2026 | 15 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-10",
-    "dateModified": "2026-12-11",
-    "headline": "How to Install and Configure Proxmox VE on a Bare-Metal Server – Complete Step-by-Step Guide",
-    "image": "/images/proxmox-featured.webp"
-   },
-   "faq": []
-  },
-  "blog-install-configure-wazuh-siem-ubuntu-server": {
-   "meta": {
-    "title": "Install & Configure Wazuh SIEM on Ubuntu 24.04 | JwithKP",
-    "description": "Install and configure Wazuh 4.14 SIEM on Ubuntu Server 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
-    "image": "/images/wazuh-featured.webp"
-   },
-   "hero": {
-    "badge": "Cybersecurity · Open Source",
-    "h1": [
-     "How to Install and Configure Wazuh SIEM",
-     "on Ubuntu Server 24.04"
-    ],
-    "lead": "Complete step-by-step guide covering Wazuh 4.14 all-in-one installation on Ubuntu 24.04 LTS, Linux and Windows agents, FIM, SCA, vulnerability detection, and hardening.",
-    "meta": "Published December 14, 2026 | 16 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-14",
-    "dateModified": "2026-12-14",
-    "headline": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04 – Complete Step-by-Step Guide",
-    "image": "/images/wazuh-featured.webp"
-   },
-   "faq": [
-    {
-     "q": "What are the minimum hardware requirements to install Wazuh SIEM on Ubuntu 24.04?",
-     "a": "For a single-node all-in-one Wazuh 4.14 deployment, the quickstart lists 4 vCPUs and 8 GiB of RAM for 1-25 agents, and 8 vCPUs and 8 GiB of RAM for 26 or more agents, with 50 GB or more of SSD/NVMe storage depending on alert retention."
-    },
-    {
-     "q": "Which ports must be open for Wazuh Manager, Agents, and Dashboard?",
-     "a": "Open TCP 443 for admin access to the Wazuh Dashboard, TCP 1514 for encrypted agent event reporting, and TCP 1515 for agent enrollment. Internally, the Dashboard and Filebeat use TCP 9200 for the Indexer and TCP 55000 for the Wazuh Server API."
-    },
-    {
-     "q": "Can Wazuh monitor both Ubuntu Linux servers and Windows endpoints?",
-     "a": "Yes. Linux endpoints install the wazuh-agent package from the official Wazuh APT repository, while Windows endpoints use the official MSI installer via PowerShell and run the wazuhsvc service."
-    },
-    {
-     "q": "Is it safe to enable Wazuh Active Response immediately in production?",
-     "a": "No. Start in alert-only mode for 1 to 2 weeks to tune noisy rules, always add admin and VPN IPs to the allowlist, and always set a timeout on firewall-drop rules to avoid locking out legitimate users."
-    },
-    {
-     "q": "How do I retrieve the Wazuh Dashboard admin password after installation?",
-     "a": "Run sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt in the directory where wazuh-install.sh ran, then rotate the default passwords before production use."
-    }
-   ]
-  },
-  "blog-install-configure-proxmox-backup-server": {
-   "meta": {
-    "title": "Install Proxmox Backup Server on Debian | JwithKP",
-    "description": "Install Proxmox Backup Server 4.2 on Debian 13 (Trixie): ISO vs Debian APT, datastores, Proxmox VE integration, encryption, verify, prune, GC, and remote sync.",
-    "image": "/images/pbs-featured.webp"
-   },
-   "hero": {
-    "badge": "Virtualization · Open Source",
-    "h1": [
-     "How to Install and Configure Proxmox Backup Server",
-     "on Debian"
-    ],
-    "lead": "Complete step-by-step administrator guide covering PBS 4.2 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
-    "meta": "Published December 14, 2026 | 16 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-14",
-    "dateModified": "2026-12-14",
-    "headline": "How to Install and Configure Proxmox Backup Server on Debian – Complete Step-by-Step Guide",
-    "image": "/images/pbs-featured.webp"
-   },
-   "faq": [
-    {
-     "q": "Can I install Proxmox Backup Server on Ubuntu Server?",
-     "a": "No. Proxmox officially supports only the official PBS ISO installer or installation on top of a supported Debian release (Debian 13 Trixie for PBS 4.x, or Debian 12 Bookworm for PBS 3.x). Ubuntu is not supported."
-    },
-    {
-     "q": "Which port does Proxmox Backup Server use for Web UI and Proxmox VE backups?",
-     "a": "Proxmox Backup Server listens on HTTPS TCP port 8007 via the proxmox-backup-proxy service for both the web interface and Proxmox VE backup/restore traffic."
-    },
-    {
-     "q": "Why is disk space not freed immediately after pruning old PBS backups?",
-     "a": "Pruning only removes snapshot manifests. Actual chunk files in .chunks/ are shared across deduplicated snapshots and are reclaimed later by Garbage Collection after a roughly 24-hour safety window."
-    },
-    {
-     "q": "What happens if I lose my Proxmox Backup Server client encryption key?",
-     "a": "Because PBS uses zero-knowledge client-side AES-256-GCM encryption, losing both the Proxmox VE host and your backed-up encryption key makes snapshot recovery impossible. Always back up the key offline."
-    },
-    {
-     "q": "Does a local Proxmox Backup Server replace off-site disaster recovery?",
-     "a": "No. A co-located PBS protects against VM corruption or accidental deletion, but not site-wide fire, theft, or physical loss. Use PBS Remote Sync jobs to replicate backups to an off-site PBS node."
-    }
-   ]
-  },
-  "blog-install-configure-zabbix-ubuntu-server": {
-   "meta": {
-    "title": "Install Zabbix on Ubuntu 24.04: Complete Guide",
-    "description": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
-    "image": "/images/zabbix-featured.webp"
-   },
-   "hero": {
-    "badge": "Monitoring · Open Source",
-    "h1": [
-     "How to Install and Configure Zabbix",
-     "on Ubuntu Server 24.04"
-    ],
-    "lead": "Complete step-by-step Zabbix 8.0 LTS guide on Ubuntu 24.04 with MariaDB, Apache, Linux & Windows Agent setup, triggers, dashboards, and hardening.",
-    "meta": "Published December 14, 2026 | 18 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-14",
-    "dateModified": "2026-12-14",
-    "headline": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
-    "image": "/images/zabbix-featured.webp"
-   },
-   "faq": [
-    {
-     "q": "What is Zabbix used for?",
-     "a": "Zabbix is an open-source monitoring platform used to track server health, CPU, memory, disk capacity, network interfaces, services, virtual machines, and applications from a centralized dashboard."
-    },
-    {
-     "q": "Is Zabbix free and open source?",
-     "a": "Yes. Zabbix is released under open-source licensing with no per-host, per-metric, or enterprise feature paywalls."
-    },
-    {
-     "q": "Can Zabbix monitor Windows and Linux servers?",
-     "a": "Yes. Zabbix provides native packages for Ubuntu and other Linux distributions as well as official MSI installers for Windows servers and workstations."
-    },
-    {
-     "q": "What is the difference between Zabbix Agent and Agent 2?",
-     "a": "Classic Zabbix Agent is written in C, whereas Zabbix Agent 2 is written in Go with native concurrency, persistent connections, and built-in plugins for services such as Docker, systemd, MySQL, and PostgreSQL."
-    },
-    {
-     "q": "Does Zabbix support network monitoring?",
-     "a": "Yes. Zabbix monitors switches, routers, and firewalls via SNMP, ICMP ping, and interface discovery templates."
-    },
-    {
-     "q": "Can Zabbix monitor multiple office locations?",
-     "a": "Yes. You can deploy a Zabbix Proxy at remote offices or cloud VPCs to collect metrics locally and forward them securely to the central Zabbix Server."
-    },
-    {
-     "q": "Is Zabbix suitable for production environments?",
-     "a": "Yes. Zabbix 8.0 LTS is designed for production deployments when paired with dedicated database storage, TLS encryption, restricted firewall rules, and tested backups."
-    },
-    {
-     "q": "How do I back up Zabbix?",
-     "a": "Back up both the Zabbix MariaDB/PostgreSQL database (using mysqldump or pg_dump) and /etc/zabbix configuration files to off-node storage, and test restores regularly."
-    }
-   ]
-  },
-  "blog-deploy-fortigate-firewall-smb-200-users": {
-   "meta": {
-    "title": "FortiGate Firewall for SMBs: 200-User Deployment",
-    "description": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
-    "image": "/images/fortigate-smb-featured.webp"
-   },
-   "hero": {
-    "badge": "Network Security · Fortinet",
-    "h1": [
-     "How to Deploy FortiGate Firewall",
-     "for a Small Business with Up to 200 Users"
-    ],
-    "lead": "A practical, documentation-based deployment guide covering model selection, VLAN segmentation, firewall policy, IPsec VPN, SD-WAN, high availability and ongoing operations on FortiOS 8.0.",
-    "meta": "Published December 15, 2026 | 65 min read"
-   },
-   "article": {
-    "datePublished": "2026-12-15",
-    "dateModified": "2026-12-15",
-    "headline": "How to Deploy FortiGate Firewall for a Small Business with Up to 200 Users",
-    "image": "/images/fortigate-smb-featured.webp"
-   },
-   "faq": [
-    {
-     "q": "Which FortiGate model is right for 200 users?",
-     "a": "The FortiGate 120G is a comfortable fit for a 200-user site that needs several security profiles, two WAN links, a dedicated management port and room to grow. The 70G or 71G can work for a smaller budget and lower inspection load, while the 90G or 91G sits in between. Size against measured throughput and the datasheet threat-protection figure, not the user count alone."
-    },
-    {
-     "q": "Do I need FortiGuard subscriptions with a FortiGate?",
-     "a": "Yes, if you want current antivirus, IPS, web filtering, application control and similar signature-based protection. The hardware purchase does not automatically include ongoing FortiGuard updates. Confirm the bundle, term and renewal cost before you commit to the design."
-    },
-    {
-     "q": "Can a FortiGate replace an existing router and firewall?",
-     "a": "In many small businesses it can replace the edge router and firewall because it provides routing, NAT, VLAN interfaces, DHCP, VPN and security inspection. You may still need a core switch, wireless controller or ISP modem. Check that the FortiGate has enough ports, PoE or FortiLink capacity for the rest of the network."
-    },
-    {
-     "q": "Does FortiOS 8.0 still support SSL VPN?",
-     "a": "FortiOS 8.0 removed SSL VPN tunnel mode. Plan remote access around IPsec IKEv2 with a current FortiClient release, or check the migration guidance for your exact FortiOS build. Do not design a new remote-access service around the old SSL VPN tunnel workflow."
-    },
-    {
-     "q": "How many public IP addresses do I need?",
-     "a": "One public address per service you publish through a virtual IP is the simplest model, and outbound users can share a single WAN address through NAT. You do not need a public address per user. If two ISPs are used, decide which ISP owns each published service and test inbound reachability on both paths."
-    },
-    {
-     "q": "Should a small business use active-passive or active-active HA?",
-     "a": "Active-passive is usually easier to operate and troubleshoot, and it is the default recommendation for most single-site SMBs. Active-active is supported on these models but does not automatically double throughput for every traffic pattern. Choose it only after a design review and failover testing."
-    },
-    {
-     "q": "Does HA share FortiGuard licences between two FortiGates?",
-     "a": "Not generally. Single FortiGuard licence sharing in an active-passive cluster is limited to specific F-series models ordered with an HA SKU. A FortiGate 70G or 120G pair should each have its own subscriptions and support entitlement unless Fortinet documentation for the exact SKU says otherwise."
-    },
-    {
-     "q": "Can I manage the FortiGate remotely?",
-     "a": "Manage it through an IPsec VPN or a dedicated out-of-band management network. Do not expose the administrative GUI or SSH to the internet. Restrict administrator trusted hosts, use unique named accounts and enable multi-factor authentication where your deployment supports it."
-    }
-   ]
-  }
- },
- "cards": [
-  {
-   "slug": "blog-deploy-fortigate-firewall-smb-200-users",
-   "tag": "Network Security · Fortinet",
-   "meta": "65 min read",
-   "title": "How to Deploy FortiGate Firewall for SMBs (Up to 200 Users)",
-   "excerpt": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
-   "image": "/images/fortigate-smb-featured.webp",
-   "alt": "Isometric illustration of a FortiGate firewall protecting employee, guest, server, and internet network segments for a small business"
-  },
-  {
-   "slug": "blog-install-configure-zabbix-ubuntu-server",
-   "tag": "Monitoring · Open Source",
-   "meta": "18 min read",
-   "title": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
-   "excerpt": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
-   "image": "/images/zabbix-featured.webp",
-   "alt": "Isometric illustration of a central Zabbix monitoring server on Ubuntu collecting metrics from Linux, Windows, and network devices"
-  },
-  {
-   "slug": "blog-install-configure-proxmox-backup-server",
-   "tag": "Virtualization · Open Source",
-   "meta": "16 min read",
-   "title": "How to Install and Configure Proxmox Backup Server on Debian",
-   "excerpt": "Step-by-step Proxmox Backup Server 4.2 setup on Debian 13 (Trixie): datastores, Proxmox VE integration, verify, prune, GC, encryption, and remote sync.",
-   "image": "/images/pbs-featured.webp",
-   "alt": "Isometric illustration of a Proxmox VE virtualization cluster sending encrypted backup chunks over TLS to a dedicated Proxmox Backup Server on Debian"
-  },
-  {
-   "slug": "blog-install-configure-wazuh-siem-ubuntu-server",
-   "tag": "Cybersecurity · Open Source",
-   "meta": "16 min read",
-   "title": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04",
-   "excerpt": "Step-by-step Wazuh 4.14 installation on Ubuntu 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
-   "image": "/images/wazuh-featured.webp",
-   "alt": "Isometric illustration of a central Wazuh SIEM server on Ubuntu receiving encrypted security telemetry from Linux, Windows, and cloud endpoints"
-  },
-  {
-   "slug": "blog-install-proxmox-ve-bare-metal-server",
-   "tag": "Virtualization · Open Source",
-   "meta": "15 min read",
-   "title": "How to Install and Configure Proxmox VE on a Bare-Metal Server",
-   "excerpt": "Step-by-step Proxmox VE 9.3 bare-metal install: ISO check, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA.",
-   "image": "/images/proxmox-featured.webp",
-   "alt": "Proxmox VE bare-metal virtualization server running VMs and containers"
-  },
-  {
-   "slug": "blog-install-configure-nextcloud-ubuntu",
-   "tag": "Open Source · Private Cloud",
-   "meta": "12 min read",
-   "title": "How to Install and Configure Nextcloud on Ubuntu Server",
-   "excerpt": "Step-by-step Nextcloud 35.0.3 deployment on Ubuntu 24.04 LTS with Apache, PHP, MariaDB, Redis caching, Let's Encrypt HTTPS and backup hardening.",
-   "image": "/images/nextcloud-featured.webp",
-   "alt": "Nextcloud private cloud architecture on Ubuntu Server 24.04 LTS"
-  },
-  {
-   "slug": "blog-create-azure-network-connection-windows-365",
-   "tag": "Microsoft Azure · Windows 365",
-   "meta": "8 min read",
-   "title": "How to Create an Azure Network Connection for Windows 365",
-   "excerpt": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
-   "image": "/images/w365-anc-overview.webp",
-   "alt": "Windows 365 Cloud PC connected to an Azure Virtual Network via Azure Network Connection"
-  },
-  {
-   "slug": "blog-how-to-setup-microsoft-365-in-your-organization",
-   "tag": "Microsoft 365",
-   "meta": "Microsoft 365 December 7, 2026",
-   "title": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
-   "excerpt": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
-   "image": "/images/m365-guide-hero-1200.webp",
-   "alt": "Microsoft 365 business productivity environment showing a professional office workspace"
-  },
-  {
-   "slug": "blog-microsoft-365-vs-google-workspace",
-   "tag": "Productivity",
-   "meta": "Productivity December 2, 2026",
-   "title": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
-   "excerpt": "Compare Microsoft 365 vs Google Workspace on email, desktop vs browser apps, security, licensing, and migration.",
-   "image": "/images/m365-vs-gw-hero-1200.webp",
-   "alt": "Microsoft 365 vs Google Workspace comparison overview"
-  },
-  {
-   "slug": "blog-microsoft-365-india",
-   "tag": "Microsoft 365",
-   "meta": "Microsoft 365 December 1, 2026",
-   "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
-   "excerpt": "Which plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what to watch for on licensing and compliance.",
-   "image": "/images/custom-cloud-collab-800.webp",
-   "alt": "Microsoft 365 collaboration tools for Indian businesses"
-  },
-  {
-   "slug": "blog-cybersecurity-best-practices-2026",
-   "tag": "Cybersecurity",
-   "meta": "Cybersecurity July 17, 2026",
-   "title": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
-   "excerpt": "From MFA and endpoint security to ransomware protection and incident response — a complete cybersecurity guide for businesses of all sizes.",
-   "image": "/images/custom-security-ops-1400.webp",
-   "alt": "Top 10 cybersecurity best practices for businesses in 2026"
-  },
-  {
-   "slug": "blog-top-15-hrms-features",
-   "tag": "HRMS",
-   "meta": "HRMS July 16, 2026",
-   "title": "Top 15 HRMS Features Every Company Needs in 2026",
-   "excerpt": "A complete guide to the must-have HRMS features — covering payroll, attendance, leave, recruitment, performance management, compliance, and security for modern businesses.",
-   "image": "/images/tech-visual-2-960.webp",
-   "alt": "Top 15 HRMS features every company needs in 2026"
-  },
-  {
-   "slug": "blog-jwithkp-hrms-pricing",
-   "tag": "HRMS",
-   "meta": "HRMS April 27, 2026",
-   "title": "JwithKP HRMS Pricing: Simple, Transparent, No Hidden Charges",
-   "excerpt": "A complete breakdown of Free, Growth, Scale, and Enterprise plans with clear features, employee limits, and no surprise add-ons.",
-   "image": "/images/custom-hero-security-1200.webp",
-   "alt": "HRMS pricing and workforce management overview"
-  },
-  {
-   "slug": "blog-ntopng-network-monitoring",
-   "tag": "Network Monitoring",
-   "meta": "Network Monitoring April 6, 2026",
-   "title": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
-   "excerpt": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify top talkers, and improve operational visibility.",
-   "image": "/images/custom-traffic-monitor-1200.webp",
-   "alt": "ntopng traffic analytics dashboard screenshot"
-  },
-  {
-   "slug": "blog-open-source-startup-cost-savings",
-   "tag": "Cost Optimization",
-   "meta": "Cost Optimization April 2, 2026",
-   "title": "How Open-Source Solutions Help Startups Save Costs Without Cutting Corners",
-   "excerpt": "A startup-focused look at where open-source tools reduce software spend, improve flexibility, and support secure scaling without unnecessary license overhead.",
-   "image": "/images/custom-cloud-collab-800.webp",
-   "alt": "Startup team working with open-source infrastructure"
-  },
-  {
-   "slug": "blog-proxmox-vmware-alternative",
-   "tag": "Infrastructure",
-   "meta": "Infrastructure March 30, 2026",
-   "title": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
-   "excerpt": "A practical look at where Proxmox fits best, what businesses should evaluate before migration, and how to think about savings beyond the license line item.",
-   "image": "/images/custom-hero-infra-1200.webp",
-   "alt": "Virtualization server infrastructure"
-  },
-  {
-   "slug": "blog-wazuh-security-smb",
-   "tag": "Security",
-   "meta": "Security March 30, 2026",
-   "title": "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
-   "excerpt": "Understand where Wazuh adds value, where it needs planning, and how to approach SIEM and endpoint visibility with realistic operational expectations.",
-   "image": "/images/wazuh.webp",
-   "alt": "Security monitoring dashboards"
-  },
-  {
-   "slug": "blog-nextcloud-vs-microsoft365",
-   "tag": "Collaboration",
-   "meta": "Collaboration March 30, 2026",
-   "title": "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
-   "excerpt": "A business-first comparison of data control, recurring cost, collaboration experience, user expectations, and support complexity.",
-   "image": "/images/nextcloud.jpg",
-   "alt": "Cloud and self-hosted collaboration systems"
-  }
- ]
+  ]
 }
