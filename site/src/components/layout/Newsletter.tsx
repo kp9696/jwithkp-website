@@ -24,7 +24,7 @@ export function Newsletter() {
 
   return (
     <div>
-      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-white">Newsletter</h2>
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-white">Newsletter Signup</h3>
       <p className="mb-3 text-sm">Practical IT and security tips for founders and small teams, about once a month.</p>
       <form onSubmit={submit} className="grid gap-2" aria-label="Newsletter signup">
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -32,7 +32,7 @@ export function Newsletter() {
           <Button type="submit" size="sm" disabled={state === 'sending'} className="w-full sm:w-auto">{state === 'sending' ? 'Subscribing…' : 'Subscribe'}</Button>
         </div>
         <div className="absolute -left-[9999px]" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></div>
-        <label className="flex items-start gap-2 text-sm text-slate-400">
+        <label className="flex items-start gap-2 text-[13px] leading-relaxed text-slate-300">
           <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand" />
           <span>I agree to receive the newsletter by email and can unsubscribe at any time. See the <a href="/privacy-policy" className="underline hover:text-white">Privacy Policy</a>.</span>
         </label>

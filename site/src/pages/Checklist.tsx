@@ -3,6 +3,7 @@ import { Printer, RotateCcw } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
+import { ReviewClipboard } from '@/components/illustrations/Spots'
 import { CHECKLIST_KEY, checklist } from '@/content/checklist'
 
 const total = checklist.reduce((a, g) => a + g.items.length, 0)
@@ -36,7 +37,7 @@ export default function Checklist() {
 
   return (
     <Layout>
-      <PageHero eyebrow="Startup IT Checklist" title="The IT basics to get right" accent="early" lead="Thirty plain-language items for founders: owning your accounts, email sign-in, devices, backups and everyday security. Tick them off as you go. Your ticks stay in this browser only." crumbs={[{ label: 'Startup IT Checklist' }]} />
+      <PageHero eyebrow="Startup IT Checklist" title="The IT basics to get right" accent="early" lead="Thirty plain-language items for founders: owning your accounts, email sign-in, devices, backups and everyday security. Tick them off as you go. Your ticks stay in this browser only." crumbs={[{ label: 'Startup IT Checklist' }]} visual={<ReviewClipboard className="w-full max-w-xs" />} />
       <section className="section">
         <div className="container max-w-3xl">
           <div className="sticky top-16 z-10 -mx-2 mb-8 rounded-xl border border-slate-200 bg-white/95 p-4 backdrop-blur print:static">

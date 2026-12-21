@@ -26,7 +26,7 @@ const legal = [
 function Col({ title, links }: { title: string; links: { label: string; to: string; external?: boolean }[] }) {
   return (
     <div>
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">{title}</h2>
+      <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-white">{title}</h3>
       <ul className="space-y-2.5 text-sm">
         {links.map((l) => (
           <li key={l.to}>
@@ -50,7 +50,7 @@ export function Footer() {
   const year = useClientYear()
 
   return (
-    <footer className="bg-navy text-slate-300">
+    <footer className="bg-navy pb-24 text-slate-300 lg:pb-0">
       <div className="container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
@@ -70,9 +70,9 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <Col title="Services" links={serviceLinks} />
-        <Col title="Solutions" links={[...solutionLinks, { label: 'JwithKP HRMS', to: site.hrmsUrl, external: true }]} />
-        <Col title="Resources" links={resources} />
+        <Col title="IT Infrastructure Services" links={serviceLinks} />
+        <Col title="Commercial Solutions" links={[...solutionLinks, { label: 'JwithKP HRMS', to: site.hrmsUrl, external: true }]} />
+        <Col title="Open Source Resources" links={resources} />
       </div>
       <div className="border-t border-white/10">
         <div className="container grid gap-6 py-8 md:grid-cols-[1fr_1.2fr] md:items-start"><Newsletter /></div>

@@ -3,12 +3,12 @@ import { ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { Icon } from '@/components/Icon'
+import { Icon, IconBadge } from '@/components/Icon'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
 import type { ServicePageData } from '@/content/servicePages'
 import type { ComponentType } from 'react'
-import { ServerRack, Firewall } from '@/components/illustrations/SpotLibraryIT'
-import { MonitoringDashboard, DevDesk } from '@/components/illustrations/SpotLibraryIT2'
+import { ServerRack, Firewall, CloudSync } from '@/components/illustrations/SpotLibraryIT'
+import { MonitoringDashboard, DevDesk, Containers } from '@/components/illustrations/SpotLibraryIT2'
 import { NetworkTopology } from '@/components/illustrations/SpotLibraryNet'
 import { PayrollFlow } from '@/components/illustrations/PayrollFlow'
 
@@ -19,6 +19,8 @@ const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
   'managed-it': MonitoringDashboard,
   'software-development': PayrollFlow,
   'website-development': DevDesk,
+  'open-source': Containers,
+  commercial: CloudSync,
 }
 
 
@@ -57,7 +59,9 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
             {page.cards.map((c) => (
               <Card key={c.title}>
                 <CardContent>
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand"><Icon name={c.icon} className="h-6 w-6" /></span>
+                  {c.svg
+                    ? <img src={c.svg} alt="" aria-hidden="true" width={56} height={56} loading="lazy" decoding="async" className="mb-4 h-14 w-14 object-contain" />
+                    : <IconBadge name={c.icon} size="lg" className="mb-4" />}
                   <CardTitle>{c.title}</CardTitle>
                   <p className="mt-2 text-slate-600">{c.text}</p>
                 </CardContent>
@@ -91,7 +95,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
       )}
 
       {hasTech && (
-        <section className="section">
+        <section className={`section ${page.deliverySteps?.length ? 'bg-slate-50' : ''}`}>
           <div className="container">
             <SectionHead eyebrow="Technology" title="Tools we" accent="work with" />
             <div className={Boolean(page.open) !== Boolean(page.comm) ? 'mx-auto max-w-xl' : 'mx-auto grid max-w-4xl gap-6 sm:grid-cols-2'}>
@@ -102,7 +106,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
         </section>
       )}
 
-      <section className={`section ${hasTech ? 'bg-slate-50' : ''}`}>
+      <section className={`section ${Boolean(hasTech) !== Boolean(page.deliverySteps?.length) ? 'bg-slate-50' : ''}`}>
         <div className="container">
           <SectionHead eyebrow="FAQ" title="Common" accent="questions" />
           <FaqList items={page.faq} />

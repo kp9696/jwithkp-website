@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { routes, notFound, admin } from '@/routes'
 import { applyHeadMetadata } from '@/lib/seo'
@@ -25,7 +25,7 @@ export default function App() {
         {routes.map((r) => (
           <Route key={r.meta.path} path={r.meta.path} element={r.element} />
         ))}
-        <Route path="/admin" element={admin.element} />
+        <Route path="/admin" element={<Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>{admin.element}</Suspense>} />
         <Route path="*" element={notFound.element} />
       </Routes>
     </>

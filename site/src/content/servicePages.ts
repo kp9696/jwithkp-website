@@ -1,5 +1,5 @@
 // Service and solution pages. Each entry renders one page at its URL.
-export interface DeliverCard { icon: string; title: string; text: string }
+export interface DeliverCard { icon: string; svg?: string; title: string; text: string }
 export interface ServicePageData {
   kind: 'services' | 'solutions'
   slug: string
@@ -66,6 +66,7 @@ export const servicePages: ServicePageData[] = [
     "cards": [
       {
         "icon": "Server",
+        "svg": "/images/icons/platform-and-it/settings-admin-icon-rich.svg",
         "title": "Servers & Infrastructure",
         "text": "Windows Server and Linux setup with hardening, patching, AD/DNS/DHCP hygiene and a clean cutover plan."
       },
@@ -76,11 +77,13 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "icon": "Cloud",
+        "svg": "/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg",
         "title": "Cloud Solutions",
         "text": "Microsoft Azure and AWS deployment focused on right-sizing, governance and monthly cloud spend control."
       },
       {
         "icon": "HardDrive",
+        "svg": "/images/icons/platform-and-it/enterprise-audit-center-icon-rich.svg",
         "title": "Backup & Disaster Recovery",
         "text": "3-2-1 backup architecture with Proxmox Backup Server or Veeam, defined RPO/RTO targets and scheduled restore testing."
       },
@@ -91,11 +94,13 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "icon": "Activity",
+        "svg": "/images/icons/project-core/dashboard-icon-rich.svg",
         "title": "Infrastructure Monitoring",
         "text": "Zabbix and ntopng monitoring tuned to avoid alert fatigue while catching capacity and outage risks early."
       },
       {
         "icon": "FileText",
+        "svg": "/images/icons/people-and-admin/document-library-icon-rich.svg",
         "title": "Documentation & Handover",
         "text": "Runbooks, network/VM diagrams and admin credentials handed over in full so your team retains complete control."
       }
@@ -868,7 +873,7 @@ export const servicePages: ServicePageData[] = [
     "crumb": "Commercial Solutions",
     "icon": "Building2",
     "title": "Commercial Technology Implementation & Support | JwithKP",
-    "description": "Deployment, migration, troubleshooting and support for Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco. JWithKP is an independent IT consultancy, not an authorized vendor partner.",
+    "description": "Deployment, migration and support for Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco. JwithKP is an independent IT consultancy.",
     "badge": "Commercial Technology",
     "h1": [
       "Commercial Technology",
@@ -879,7 +884,7 @@ export const servicePages: ServicePageData[] = [
       "What we do",
       "for commercial platforms"
     ],
-    "sub": "Deployment and configuration, migration and integration, troubleshooting, technical consulting and ongoing support based on agreed scope. JWithKP is an independent IT consultancy and is not an authorized partner of these vendors. All trademarks belong to their respective owners.",
+    "sub": "Deployment and configuration, migration and integration, troubleshooting, technical consulting and ongoing support based on agreed scope. JwithKP is an independent IT consultancy and is not an authorized partner of these vendors. All trademarks belong to their respective owners.",
     "cards": [
       {
         "icon": "Mail",
@@ -929,7 +934,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Do you resell licences?",
-        "a": "No. JWithKP is not an authorized reseller. We advise on which licences to buy and help set them up; licences are purchased through the vendor or an authorized reseller. Ask us on a free call."
+        "a": "No. JwithKP is not an authorized reseller. We advise on which licences to buy and help set them up; licences are purchased through the vendor or an authorized reseller. Ask us on a free call."
       }
     ],
     "related": [

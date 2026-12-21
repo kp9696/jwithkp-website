@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">No borrowed proof</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#2A52C9"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#FF7A2F"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE3AE"/><stop offset="1" stop-color="#1FAE7C"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFB02E"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4EAF7"/><stop offset="1" stop-color="#9AA6C4"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="262" r="214" fill="#EAF2FF"/>
+  <ellipse cx="256" cy="476" rx="180" ry="12" fill="#CFDDF5"/>
+  <g stroke="#1F2240" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="86" y="120" width="300" height="262" rx="30" fill="#FFFFFF" stroke-dasharray="22 16"/>
+    <circle cx="156" cy="190" r="38" fill="#EAF2FF" stroke-dasharray="10 9"/>
+    <path d="M142 190 h28 M156 176 v28" stroke="#9AA6C4" stroke-width="7" fill="none"/>
+    <path d="M222 178 h120 M222 204 h84" stroke="#9AA6C4" stroke-width="12" fill="none"/>
+    <text x="128" y="372" font-family="Georgia, serif" font-weight="800" font-size="130" fill="#FF9A3C" stroke="#1F2240" stroke-width="5">&#8220;</text>
+    <path d="M286 300 h74 M286 330 h54" stroke="#9AA6C4" stroke-width="12" fill="none"/>
+    <g transform="rotate(-14 330 108)">
+      <rect x="250" y="82" width="170" height="52" rx="12" fill="url(#gold)"/>
+      <text x="335" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="30" fill="#1F2240" stroke="none">SAMPLE</text>
+    </g>
+    <circle cx="394" cy="372" r="52" fill="url(#blue)"/>
+    <circle cx="394" cy="346" r="8" fill="#FFFFFF" stroke-width="4"/>
+    <path d="M394 366 v36" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#1F2240" stroke-width="5" stroke-linejoin="round">
+    <path d="M440 110 l7 17 l17 7 l-17 7 l-7 17 l-7 -17 l-17 -7 l17 -7 z"/>
+    <path d="M58 150 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+  </g>
+</svg>

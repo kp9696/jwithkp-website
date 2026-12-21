@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { trackCtaClick } from '@/lib/analytics'
+import { trackCtaClick, trackContactClick } from '@/lib/analytics'
+import { site } from '@/content/site'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { Icon } from '@/components/Icon'
+import { IconBadge } from '@/components/Icon'
 import { FaqList, SectionHead } from '@/components/sections/common'
 import { TechnologyEcosystemAnimation } from '@/components/sections/TechnologyEcosystemAnimation'
 import { challenges, homeFaq, homeServices, whoWeHelp, why } from '@/content/home'
@@ -33,22 +34,22 @@ export default function Home() {
         <div className="container grid items-center gap-8 py-10 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-20">
           <div>
             <span className="eyebrow eyebrow-dark">IT consulting and solutions in India</span>
-            <h1 className="text-[2rem] leading-[1.1] text-white sm:text-5xl sm:leading-[1.1] lg:text-[3.25rem] lg:leading-[1.1]">
+            <h1 className="text-[2rem] font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-5xl sm:leading-[1.12] lg:text-[3.25rem] lg:leading-[1.12]">
               You focus on your business.{' '}
               <span className="text-cyan2">We take care of your IT.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-[1.6] text-slate-300 sm:text-lg sm:leading-[1.6]">
               From IT infrastructure and cloud solutions to cybersecurity, networking, Microsoft 365 and software development — JwithKP helps businesses build reliable, secure technology environments.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore services</Link>
+                <Link to="/contact?intent=call#enquiry" onClick={() => trackCtaClick('hero', 'Book a free call')}>Book a free call</Link>
               </Button>
               <Button asChild size="lg" variant="onDark">
-                <Link to="/contact" onClick={() => trackCtaClick('hero', "Let's Talk IT")}>Let's talk IT</Link>
+                <Link to="/services" onClick={() => trackCtaClick('hero', 'Explore Services')}>Explore services</Link>
               </Button>
             </div>
-            <p className="mt-4 text-sm text-slate-400">Free consultation. No obligation. Scope and price agreed in writing.</p>
+            <p className="mt-4 text-sm text-slate-300">Free consultation. No obligation. Scope and price agreed in writing.</p>
           </div>
 
           <div>
@@ -60,24 +61,41 @@ export default function Home() {
       {/* Worked with */}
       <div className="border-b border-slate-100 bg-white py-6">
         <div className="container">
-          <p className="mb-5 text-center text-sm font-semibold text-slate-600">Worked with</p>
-          <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
-            <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
-              <img src="/images/sized/client-zhivo-320.webp" alt="Zhivo Consulting" width={320} height={125} loading="lazy" decoding="async" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-              <p className="text-sm font-semibold text-navy">Zhivo Consulting</p>
-              <span className="text-sm text-slate-600">Website development, Microsoft 365 &amp; business email setup</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-center">
-              <img src="/images/client-zerobsproducts.svg" alt="ZeroBS Products" width={1080} height={1080} loading="lazy" decoding="async" className="h-9 w-auto opacity-80 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0" />
-              <p className="text-sm font-semibold text-navy">ZeroBS Products</p>
-              <span className="text-sm text-slate-600">End-to-end B2C e-commerce app, hosting &amp; business email setup</span>
+          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-slate-500">Worked with</p>
+          <div className="worked-marquee relative mx-auto max-w-4xl overflow-hidden py-1">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-20" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent sm:w-20" />
+            <div className="worked-marquee-track items-center">
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                <div
+                  key={i}
+                  aria-hidden={i > 0 || undefined}
+                  className={`flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16${i > 0 ? ' motion-reduce:hidden' : ''}`}
+                >
+                  <span className="inline-flex h-12 shrink-0 items-center justify-center rounded-lg bg-slate-600 px-3.5 py-1.5 sm:h-14">
+                    <img
+                      src="/images/sized/client-zhivo-320.webp"
+                      alt={i === 0 ? 'Zhivo Consulting' : ''}
+                      width={320}
+                      height={125}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-9 w-auto object-contain sm:h-10"
+                    />
+                  </span>
+                  <img
+                    src="/images/client-zerobsproducts.svg"
+                    alt={i === 0 ? 'ZeroBS Products' : ''}
+                    width={1080}
+                    height={1080}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-12 w-auto shrink-0 object-contain sm:h-14"
+                  />
+                </div>
+              ))}
             </div>
           </div>
-          <p className="mt-4 text-center text-sm">
-            <Link to="/projects" className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              See example scenarios and problems we solve
-            </Link>
-          </p>
         </div>
       </div>
 
@@ -90,8 +108,8 @@ export default function Home() {
           <ul className="divide-y divide-slate-200 border-y border-slate-200">
             {featuredServices.map((s) => (
               <li key={s.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
-                <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{s.title}</h3>
-                <p className="flex-1 text-sm leading-relaxed text-slate-600">{s.text}</p>
+                <h3 className="text-base font-semibold text-navy sm:w-56 sm:shrink-0">{s.title}</h3>
+                <p className="flex-1 text-base leading-[1.6] text-slate-600">{s.text}</p>
                 <Link to={s.to} className="shrink-0 text-sm font-semibold text-brand hover:underline">View {s.title}</Link>
               </li>
             ))}
@@ -117,35 +135,67 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Business Challenges */}
+      {/* Business Challenges (2-col split on desktop) */}
       <section className="section bg-white">
-        <div className="container">
-          <SectionHead eyebrow="Common IT challenges" title="Is your IT holding" accent="your business back?">
-            Businesses rely on IT every day. When something is missing, broken or not set up properly, it creates friction, risk and cost that compounds over time.
-          </SectionHead>
-          <ul className="divide-y divide-slate-200 border-y border-slate-200">
-            {featuredChallenges.map((c) => (
-              <li key={c.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
-                <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{c.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">{c.text}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Facing any of these challenges?{' '}
-            <Link to="/contact" onClick={() => trackCtaClick('challenges', "Let's discuss how we can help")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s talk IT
-            </Link>
-          </p>
-          <div className="mt-10 border-t border-slate-100 pt-8">
-            <p className="mb-3 text-sm font-semibold text-slate-500">Who we help</p>
-            <div className="flex flex-wrap gap-2">
-              {featuredAudiences.map((w) => (
-                <span key={w.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700">
-                  {w.title}
-                </span>
-              ))}
+        <div className="container grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
+          <div>
+            <SectionHead center={false} eyebrow="Common IT challenges" title="Is your IT holding" accent="your business back?">
+              Businesses rely on IT every day. When something is missing, broken or not set up properly, it creates friction, risk and cost that compounds over time.
+            </SectionHead>
+            <Button asChild variant="secondary">
+              <Link to="/it-assessment" onClick={() => trackCtaClick('challenges', 'Get a quick IT check')}>
+                Get a quick IT check
+              </Link>
+            </Button>
+            <div className="mt-8 border-t border-slate-100 pt-6">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500">Who we help</p>
+              <div className="flex flex-wrap gap-2">
+                {featuredAudiences.map((w) => (
+                  <span key={w.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">
+                    {w.title}
+                  </span>
+                ))}
+              </div>
             </div>
+          </div>
+
+          <ul className="space-y-4">
+            {featuredChallenges.map((c, idx) => {
+              const tone = idx === 0 ? 'amber' : idx === 1 ? 'blue' : 'indigo'
+              return (
+                <li key={c.title} className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+                  <IconBadge name={c.icon} size="md" tone={tone} />
+                  <div>
+                    <h3 className="mb-1 text-base font-semibold text-navy">{c.title}</h3>
+                    <p className="text-base leading-[1.6] text-slate-600">{c.text}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="section bg-slate-50">
+        <div className="container">
+          <SectionHead eyebrow="How we work" title="Simple, transparent" accent="delivery">
+            Clear steps from the first conversation to a documented setup your team owns.
+          </SectionHead>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              { step: '01', title: 'Free 30-min call', text: 'Understand your setup and goals.' },
+              { step: '02', title: 'Written scope & price', text: 'Clear deliverables, zero surprises.' },
+              { step: '03', title: 'Build, document & hand over', text: 'Clean setup you own completely.' },
+            ].map((item) => (
+              <Card key={item.step}>
+                <CardContent>
+                  <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand">{item.step}</span>
+                  <CardTitle className="mt-2 mb-2">{item.title}</CardTitle>
+                  <p className="text-base leading-[1.6] text-slate-600">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -157,8 +207,8 @@ export default function Home() {
           <ul className="divide-y divide-white/10 border-y border-white/10">
             {featuredWhy.map((w) => (
               <li key={w.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
-                <h3 className="font-semibold text-white sm:w-56 sm:shrink-0">{w.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-400">{w.text}</p>
+                <h3 className="text-base font-semibold text-white sm:w-56 sm:shrink-0">{w.title}</h3>
+                <p className="text-base leading-[1.6] text-slate-300">{w.text}</p>
               </li>
             ))}
           </ul>
@@ -173,31 +223,68 @@ export default function Home() {
           </SectionHead>
           <div className="grid gap-6 md:grid-cols-2">
             {[
-              { icon: 'GitMerge', title: 'Open-source solutions', sub: 'Flexible & cost-effective', items: ['Proxmox VE', 'pfSense / OPNsense', 'Zabbix', 'Wazuh', 'Nextcloud', 'GLPI'], note: 'Licensing and support costs depend on the selected product and deployment.', to: '/solutions/open-source', cta: 'Explore open-source solutions' },
-              { icon: 'Building2', title: 'Commercial Technology Implementation & Support', sub: 'Deployment, migration, troubleshooting and support', items: ['Microsoft Azure', 'Microsoft 365', 'Google Workspace', 'VMware', 'Fortinet', 'Sophos', 'Cisco'], note: 'Deployment and configuration, migration and integration, troubleshooting, technical consulting and ongoing support based on agreed scope. JWithKP is an independent IT consultancy and is not an authorized partner of these vendors. All trademarks belong to their respective owners.', to: '/solutions/commercial', cta: 'Explore commercial solutions' },
+              {
+                icon: 'GitMerge',
+                title: 'Open-source solutions',
+                sub: 'Flexible & cost-effective',
+                flexibility: 'Full control over self-hosted or cloud servers with no per-seat software lock-in.',
+                licensing: 'No per-user licence fees; optional vendor support or managed maintenance.',
+                bestFor: 'Teams wanting predictable long-term software costs and full data ownership.',
+                items: ['Proxmox VE', 'pfSense / OPNsense', 'Zabbix', 'Wazuh', 'Nextcloud', 'GLPI'],
+                to: '/solutions/open-source',
+                cta: 'Explore open-source solutions',
+              },
+              {
+                icon: 'Building2',
+                title: 'Commercial Technology Implementation & Support',
+                sub: 'Deployment, migration, troubleshooting and support',
+                flexibility: 'Turnkey cloud and enterprise ecosystems with native vendor integrations.',
+                licensing: 'Subscription or hardware licensing billed per user/device, plus agreed implementation scope.',
+                bestFor: 'Organizations standardizing on Microsoft 365, Google Workspace, Azure, or enterprise firewalls.',
+                items: ['Microsoft Azure', 'Microsoft 365', 'Google Workspace', 'VMware', 'Fortinet', 'Sophos', 'Cisco'],
+                to: '/solutions/commercial',
+                cta: 'Explore commercial solutions',
+              },
             ].map((c) => (
-              <Card key={c.title}>
-                <CardContent>
+              <Card key={c.title} className="flex flex-col">
+                <CardContent className="flex flex-1 flex-col">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                      <Icon name={c.icon} className="h-5 w-5" />
-                    </span>
+                    <IconBadge name={c.icon} size="md" tone={c.icon === 'GitMerge' ? 'emerald' : 'blue'} />
                     <div>
-                      <CardTitle>{c.title}</CardTitle>
-                      <p className="text-sm text-slate-500">{c.sub}</p>
+                      <CardTitle className="mb-1">{c.title}</CardTitle>
+                      <p className="text-sm text-slate-600">{c.sub}</p>
                     </div>
                   </div>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {c.items.map((i) => <li key={i} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700">{i}</li>)}
-                  </ul>
-                  <p className="mt-4 text-sm text-slate-500">{c.note}</p>
-                  <Link to={c.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
+                  <dl className="mt-5 divide-y divide-slate-100 border-y border-slate-100 text-sm">
+                    <div className="py-3">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Flexibility &amp; cost</dt>
+                      <dd className="mt-1 text-base leading-[1.6] text-slate-700">{c.flexibility}</dd>
+                    </div>
+                    <div className="py-3">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Licensing &amp; support</dt>
+                      <dd className="mt-1 text-base leading-[1.6] text-slate-700">{c.licensing}</dd>
+                    </div>
+                    <div className="py-3">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Best for</dt>
+                      <dd className="mt-1 text-base leading-[1.6] text-slate-700">{c.bestFor}</dd>
+                    </div>
+                    <div className="py-3">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Tools covered</dt>
+                      <dd className="mt-2 flex flex-wrap gap-2">
+                        {c.items.map((i) => <span key={i} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700">{i}</span>)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <Link to={c.to} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                     {c.cta}
                   </Link>
                 </CardContent>
               </Card>
             ))}
           </div>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-slate-600">
+            JwithKP Technology is an independent IT consultancy and is not an authorized partner of these commercial vendors. All trademarks belong to their respective owners.
+          </p>
         </div>
       </section>
 
@@ -210,24 +297,30 @@ export default function Home() {
           <FaqList items={homeFaq} />
           <p className="mt-6 text-center text-sm text-slate-600">
             Still have questions?{' '}
-            <Link to="/contact" onClick={() => trackCtaClick('faq', "Let's talk IT")} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">
-              Let&apos;s talk IT
-            </Link>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackContactClick('whatsapp', 'faq')}
+              className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+            >
+              Ask us on WhatsApp
+            </a>
           </p>
         </div>
       </section>
 
       <section className="bg-navy">
-        <div className="container flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div>
-            <h2 className="text-xl font-semibold text-white">Need help planning your IT?</h2>
-            <p className="mt-1 text-sm text-slate-300">Book a free 30-minute call or estimate your IT costs.</p>
+        <div className="container flex flex-col items-stretch gap-5 py-10 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-center sm:text-left">
+            <h2 className="text-2xl font-semibold leading-[1.2] text-white sm:text-3xl sm:leading-[1.2]">Need help planning your IT?</h2>
+            <p className="mt-1.5 text-base leading-[1.6] text-slate-300">Book a free 30-minute call or estimate your IT costs.</p>
           </div>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" variant="accent">
-              <Link to="/contact" onClick={() => trackCtaClick('bottom_cta', "Let's Talk IT")}>Let&apos;s talk IT</Link>
+          <div className="grid w-full grid-cols-1 gap-3 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:justify-end">
+            <Button asChild size="lg" variant="accent" className="w-full sm:w-auto">
+              <Link to="/contact?intent=call#enquiry" onClick={() => trackCtaClick('bottom_cta', 'Book a free 30-min call')}>Book a free 30-min call</Link>
             </Button>
-            <Button asChild size="lg" variant="onDark">
+            <Button asChild size="lg" variant="onDark" className="w-full sm:w-auto">
               <Link to="/it-cost-estimator" onClick={() => trackCtaClick('bottom_cta', 'Estimate IT cost')}>Estimate IT cost</Link>
             </Button>
           </div>

@@ -37,7 +37,7 @@ export default function Contact() {
   return (
     <Layout>
       <PageHero eyebrow="Contact JwithKP Technology" title="Let's discuss your requirements:" accent="free 30-minute call" lead="Tell us what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between." crumbs={[{ label: 'Contact' }]} visual={<SupportHero className="w-full" />} />
-      <section className="section" id="enquiry">
+      <section className="section scroll-mt-20" id="enquiry">
         <div className="container grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-5">
             <h2 className="text-2xl">Talk to us</h2>

@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import { lazy, type ReactElement } from 'react'
 import type { PageMeta } from '@/lib/seo'
 import { site } from '@/content/site'
 import { servicePages } from '@/content/servicePages'
@@ -16,7 +16,7 @@ import Guides from '@/pages/Guides'
 import Estimator from '@/pages/Estimator'
 import Roi from '@/pages/Roi'
 import Checklist from '@/pages/Checklist'
-import Admin from '@/pages/Admin'
+const Admin = lazy(() => import('@/pages/Admin'))
 import Assessment from '@/pages/Assessment'
 import { docs, postSlugs } from '@/content/docs'
 import { lastmodByPath, pageMeta } from '@/content/meta'
@@ -68,7 +68,20 @@ const base: RouteDef[] = [
     lastmod: lm('/'),
   },
   {
-    meta: { path: '/about', title: 'About JwithKP Technology | Your Trusted IT Partner', description: 'Learn how JwithKP Technology helps businesses build reliable IT infrastructure, manage cloud environments, strengthen security and build custom software.', breadcrumbs: [{ name: 'About', path: '/about' }] },
+    meta: {
+      path: '/about',
+      title: 'About JwithKP Technology | IT Consulting for Startups',
+      description: 'JwithKP Technology helps startups and growing businesses in India build reliable IT infrastructure, cloud and security. Request an IT Assessment or book a free call.',
+      breadcrumbs: [{ name: 'About', path: '/about' }],
+      jsonLd: [{
+        '@type': 'AboutPage',
+        '@id': `${site.origin}/about#aboutpage`,
+        name: 'About JwithKP Technology',
+        url: `${site.origin}/about`,
+        isPartOf: { '@id': `${site.origin}/#website` },
+        about: { '@id': `${site.origin}/#organization` },
+      }],
+    },
     element: <About />,
     lastmod: lm('/about'),
   },

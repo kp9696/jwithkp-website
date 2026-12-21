@@ -11,10 +11,10 @@
 }
 @layer components {
   .section { @apply py-16 sm:py-20; }
-  .eyebrow { @apply mb-3 inline-block text-sm font-semibold text-brand; }
+  .eyebrow { @apply mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-brand; }
   .eyebrow-dark { @apply text-cyan2; }
-  .h2 { @apply text-3xl sm:text-4xl; }
-  .lead { @apply text-lg leading-relaxed text-slate-600; }
+  .h2 { @apply text-3xl font-semibold leading-[1.2] md:text-4xl md:leading-[1.2]; }
+  .lead { @apply text-base leading-[1.6] text-slate-600 sm:text-lg sm:leading-[1.6]; }
 }
 
 /* Keep the homepage denser than inner conversion pages. */
@@ -71,4 +71,39 @@
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
   }
+}
+
+@keyframes worked-marquee-ltr {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.worked-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: worked-marquee-ltr 28s linear infinite;
+  will-change: transform;
+}
+
+.worked-marquee:hover .worked-marquee-track,
+.worked-marquee:focus-within .worked-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worked-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@keyframes tech-layer-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.tech-layer-in {
+  animation: tech-layer-in 0.45s ease-out both;
 }

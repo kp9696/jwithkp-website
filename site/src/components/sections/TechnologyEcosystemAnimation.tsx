@@ -35,8 +35,8 @@ export function TechnologyEcosystemAnimation() {
             to { transform: rotate(360deg); }
           }
           @keyframes ${id}-nodePulse {
-            0%, 100% { opacity: 0.55; r: 3.5; }
-            50% { opacity: 1; r: 6; }
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.65); }
           }
           @keyframes ${id}-codeLine {
             0%, 100% { opacity: 0.45; }
@@ -57,9 +57,13 @@ export function TechnologyEcosystemAnimation() {
             animation: ${id}-radarSpin 7s linear infinite;
           }
           .${id}-cloud-node {
+            transform-box: fill-box;
+            transform-origin: center;
             animation: ${id}-nodePulse 2.8s ease-in-out infinite;
           }
           .${id}-cloud-node-delay {
+            transform-box: fill-box;
+            transform-origin: center;
             animation: ${id}-nodePulse 2.8s ease-in-out infinite 1.2s;
           }
           .${id}-code-active {

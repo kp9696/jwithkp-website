@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { Icon } from '@/components/Icon'
+import { IconBadge } from '@/components/Icon'
 import { CtaBanner, PageHero, SectionHead } from '@/components/sections/common'
 import { homeServices } from '@/content/home'
 
@@ -42,7 +42,7 @@ export default function Services() {
             {extras.map((s) => (
               <Card key={s.title}>
                 <CardContent className="flex h-full flex-col">
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand"><Icon name={s.icon} className="h-6 w-6" /></span>
+                  <IconBadge name={s.icon} size="lg" className="mb-4" />
                   <CardTitle>{s.title}</CardTitle>
                   <p className="mt-2 flex-1 text-slate-600">{s.text}</p>
                   <Link to={s.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">

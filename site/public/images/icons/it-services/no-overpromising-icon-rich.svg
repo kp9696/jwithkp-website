@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">No overpromising</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#2A52C9"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#FF7A2F"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE3AE"/><stop offset="1" stop-color="#1FAE7C"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFB02E"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4EAF7"/><stop offset="1" stop-color="#9AA6C4"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="262" r="214" fill="#EAF2FF"/>
+  <ellipse cx="256" cy="476" rx="180" ry="12" fill="#CFDDF5"/>
+  <g stroke="#1F2240" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M118 262 a138 138 0 0 1 276 0" fill="none" stroke="url(#blue)" stroke-width="30"/>
+    <path d="M118 262 a138 138 0 0 1 276 0" fill="none"/>
+    <rect x="84" y="226" width="62" height="112" rx="26" fill="url(#blue)"/>
+    <rect x="366" y="226" width="62" height="112" rx="26" fill="url(#blue)"/>
+    <path d="M397 330 q0 76 -96 80" fill="none"/>
+    <rect x="262" y="396" width="64" height="32" rx="16" fill="url(#orange)"/>
+    <rect x="164" y="200" width="184" height="150" rx="26" fill="#FFFFFF"/>
+    <path d="M256 220 l66 24 v44 c0 32 -26 48 -66 64 c-40 -16 -66 -32 -66 -64 v-44 z" fill="url(#green)"/>
+    <path d="M226 290 l22 22 42 -50" stroke="#FFFFFF" stroke-width="13" fill="none"/>
+    <circle cx="400" cy="126" r="58" fill="url(#gold)"/>
+    <circle cx="400" cy="126" r="40" fill="#FFFFFF" stroke-width="6"/>
+    <path d="M400 98 v28 l20 12" fill="none" stroke-width="9"/>
+    <rect x="364" y="170" width="72" height="34" rx="17" fill="url(#orange)"/>
+    <text x="400" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" stroke="none">24h</text>
+  </g>
+  <g fill="#FFFFFF" stroke="#1F2240" stroke-width="5" stroke-linejoin="round">
+    <path d="M440 110 l7 17 l17 7 l-17 7 l-7 17 l-7 -17 l-17 -7 l17 -7 z"/>
+    <path d="M58 150 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+  </g>
+</svg>

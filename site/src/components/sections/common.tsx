@@ -12,7 +12,7 @@ export function SectionHead({ eyebrow, title, accent, children, center = true, d
       <h2 className={`h2 ${dark ? 'text-white' : ''}`}>
         {title} {accent}
       </h2>
-      {children && <p className={`lead mt-4 ${dark ? '!text-slate-300' : ''}`}>{children}</p>}
+      {children && <p className={`lead mt-4 ${center ? 'mx-auto max-w-2xl' : 'max-w-2xl'} ${dark ? '!text-slate-300' : ''}`}>{children}</p>}
     </div>
   )
 }
@@ -49,7 +49,7 @@ export function PageHero({ eyebrow, title, accent, lead, crumbs, children, visua
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
-      {visual && <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8" aria-hidden="true">{visual}</div>}
+      {visual && <div className="flex items-center justify-center rounded-2xl bg-white p-6 shadow-sm sm:p-8" aria-hidden="true">{visual}</div>}
       </div>
     </section>
   )
@@ -57,7 +57,7 @@ export function PageHero({ eyebrow, title, accent, lead, crumbs, children, visua
 
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Accordion type="single" collapsible className="mx-auto max-w-3xl space-y-3">
+    <Accordion type="single" collapsible className="mx-auto max-w-3xl space-y-2.5">
       {items.map((f, i) => (
         <AccordionItem key={f.q} value={`q${i}`}>
           <AccordionTrigger>{f.q}</AccordionTrigger>

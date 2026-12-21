@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Enterprise audit center</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#2A52C9"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE3AE"/><stop offset="1" stop-color="#1FAE7C"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFB02E"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A8A"/><stop offset="1" stop-color="#E5484D"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3FF"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="262" r="214" fill="#EAF2FF"/>
+  <ellipse cx="256" cy="476" rx="180" ry="12" fill="#CFDDF5"/>
+  <g stroke="#1F2240" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="86" y="58" width="262" height="360" rx="20" fill="url(#paper)"/>
+    <path d="M86 78 Q86 58 106 58 H328 Q348 58 348 78 V104 H86 Z" fill="url(#blue)"/>
+    <rect x="114" y="126" width="34" height="34" rx="9" fill="url(#green)" stroke-width="7"/>
+    <path d="M122 143 L129 150 L141 136" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <rect x="114" y="182" width="34" height="34" rx="9" fill="url(#green)" stroke-width="7"/>
+    <path d="M122 199 L129 206 L141 192" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <rect x="114" y="238" width="34" height="34" rx="9" fill="url(#red)" stroke-width="7"/>
+    <path d="M124 248 L138 262 M138 248 L124 262" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <g fill="none" stroke="#BFC9E0" stroke-width="7">
+      <path d="M172 136 H318"/><path d="M172 154 H272"/><path d="M172 192 H318"/><path d="M172 210 H280"/><path d="M172 248 H318"/><path d="M172 266 H260"/>
+    </g>
+    <path d="M402 392 L452 442" fill="none" stroke="#1F2240" stroke-width="42"/>
+    <path d="M402 392 L452 442" fill="none" stroke="#FFB02E" stroke-width="24"/>
+    <circle cx="340" cy="330" r="82" fill="#CFE4FF" fill-opacity=".92"/>
+    <path d="M340 282 L378 296 V330 Q378 356 340 374 Q302 356 302 330 V296 Z" fill="url(#green)" stroke-width="7"/>
+    <path d="M322 326 L336 340 L360 312" fill="none" stroke="#FFFFFF" stroke-width="9"/>
+    <path d="M286 300 A58 58 0 0 1 320 270" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".8"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#1F2240" stroke-width="5" stroke-linejoin="round">
+    <path d="M444 110 l7 17 l17 7 l-17 7 l-7 17 l-7 -17 l-17 -7 l17 -7 z"/>
+    <path d="M58 300 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+  </g>
+</svg>

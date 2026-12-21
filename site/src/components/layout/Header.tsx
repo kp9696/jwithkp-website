@@ -95,7 +95,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to={ctaLink}>
-              Let's talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Book a free call <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
           <button

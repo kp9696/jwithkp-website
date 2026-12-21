@@ -11,6 +11,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     target: 'es2022',
     ...(isSsrBuild
       ? {}
-      : { rollupOptions: { output: { manualChunks: { motion: ['motion/react'] } } } }),
+      : { rollupOptions: { output: { manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom'] } } } }),
   },
 }))

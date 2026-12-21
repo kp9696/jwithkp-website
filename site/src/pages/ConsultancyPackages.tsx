@@ -3,8 +3,9 @@ import { ArrowRight, Check, Minus } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { Icon } from '@/components/Icon'
+import { IconBadge } from '@/components/Icon'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
+import { LaunchHero } from '@/components/illustrations/HeroLibrary2'
 import { consultancyPackages, packageComparison, packageFaq, packageProcess } from '@/content/packages'
 
 export default function ConsultancyPackages() {
@@ -16,6 +17,7 @@ export default function ConsultancyPackages() {
         accent="Your Business"
         lead="Clear, structured consultancy packages for assessments, day-one startup IT setup and ongoing managed IT administration — with written scope, transparent exclusions and no proprietary-platform lock-in (the Managed IT Retainer has an agreed initial term defined in your written proposal)."
         crumbs={[{ label: 'Services', to: '/services' }, { label: 'IT Consultancy Packages' }]}
+        visual={<LaunchHero className="w-full" />}
       >
         <Button asChild size="lg">
           <Link to="/contact?service=it-infrastructure-assessment#enquiry">
@@ -33,15 +35,13 @@ export default function ConsultancyPackages() {
           <SectionHead eyebrow="Packages" title="Three structured ways" accent="to engage">
             Choose a one-time assessment, a day-one startup setup or ongoing business-hours IT management.
           </SectionHead>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {consultancyPackages.map((pkg) => (
               <Card key={pkg.id} className="flex flex-col">
                 <CardContent className="flex h-full flex-col">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                      <Icon name={pkg.icon} className="h-5 w-5" />
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-700">{pkg.type}</span>
+                    <IconBadge name={pkg.icon} size="md" />
+                    <span className="whitespace-nowrap rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-700">{pkg.type}</span>
                   </div>
                   <CardTitle>{pkg.name}</CardTitle>
                   <p className="mt-2 flex-1 text-sm text-slate-600">{pkg.headline}</p>
