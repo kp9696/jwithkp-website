@@ -100,17 +100,17 @@ export function Analytics() {
     <div
       ref={dialogRef}
       role="region"
-      aria-label="Cookie consent"
+      aria-label="Cookie consent choices"
       tabIndex={-1}
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-200 bg-white p-4 shadow-[0_-8px_30px_rgba(11,20,40,0.12)] backdrop-blur outline-none"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-surface p-4 shadow-bar backdrop-blur outline-none"
     >
       <div className="container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-700">
-          We use analytics cookies to understand how visitors use our site and improve your experience. See our <Link to="/privacy-policy" className="font-semibold text-brand underline">Privacy Policy</Link> for details.
+          We use analytics cookies to understand how visitors use our site and improve your experience. See our <Link to="/privacy-policy" className="font-semibold text-brand underline">privacy policy</Link> for details.
         </p>
         <div className="flex shrink-0 gap-2">
-          <Button size="sm" onClick={() => choose(true)}>Accept All</Button>
-          <Button size="sm" variant="secondary" onClick={() => choose(false)}>Necessary Only</Button>
+          <Button size="sm" onClick={() => choose(true)}>Accept all</Button>
+          <Button size="sm" variant="secondary" onClick={() => choose(false)}>Necessary only</Button>
         </div>
       </div>
     </div>

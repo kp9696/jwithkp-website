@@ -32,44 +32,44 @@ export const servicePages: ServicePageData[] = [
     "deliverySteps": [
           {
                 "title": "Discovery & assessment",
-                "description": "Review existing servers, virtualization, storage, backup status and workloads."
+                "description": "We review your servers, virtualization, storage, backups and workloads."
           },
           {
                 "title": "Architecture & written scope",
-                "description": "Define server sizing, redundancy, migration sequence and fixed scope in writing."
+                "description": "We agree server sizing, redundancy, migration order and fixed scope in writing."
           },
           {
                 "title": "Implementation & validation",
-                "description": "Deploy or migrate in planned windows with restore testing and rollback readiness."
+                "description": "We deploy or migrate in planned windows, with restore testing and rollback readiness."
           },
           {
                 "title": "Handover & support",
-                "description": "Hand over runbooks, network/VM maps and admin credentials, with optional ongoing support."
+                "description": "We hand over runbooks, network/VM maps and admin credentials, with optional ongoing support."
           }
     ],
     "path": "/services/it-infrastructure",
     "key": "it-infrastructure",
-    "crumb": "IT Infrastructure",
+    "crumb": "IT infrastructure",
     "icon": "Server",
-    "title": "IT Infrastructure, Cloud & Server Management",
-    "description": "Server setup, virtualization, cloud, Microsoft 365, backup and monitoring for startups and growing businesses in India. Book a free call.",
+    "title": "IT Infrastructure and Cloud Services | JwithKP",
+    "description": "We set up, migrate and document virtualization, cloud, Microsoft 365, backup and monitoring for startups and growing businesses in India. Book a free call.",
     "badge": "IT Infrastructure & Cloud",
     "h1": [
       "IT infrastructure",
       "built to last"
     ],
-    "lede": "Servers that are hard to manage, rising VMware costs or an unclear migration path hold your team back. We set up, migrate and document Proxmox/VMware virtualization, cloud, Microsoft 365, backup and monitoring for predictable costs and reliable operation.",
+    "lede": "Hard-to-manage servers, rising VMware costs or an unclear migration path hold your team back. We set up, migrate and document Proxmox or VMware virtualization (several servers on one machine), cloud, Microsoft 365, backup and monitoring.",
     "h2": [
       "Infrastructure that",
-      "runs without drama"
+      "runs reliably"
     ],
-    "sub": "From a first server setup to moving off VMware, we plan it, build it in stages and hand it over with documentation aligned to the agreed scope.",
+    "sub": "From a first server to a move off VMware, we plan the work, build it in stages and hand it over with documentation that matches the written scope.",
     "cards": [
       {
         "icon": "Server",
         "svg": "/images/icons/platform-and-it/settings-admin-icon-rich.svg",
         "title": "Servers & infrastructure",
-        "text": "Windows Server and Linux setup with hardening, patching, AD/DNS/DHCP clean-up and a clean cutover plan."
+        "text": "Windows Server and Linux setup, hardening, patching, Active Directory, DNS and DHCP clean-up, cutover plan."
       },
       {
         "icon": "Layers",
@@ -80,13 +80,13 @@ export const servicePages: ServicePageData[] = [
         "icon": "Cloud",
         "svg": "/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg",
         "title": "Cloud solutions",
-        "text": "Microsoft Azure and AWS deployment focused on matching resource sizes to actual use, access controls and monthly cloud spend control."
+        "text": "Microsoft Azure and AWS deployment, with resources sized to actual use, access controls and monthly spend control."
       },
       {
         "icon": "HardDrive",
         "svg": "/images/icons/platform-and-it/enterprise-audit-center-icon-rich.svg",
         "title": "Backup & disaster recovery",
-        "text": "3-2-1 backup architecture with Proxmox Backup Server or Veeam, defined RPO/RTO targets and scheduled restore testing."
+        "text": "3-2-1 backups with Proxmox Backup Server or Veeam, recovery-time and data-loss targets and scheduled restore tests."
       },
       {
         "icon": "Mail",
@@ -103,7 +103,7 @@ export const servicePages: ServicePageData[] = [
         "icon": "FileText",
         "svg": "/images/icons/people-and-admin/document-library-icon-rich.svg",
         "title": "Documentation & handover",
-        "text": "Runbooks, network/VM diagrams and admin credentials handed over in full so your team has what it needs to run things without us."
+        "text": "We hand over runbooks (step-by-step guides), network and VM diagrams, and admin credentials, so your team can run things without us."
       }
     ],
     "open": [
@@ -138,11 +138,11 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Which Microsoft 365 plan should we choose?",
-        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps — enough for teams that work in the browser. Business Standard (₹860/user/month) adds desktop Word, Excel and Outlook, which most office-based staff need. Business Premium (₹1,830/user/month) includes Defender for Business endpoint security and Entra ID P1 for Conditional Access. We recommend based on your roles, not a default plan for everyone. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
+        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps, enough for teams that work in the browser. Business Standard (₹860/user/month) adds desktop Word, Excel and Outlook. Business Premium (₹1,830/user/month) adds Defender for Business endpoint security and Entra ID P1 for Conditional Access. We recommend by role, not one plan for everyone. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plans."
       },
       {
         "q": "Can you migrate our email from Gmail to Microsoft 365?",
-        "a": "Yes. We set up the tenant and accounts first, run email migration in the background, then switch the MX record once everyone is ready. A clean migration for a 10–20 person team usually takes one to two days, depending on mailbox sizes and how much history is moved."
+        "a": "Yes. We set up the tenant and accounts first, run email migration in the background, then switch your mail routing (the MX record) once everyone is ready. A clean migration for a 10–20 person team usually takes one to two days, depending on mailbox sizes and how much history is moved."
       }
     ],
     "related": [
@@ -167,7 +167,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/blog-proxmox-vmware-alternative"
       },
       {
-        "label": "IT ROI Calculator",
+        "label": "IT ROI calculator",
         "to": "/roi-calculator"
       }
     ],
@@ -196,31 +196,31 @@ export const servicePages: ServicePageData[] = [
     ],
     "path": "/services/network-design",
     "key": "network-design",
-    "crumb": "Network Design",
+    "crumb": "Network design",
     "icon": "Network",
-    "title": "Network Design, Firewall & Security",
-    "description": "LAN, WAN, Wi-Fi, firewall, VPN, VLAN and WAN failover for offices and multi-site businesses. Planned, staged and documented. Book a free call.",
+    "title": "Network Design and Firewall Services | JwithKP",
+    "description": "We design and install wired and wireless networks, firewalls, VPNs and dual-ISP failover for offices and branches, planned and documented. Book a free call.",
     "badge": "Network Design & Security",
     "h1": [
       "Networks and firewalls",
       "planned and secured"
     ],
-    "lede": "Dropped connections, unclear firewall rules and unsafe guest Wi-Fi disrupt growing offices. We design and install segmented wired and wireless networks, firewalls, VPNs and dual-ISP WAN failover across offices and branches.",
+    "lede": "Dropped connections, unclear firewall rules and unsafe guest Wi-Fi disrupt growing offices. We design and install wired and wireless networks split into safe zones, plus firewalls, VPNs and dual-ISP failover for offices and branches.",
     "h2": [
       "Secure networks for",
       "offices and branches"
     ],
-    "sub": "Design first, then installation, so the network fits the business and not the other way round.",
+    "sub": "We design first and install second, so the network fits your business, not the other way round.",
     "cards": [
       {
         "icon": "Network",
         "title": "Network architecture",
-        "text": "Network topology diagram, IP/subnet plan and structured cabling layout for offices and multi-site links."
+        "text": "Network diagram, IP and subnet plan and structured cabling layout for offices and multi-site links."
       },
       {
         "icon": "Shield",
         "title": "Firewall installation & management",
-        "text": "Rule audit, NAT and VPN policies, firewall hardening and firmware updates using pfSense, OPNsense, Fortinet or Sophos."
+        "text": "Rule audit, address-translation (NAT) and VPN policies, hardening and firmware updates on pfSense, OPNsense, Fortinet or Sophos."
       },
       {
         "icon": "GitFork",
@@ -272,6 +272,10 @@ export const servicePages: ServicePageData[] = [
       {
         "q": "Will the cutover disrupt work?",
         "a": "We plan cutovers to avoid business-hours downtime and agree a rollback plan before any production change."
+      },
+      {
+        "q": "Who supports the network after handover?",
+        "a": "We hand over network diagrams and rule documentation. Business-hours support is available, with a first response within 24 business hours."
       }
     ],
     "related": [
@@ -292,7 +296,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/blog-ntopng-network-monitoring"
       },
       {
-        "label": "Request an IT Assessment",
+        "label": "Request an IT assessment",
         "to": "/it-assessment"
       }
     ],
@@ -323,14 +327,14 @@ export const servicePages: ServicePageData[] = [
     "key": "cybersecurity",
     "crumb": "Cybersecurity",
     "icon": "ShieldCheck",
-    "title": "Cybersecurity & Security Monitoring Services",
-    "description": "Wazuh SIEM, endpoint security, file integrity monitoring, vulnerability hardening and access control for growing businesses in India. Start with a free call.",
+    "title": "Cybersecurity and Security Monitoring | JwithKP",
+    "description": "Endpoint security, Wazuh SIEM, file integrity monitoring, hardening and access control, with clear alert and response boundaries. Book a free call.",
     "badge": "Cybersecurity",
     "h1": [
       "Security planned in,",
       "not bolted on"
     ],
-    "lede": "Most small teams have no security team and need practical controls first. We set up endpoint security, Wazuh SIEM, file integrity monitoring, vulnerability hardening and access control, with clear alert and response boundaries.",
+    "lede": "Most small teams have no security staff and need practical controls first. We set up endpoint security, Wazuh SIEM (log collection and alerting), file integrity monitoring, vulnerability hardening and access control, with clear alert and response boundaries.",
     "h2": [
       "Practical security for",
       "growing businesses"
@@ -340,27 +344,27 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Laptop",
         "title": "Endpoint security",
-        "text": "Microsoft Defender baseline, AV/EDR policy and device hardening; unmanaged personal or BYOD devices are scoped separately."
+        "text": "Microsoft Defender baseline, antivirus and endpoint detection (EDR) policy, device hardening. Unmanaged personal devices are scoped separately."
       },
       {
         "icon": "Eye",
         "title": "Wazuh SIEM deployment",
-        "text": "Agent deployment, log ingestion, alert tuning and dashboard handover. Support is during business hours; we do not run a 24x7 security operations center."
+        "text": "Agent deployment, log ingestion, alert tuning and dashboard handover. Support is during business hours; we do not run a security operations center."
       },
       {
         "icon": "FileCheck",
         "title": "File integrity monitoring",
-        "text": "Detect unauthorized changes to critical system configs, web/app directories and logs before they escalate."
+        "text": "Spot unauthorized changes to system settings, web and app folders and logs before they escalate."
       },
       {
         "icon": "KeyRound",
         "title": "Access control & identity",
-        "text": "MFA, RBAC with minimum necessary privileges and clean-up of admin accounts across SSH/RDP and cloud IAM."
+        "text": "Multi-factor sign-in (MFA), minimum-privilege role-based access and admin account clean-up across SSH, RDP and cloud accounts (IAM)."
       },
       {
         "icon": "ShieldAlert",
         "title": "Vulnerability assessment & hardening",
-        "text": "CIS-aligned configuration hardening and patch prioritization (internal hardening, distinct from third-party pen-testing)."
+        "text": "CIS-aligned hardening and patch priorities. This is internal hardening, not third-party pen-testing."
       },
       {
         "icon": "Search",
@@ -391,7 +395,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "What is file integrity monitoring and do we need it?",
-        "a": "FIM watches critical system files and configurations for unauthorized changes — a sign of intrusion, misconfiguration or insider activity. For teams running servers, it is a high-value, low-cost control. Wazuh includes FIM as part of its agent."
+        "a": "File integrity monitoring (FIM) watches critical system files and settings for unauthorized changes, which can signal intrusion, misconfiguration or insider activity. It is a high-value, low-cost control for teams running servers, and Wazuh includes it."
       },
       {
         "q": "Is Wazuh enough for a small business?",
@@ -400,6 +404,10 @@ export const servicePages: ServicePageData[] = [
       {
         "q": "Do you hold security certifications?",
         "a": "We do not claim certifications we do not hold. Our security practices are described on our Security Practices page."
+      },
+      {
+        "q": "Do you run a security operations center?",
+        "a": "No. We do not run a security operations center (SOC). Support is during business hours, with a first response within 24 business hours."
       }
     ],
     "related": [
@@ -432,7 +440,7 @@ export const servicePages: ServicePageData[] = [
     "deliverySteps": [
       {
         "title": "Discover & map",
-        "description": "Understand your current bottleneck, users, data sources, and edge cases before writing code."
+        "description": "We learn your bottleneck, users, data sources and unusual cases before writing code."
       },
       {
         "title": "Scope & architecture",
@@ -440,7 +448,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "title": "Build, test & cutover",
-        "description": "Develop in stages, run UAT with your team, verify data migration, and go live cleanly."
+        "description": "Build in stages, test with your users, check migrated data and go live cleanly."
       },
       {
         "title": "Hand over & support",
@@ -449,10 +457,10 @@ export const servicePages: ServicePageData[] = [
     ],
     "path": "/services/software-development",
     "key": "software-development",
-    "crumb": "Software Development",
+    "crumb": "Software development",
     "icon": "GitBranch",
-    "title": "Custom Software & Web App Development",
-    "description": "Custom web applications, ERP, CRM, HRMS and SaaS platforms built around your workflow, from a written scope to handover. Book a free call.",
+    "title": "Custom Software and Web App Development | JwithKP",
+    "description": "We build web applications, internal systems and integrations from a written scope, and hand over the source and documentation. Book a free call.",
     "badge": "Software Development",
     "h1": [
       "Custom Software Built Around Real Workflows —",
@@ -483,7 +491,7 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Layers",
         "title": "SaaS platforms",
-        "text": "Multi-tenant products built with tenant isolation, authentication and permissions, core modules, and deployment notes."
+        "text": "Multi-tenant products (one platform, many customers) with isolation, authentication, permissions, core modules and deployment notes."
       },
       {
         "icon": "Plug",
@@ -522,6 +530,14 @@ export const servicePages: ServicePageData[] = [
       {
         "q": "Do you also offer a ready-made HRMS?",
         "a": "Yes. JwithKP HRMS is our own payroll and attendance product, available at hrms.jwithkp.com."
+      },
+      {
+        "q": "What technologies do you use?",
+        "a": "We build with open-source tools such as Python, FastAPI, Node.js, PostgreSQL and React, and can work with Odoo or ERPNext. For hosting we use Microsoft Azure, AWS or Cloudflare."
+      },
+      {
+        "q": "Do you support the software after launch?",
+        "a": "Yes. Maintenance and support covers bug fixes, dependency and security updates and performance tuning."
       }
     ],
     "related": [
@@ -563,10 +579,10 @@ export const servicePages: ServicePageData[] = [
     "slug": "website-development",
     "path": "/services/website-development",
     "key": "website-development",
-    "crumb": "Website Development",
+    "crumb": "Website development",
     "icon": "ShoppingCart",
-    "title": "Business Website & E-commerce Development",
-    "description": "Corporate websites, e-commerce stores and business portals that load fast and are built to be found. Book a free call with JwithKP Technology.",
+    "title": "Business Website and E-commerce Development | JwithKP",
+    "description": "Corporate websites, online stores and business portals built to load quickly, work on every device and be found in search. Book a free call.",
     "badge": "Website Development",
     "h1": [
       "Websites that",
@@ -634,6 +650,10 @@ export const servicePages: ServicePageData[] = [
         "a": "We can help on a small support plan, or you can take it over with written documentation."
       },
       {
+        "q": "What do you build websites with?",
+        "a": "We use open-source tools such as WordPress, React and Node.js, and platforms such as Shopify and Cloudflare where they fit."
+      },
+      {
         "q": "Who owns the website?",
         "a": "You do. At handover you receive the source files, admin access and documentation, and ownership terms are agreed in writing before work starts."
       }
@@ -664,7 +684,7 @@ export const servicePages: ServicePageData[] = [
           },
           {
                 "title": "Architecture & written scope",
-                "description": "Define covered systems, monitoring scope and support terms for Monday to Saturday, 10 AM to 7 PM."
+                "description": "Define covered systems, monitoring scope and support terms for Monday to Saturday, 10 AM to 7 PM IST."
           },
           {
                 "title": "Implementation & validation",
@@ -677,26 +697,26 @@ export const servicePages: ServicePageData[] = [
     ],
     "path": "/services/managed-it",
     "key": "managed-it",
-    "crumb": "Managed IT Services",
+    "crumb": "Managed IT services",
     "icon": "Headset",
-    "title": "Managed IT Services, Monitoring & Consulting",
-    "description": "IT assessment, remote support, Zabbix monitoring, annual maintenance contract (AMC) and consulting for growing teams. First response within 24 business hours.",
+    "title": "Managed IT Services and Monitoring | JwithKP",
+    "description": "IT assessment, remote support, Zabbix monitoring, AMC support and consulting, with business-hours support. First response within 24 business hours.",
     "badge": "Managed IT Services",
     "h1": [
       "Ongoing IT support,",
       "without a full-time team"
     ],
-    "lede": "You need dependable IT help without hiring a full-time team. We handle IT assessment, remote support, Zabbix monitoring, annual maintenance contract (AMC) support and IT consulting, and your systems are monitored during business hours.",
+    "lede": "You need dependable IT help without hiring a full-time team. We handle IT assessment, remote support, Zabbix monitoring, annual maintenance contract (AMC) support and IT consulting, and we monitor your systems during business hours.",
     "h2": [
       "Support that keeps",
       "your business moving"
     ],
-    "sub": "Support terms are agreed in writing: what is covered, how to reach us and how quickly we respond.",
+    "sub": "Support runs Monday to Saturday, 10 AM to 7 PM IST. Coverage and response times are agreed in writing.",
     "cards": [
       {
         "icon": "Search",
         "title": "IT infrastructure assessment",
-        "text": "An audit of your current IT environment: what is working, what is a risk, what is undocumented and what to prioritize. The starting point for any engagement."
+        "text": "We audit your IT: what works, what is a risk, what is undocumented and what to fix first. It is the starting point for any engagement."
       },
       {
         "icon": "Headset",
@@ -711,7 +731,7 @@ export const servicePages: ServicePageData[] = [
       {
         "icon": "Activity",
         "title": "Monitoring & alerting",
-        "text": "Zabbix server and network monitoring, ntopng traffic analysis, uptime monitoring and operational alerts to help find issues before they cause outages."
+        "text": "Zabbix server and network monitoring, ntopng traffic analysis, uptime checks and alerts, reviewed during business hours, to catch issues before they cause outages."
       },
       {
         "icon": "RefreshCw",
@@ -743,7 +763,7 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "How fast do you respond?",
-        "a": "Support runs Monday to Saturday, 10 AM to 7 PM. Support terms include a first response within 24 business hours. Escalation paths and response targets are set out in your support agreement."
+        "a": "Support and monitoring run Monday to Saturday, 10 AM to 7 PM IST. First response is within 24 business hours. Escalation paths and response targets go in your support agreement."
       },
       {
         "q": "What does an IT infrastructure assessment cover?",
@@ -752,6 +772,10 @@ export const servicePages: ServicePageData[] = [
       {
         "q": "Can you act as our part-time IT head?",
         "a": "Yes. Our retainer covers ongoing help, planning, vendor evaluation and security reviews without the cost of hiring a full-time IT team."
+      },
+      {
+        "q": "Do you monitor outside business hours?",
+        "a": "No. Monitoring and support happen during business hours only, Monday to Saturday, 10 AM to 7 PM IST. We do not respond to alerts outside those hours."
       },
       {
         "q": "What is covered under AMC?",
@@ -776,15 +800,15 @@ export const servicePages: ServicePageData[] = [
         "to": "/services"
       },
       {
-        "label": "Startup IT Checklist",
+        "label": "Startup IT checklist",
         "to": "/startup-it-checklist"
       },
       {
-        "label": "IT Cost Estimator",
+        "label": "IT cost estimator",
         "to": "/it-cost-estimator"
       }
     ],
-    "cta": "Want someone reliable to look after your IT, with monitoring during business hours?"
+    "cta": "Want a reliable partner to look after your IT, with monitoring during business hours?"
   },
   {
     "kind": "solutions",
@@ -793,20 +817,20 @@ export const servicePages: ServicePageData[] = [
     "key": "open-source",
     "crumb": "Open-source solutions",
     "icon": "GitMerge",
-    "title": "Open-source IT solutions for business | JwithKP",
-    "description": "Proxmox VE, pfSense, Zabbix, Wazuh, Nextcloud and GLPI: flexible, cost-effective open-source IT solutions, implemented and supported by JwithKP Technology.",
+    "title": "Open-Source IT Solutions for Business | JwithKP",
+    "description": "We set up and support open-source tools for virtualization, firewalls, monitoring, security and collaboration, so you avoid per-seat licensing where it fits.",
     "badge": "Open-source solutions",
     "h1": [
       "Open source that is",
       "flexible and cost-effective"
     ],
-    "lede": "We deploy and support open-source platforms for virtualization, firewalls, monitoring, security and collaboration, so you avoid per-seat licensing where it makes sense.",
+    "lede": "We set up and support open-source tools for virtualization, firewalls, monitoring, security and collaboration. You avoid per-seat licensing where it makes sense.",
     "h2": [
       "The open-source stack",
       "we implement"
     ],
     "sub": "Licensing costs are lower or nil, but you still need setup, updates and support. We provide that.",
-    "howWeWork": "We agree the scope in writing before work starts: what we will set up, what you will provide, and what handover includes. We document the configuration, hand over admin access and runbooks, and provide business-hours support with a first response within 24 business hours. There are no per-seat license fees for the open-source software itself; optional vendor support or managed maintenance is your choice.",
+    "howWeWork": "We agree the scope in writing before work starts: what we will set up, what you provide and what handover includes. We document the configuration and hand over admin access and runbooks (step-by-step guides). We provide business-hours support, with a first response within 24 business hours. The software has no per-seat license fee; vendor support or managed maintenance is optional.",
     "cards": [
       {
         "icon": "Layers",
@@ -844,7 +868,7 @@ export const servicePages: ServicePageData[] = [
     "faq": [
       {
         "q": "Is open source really free?",
-        "a": "The software license is free or low cost, but setup, hardening, updates and support take time and skill. We help you weigh the total cost, not just the license."
+        "a": "The license is free or low cost, but setup, hardening, updates and support take time and skill. We help you weigh the total cost, not just the license."
       },
       {
         "q": "Will we be locked into you?",
@@ -860,7 +884,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Do we have to pay per user?",
-        "a": "No. The open-source software itself has no per-seat license fee. You pay for our time to design, set up and support it, plus the servers or hosting it runs on."
+        "a": "No. The open-source software has no per-seat license fee. You pay for our time to design, set up and support it, plus the servers or hosting it runs on."
       }
     ],
     "related": [
@@ -877,7 +901,7 @@ export const servicePages: ServicePageData[] = [
         "to": "/services/it-infrastructure"
       }
     ],
-    "cta": "Not sure whether open source fits? We will give you an honest recommendation."
+    "cta": "Not sure if open source or commercial fits? We will give an honest recommendation."
   },
   {
     "kind": "solutions",
@@ -885,22 +909,22 @@ export const servicePages: ServicePageData[] = [
     "parent": { "label": "Solutions" },
     "path": "/solutions/commercial",
     "key": "commercial",
-    "crumb": "Commercial Solutions",
+    "crumb": "Commercial solutions",
     "icon": "Building2",
-    "title": "Commercial Technology Implementation & Support | JwithKP",
-    "description": "Deployment, migration and support for Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco. JwithKP is an independent IT consultancy.",
+    "title": "Commercial IT Solutions and Support | JwithKP",
+    "description": "We deploy, configure, migrate and support Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco, based on the scope you agree. Book a free call.",
     "badge": "Commercial Technology",
     "h1": [
       "Commercial Technology",
       "Implementation & Support"
     ],
-    "lede": "JwithKP is an independent IT consultancy. We deploy, configure, migrate and support Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco, based on the scope agreed with you.",
+    "lede": "JwithKP is an independent IT consultancy. We deploy, configure, migrate and support Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco, based on the scope you agree.",
     "h2": [
       "What we do",
       "for commercial platforms"
     ],
-    "sub": "Work starts with a written scope. We are not an authorized partner or reseller of these vendors; all trademarks belong to their respective owners.",
-    "howWeWork": "We agree the scope in writing before work starts: what will be configured or migrated, what stays as it is, and what handover includes. We document the setup, hand over admin access, and provide business-hours support with a first response within 24 business hours.",
+    "sub": "You buy licenses from the vendor or an authorized reseller; we do not resell them. We are an independent consultancy, not an authorized partner or reseller of these vendors.",
+    "howWeWork": "We agree the scope in writing before work starts: what we will configure or migrate, what stays as it is, and what handover includes. We document the setup and hand over admin access. We provide business-hours support, with a first response within 24 business hours.",
     "cards": [
       {
         "icon": "Mail",
@@ -937,28 +961,24 @@ export const servicePages: ServicePageData[] = [
     "comm": null,
     "faq": [
       {
-        "q": "Why choose a commercial platform?",
-        "a": "Some organizations need a vendor support contract, purpose-built hardware or specific compliance features. The license cost needs to fit your budget, and we help you assess that."
+        "q": "When is commercial a fit?",
+        "a": "When you need a vendor support contract, purpose-built hardware or specific compliance features, and the license cost fits your budget. We help you assess that."
       },
       {
         "q": "Which Microsoft 365 plan is right for an Indian business?",
-        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps. Business Standard (₹860/user/month) adds desktop Office apps. Business Premium (₹1,830/user/month) includes Defender for Business endpoint security and Entra ID P1 for Conditional Access. We help you match the plan to each role rather than putting everyone on the same tier. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
+        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps. Business Standard (₹860/user/month) adds desktop Office apps. Business Premium (₹1,830/user/month) includes Defender for Business endpoint security and Entra ID P1 for Conditional Access (sign-in rules). We help you match the plan to each role rather than putting everyone on the same tier. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
       },
       {
         "q": "Can you help us reduce licensing costs?",
-        "a": "Yes. We review what you pay for and what you use, and suggest matching resources to actual use or alternatives where they make sense."
-      },
-      {
-        "q": "Do you resell licenses?",
-        "a": "No. JwithKP is not an authorized reseller. We advise on which licenses to buy and help set them up; licenses are purchased through the vendor or an authorized reseller. Ask us on a free call."
+        "a": "Yes. We review what you pay for and what you use, then suggest matching resources to actual use, or alternatives where they make sense."
       },
       {
         "q": "What happens after our project is handed over?",
         "a": "You keep the configuration, documentation and admin access. You can continue with business-hours support from us, with a first response within 24 business hours, or run it with your own team."
       },
       {
-        "q": "Do you sell vendor licenses or vendor support?",
-        "a": "No. JwithKP is not an authorized reseller. Licenses and vendor support contracts are purchased through the vendor or an authorized reseller, and we help you set them up."
+        "q": "Do you resell licenses or sell vendor support?",
+        "a": "No. You buy licenses and vendor support directly from the vendor or an authorized reseller. We advise on which fit your team and help set them up. All trademarks belong to their owners."
       }
     ],
     "related": [
@@ -987,10 +1007,10 @@ export const servicePages: ServicePageData[] = [
         "to": "/blog-how-to-setup-microsoft-365-in-your-organization"
       },
       {
-        "label": "Request an IT Assessment",
+        "label": "Request an IT assessment",
         "to": "/it-assessment"
       }
     ],
-    "cta": "Comparing platforms or planning a purchase? We will help you choose on facts."
+    "cta": "Comparing commercial and open-source options? We will help you choose on facts."
   }
 ]

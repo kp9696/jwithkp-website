@@ -6,17 +6,38 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
-const { render, routes, notFound, admin, headTags } = await import(pathToFileURL(path.join(root, 'dist-server', 'entry-server.js')).href)
+const { render, routes, notFound, admin, headTags, homeServices, why, whoWeHelp, challenges } = await import(pathToFileURL(path.join(root, 'dist-server', 'entry-server.js')).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 if (!template.includes('<!--app-html-->') || !template.includes('<!--head-tags-->')) throw new Error('index.html template lost its placeholders')
+const latinFont = fs.readdirSync(path.join(dist, 'assets')).find((f) => f.startsWith('inter-latin-wght-normal-') && f.endsWith('.woff2'))
+const fontPreload = latinFont ? `\n  <link rel="preload" as="font" type="font/woff2" href="/assets/${latinFont}" crossorigin />` : ''
 
 const fileFor = (p) => (p === '/' ? 'index.html' : `${p.replace(/^\//, '')}.html`)
 let count = 0
 for (const r of [...routes, admin, notFound]) {
   const appHtml = r.meta.path === '/admin' ? '' : await render(r.meta.path)
+  if (r.meta.path === '/') {
+    const groups = [
+      { name: 'Why JwithKP', items: why.filter((x) => x.featured), checkCount: (n) => n === 4, rule: 'exactly 4' },
+      { name: 'Who we help', items: whoWeHelp.filter((x) => x.featured), checkCount: (n) => n >= 3, rule: 'at least 3' },
+      { name: 'Common IT challenges', items: challenges.filter((x) => x.featured), checkCount: (n) => n === 3, rule: 'exactly 3' },
+      { name: 'Services', items: homeServices.filter((x) => x.featured), checkCount: (n) => n === 5, rule: 'exactly 5' },
+    ]
+    for (const g of groups) {
+      if (!g.checkCount(g.items.length)) {
+        throw new Error(`Home "${g.name}" expected ${g.rule} featured items, got ${g.items.length}`)
+      }
+      for (const item of g.items) {
+        const htmlTitle = item.title.replace(/&/g, '&amp;')
+        if (!appHtml.includes(htmlTitle)) {
+          throw new Error(`Home prerender missing featured "${g.name}" title: "${item.title}"`)
+        }
+      }
+    }
+  }
   const heroPreload = r.meta.path === '/' ? '\n  <link rel="preload" as="image" href="/images/ecosystem-bg.webp" />' : ''
   const html = template
-    .replace('<!--head-tags-->', () => headTags(r.meta) + heroPreload)
+    .replace('<!--head-tags-->', () => headTags(r.meta) + fontPreload + heroPreload)
     .replace('<!--app-html-->', () => appHtml)
   const out = path.join(dist, fileFor(r.meta.path))
   fs.mkdirSync(path.dirname(out), { recursive: true })

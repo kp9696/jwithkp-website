@@ -3,18 +3,19 @@ import { servicePages } from './servicePages'
 export interface NavItem { label: string; to: string; description?: string; external?: boolean }
 
 export const serviceLinks: NavItem[] = [
-  { label: 'All Services & Overview', to: '/services', description: 'Explore all core IT services, packages and retainers' },
+  { label: 'All services', to: '/services', description: 'Explore all core IT services, packages and retainers' },
   ...servicePages
-    .filter((p) => p.kind === 'services')
+    .filter((p) => p.kind === 'services' && p.path !== '/services/managed-it')
     .map((p) => ({ label: p.crumb, to: p.path, description: p.sub })),
-  { label: 'IT Consultancy Packages', to: '/it-consultancy-packages', description: 'Assessment, startup setup and managed IT packages' },
+  { label: 'IT consultancy packages', to: '/it-consultancy-packages', description: 'Assessment and startup setup projects, plus optional managed IT' },
+  { label: 'Managed IT services (optional support)', to: '/services/managed-it', description: 'Business-hours support after a project' },
 ]
 
 export const solutionLinks: NavItem[] = [
   { label: 'Open-source solutions', to: '/solutions/open-source', description: 'Flexible and cost-effective' },
-  { label: 'Commercial Solutions', to: '/solutions/commercial', description: 'Implementation and support for commercial technology' },
+  { label: 'Commercial solutions', to: '/solutions/commercial', description: 'Implementation and support for commercial technology' },
   { label: 'Technologies', to: '/technologies', description: 'The platforms we implement and support' },
-  { label: 'IT Cost Estimator', to: '/it-cost-estimator', description: 'Plan your IT budget' },
+  { label: 'IT cost estimator', to: '/it-cost-estimator', description: 'Plan your IT budget' },
 ]
 
 export const mainNav: { label: string; to: string; children?: NavItem[] }[] = [

@@ -220,9 +220,8 @@ export const RunbookDocs = ({ className }: P) => (
     ))}
     <rect className="hx-fill-coral" x={22} y={50} width={14} height={30} rx={2} /><L d="M22 50h14v30H22" n={2} />
     <g className="hx-badge-pop">
-      <path className="hx-fill-amber" d="M118 70a18 18 0 1 0 0 .1z" opacity={0} />
-      <circle className="hx-fill-amber" cx={126} cy={100} r={16} /><circle {...D} cx={126} cy={100} r={16} style={dl(3)} />
-      <path className="hx-o" d="M126 92v9M126 107v.1" style={{ strokeWidth: 3 }} />
+      <circle className="hx-fill-mint" cx={126} cy={100} r={16} /><circle {...D} cx={126} cy={100} r={16} style={dl(3)} />
+      <path className="hx-o" d="M119 100l4.5 4.5 9-9" style={{ stroke: "#fff", strokeWidth: 2.8 }} />
     </g>
     <Sparks x={130} y={36} />
   </Spot>

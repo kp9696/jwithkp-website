@@ -17,6 +17,8 @@ export interface UseEnquiryFormReturn {
   submit: (payload: EnquiryInput) => Promise<boolean>
 }
 
+const FIELD_ORDER: (keyof EnquiryErrors)[] = ['name', 'email', 'phone', 'service', 'message']
+
 export function useEnquiryForm(
   initialData: EnquiryInput,
   onTracked?: (payload: EnquiryInput, reference: string) => void,
@@ -39,12 +41,33 @@ export function useEnquiryForm(
   const onTrackedRef = useRef(onTracked)
   onTrackedRef.current = onTracked
 
-  const set = (k: keyof EnquiryInput) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-      setData((d) => ({ ...d, [k]: e.target.value }))
+  // Clear a field's error once its new value passes validation. Other fields keep their errors.
+  const clearIfValid = (k: keyof EnquiryInput, value: string) =>
+    setErrors((prev) => {
+      if (!(k in prev)) return prev
+      if (validate({ ...data, [k]: value })[k as keyof EnquiryErrors]) return prev
+      const next = { ...prev }
+      delete next[k as keyof EnquiryErrors]
+      return next
+    })
 
-  const setValue = (k: keyof EnquiryInput, value: string) =>
+  const set = (k: keyof EnquiryInput) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+      const value = e.target.value
+      setData((d) => ({ ...d, [k]: value }))
+      clearIfValid(k, value)
+    }
+
+  const setValue = (k: keyof EnquiryInput, value: string) => {
     setData((d) => ({ ...d, [k]: value }))
+    clearIfValid(k, value)
+  }
+
+  // Move keyboard focus to the first invalid control, in on-screen order, once the errors have rendered.
+  const focusFirstInvalid = (errs: EnquiryErrors) => {
+    const first = FIELD_ORDER.find((k) => errs[k])
+    if (first) setTimeout(() => document.getElementById(first)?.focus(), 0)
+  }
 
   const err = (k: keyof EnquiryErrors): Record<string, unknown> =>
     errors[k] ? { 'aria-invalid': true, 'aria-describedby': `${k}-error` } : {}
@@ -55,7 +78,10 @@ export function useEnquiryForm(
 
     const errs = validate(finalPayload)
     setErrors(errs)
-    if (Object.keys(errs).length) return false
+    if (Object.keys(errs).length) {
+      focusFirstInvalid(errs)
+      return false
+    }
 
     setStatus('sending')
     setServerMessage('')
@@ -74,7 +100,10 @@ export function useEnquiryForm(
     }
 
     if (r.status === 'invalid') {
-      if (r.fields) setErrors(r.fields)
+      if (r.fields) {
+        setErrors(r.fields)
+        focusFirstInvalid(r.fields)
+      }
       setServerMessage(r.message)
       setStatus('idle')
     } else {

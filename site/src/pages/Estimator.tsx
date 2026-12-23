@@ -17,7 +17,7 @@ const faq = [
   { q: 'Why is open source not always cheaper?', a: 'Open-source tools have no license fee, but someone has to host, secure and maintain them. For a small team, a cloud server for monitoring can cost more each month than per-user licenses. It gets cheaper as the team grows, or when you already own the hardware.' },
   { q: 'What is left out?', a: 'Hardware, backup storage, Veeam and enterprise SIEM licenses, firewalls, GST and our own fees. Some of these vendors do not publish prices, so we do not guess them.' },
   { q: 'How current are the prices?', a: 'Each price was read from the vendor’s page on the date shown in the sources table. Vendors change prices without notice, so treat the figures as a starting point and check the vendor page before buying.' },
-  { q: 'Want these numbers worked out for your team?', a: 'Book a free 30-minute call. Tell us your team, tools and budget, and we will give you a written estimate you can rely on.' },
+  { q: 'Want these numbers worked out for your team?', a: 'Book a free 30-minute call. Tell us your team, tools and budget, and we will give you a written estimate.' },
 ]
 
 /** Makes a horizontally scrolling wrapper keyboard-focusable only while it really overflows, so it adds no extra tab stop when everything fits. */
@@ -52,7 +52,7 @@ export default function Estimator() {
 
   return (
     <Layout>
-      <PageHero title="What could your IT cost?" accent="An honest estimate" lead="Enterprise and open-source tools side by side, priced from vendors’ own published list prices. A planning estimate, not a quote." crumbs={[{ label: 'IT Cost Estimator' }]} visual={<CostEstimator className="w-full max-w-xs" />} />
+      <PageHero title="What could your IT cost?" accent="An honest estimate" lead="Compare monthly costs of enterprise and open-source tools, from vendors’ published list prices. Takes a minute. An estimate, not a quote." crumbs={[{ label: 'IT cost estimator' }]} visual={<CostEstimator className="w-full max-w-xs" />} />
 
       <section className="section">
         <div className="container grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -121,7 +121,7 @@ export default function Estimator() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-sm text-slate-600">Monthly figures exclude GST and are shown as ranges because plans and team size vary. Open-source tools have no license fee, but someone has to set them up, secure them and keep them updated. That effort is not in this table. Items priced in US dollars use the exchange rate shown below.</p>
+            <p className="mt-4 text-sm text-slate-600">Figures are monthly ranges, excluding GST, because plans and team size vary. This is an estimate, not a quote. Open-source tools have no license fee, but someone must set them up, secure them and update them. That effort is not in this table. US-dollar items use the exchange rate shown below.</p>
           </div>
         </div>
       </section>
@@ -150,7 +150,7 @@ export default function Estimator() {
               {dataAgeWarning}
             </p>
           )}
-          <p className="mt-3 max-w-3xl text-slate-600">Every price below was read from the vendor’s own page on {asOf}. Vendors change prices, so check before you buy. Microsoft 365 prices are the standard with-Teams plans, paid yearly and excluding GST; Copilot is only included if you tick that option. Prices shown are indicative annual-billing rates per user/month. GST extra. Microsoft may change pricing and plan availability. Items priced in US dollars are converted at {DATA.fx.label}.</p>
+          <p className="mt-3 max-w-3xl text-slate-600">Every price below was read from the vendor’s own page on {asOf}. Vendors change prices, so check before you buy. Microsoft 365 prices are the standard with-Teams plans, paid yearly, per user per month, excluding GST. Copilot is included only if you tick that option. Microsoft may change pricing and plan availability. US-dollar items are converted at {DATA.fx.label}.</p>
           <div ref={vendorScroll.ref} role="region" aria-label="Vendor price table, scrolls sideways" tabIndex={vendorScroll.focusable ? 0 : undefined} className="scroll-x-cue mt-6 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
             <table className="w-full min-w-[760px] text-left text-sm">
               <caption className="caption-top px-4 pb-2 pt-3 text-left text-sm text-slate-500 md:hidden">Swipe sideways to see all columns.</caption>
@@ -181,7 +181,7 @@ export default function Estimator() {
           <FaqList items={faq} />
         </div>
       </section>
-      <CtaBanner text="Tell us your team, tools and budget, and we will give you a written estimate you can rely on." />
+      <CtaBanner text="Tell us your team, tools and budget, and we will give you a written estimate." />
     </Layout>
   )
 }

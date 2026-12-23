@@ -3,7 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# AI Search & LLM Crawler Directives
+# Crawlers for AI search and assistants
 User-agent: GPTBot
 Allow: /
 

@@ -19,8 +19,8 @@ const cats = [
 ] as const
 
 const faq = [
-  { q: 'Is lower licensing cost the only ROI factor?', a: 'No. Better visibility, less vendor lock-in, lower operational friction, and a cleaner long-term architecture also affect ROI.' },
-  { q: 'Can you turn this estimate into a real quote?', a: 'Yes. Once we review your current environment, we can translate the estimate into a phased scope and an exact INR proposal.' },
+  { q: 'Is lower licensing cost the only ROI factor?', a: 'No. Better visibility, less vendor lock-in, less day-to-day effort and a simpler long-term setup also affect ROI.' },
+  { q: 'Can you turn this estimate into a real quote?', a: 'Yes. After we review your environment, we can turn the estimate into a phased scope and a written INR quote.' },
 ]
 const field = 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-navy focus-visible:border-brand'
 
@@ -31,7 +31,7 @@ export default function Roi() {
 
   const res = useMemo(() => {
     const rows = cats.map((c) => {
-      const spend = cost[c.key] || 0
+      const spend = Math.max(cost[c.key] || 0, 0)
       const keep = 1 - Math.min(Math.max(pct[c.key] || 0, 0), 90) / 100
       const optimized = spend * keep
       const saving = Math.max(Math.round(spend - optimized), 0)
@@ -45,7 +45,7 @@ export default function Roi() {
 
   return (
     <Layout>
-      <PageHero eyebrow="ROI Calculator (INR)" title="See what your IT licenses cost," accent="and what could change" lead="Enter your current annual spending and how much lower you expect each cost to be after a change. The result comes from your own numbers, not a headline figure." crumbs={[{ label: 'ROI Calculator' }]} visual={<Analytics className="w-full max-w-xs" />} />
+      <PageHero eyebrow="ROI Calculator (INR)" title="See what your IT licenses cost," accent="and what could change" lead="Enter your yearly spending and how much lower you expect each cost to be after a change. Takes a minute. It is an estimate from your own numbers, not a quote." crumbs={[{ label: 'ROI calculator' }]} visual={<Analytics className="w-full max-w-xs" />} />
       <section className="section">
         <div className="container grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Card>
@@ -89,7 +89,7 @@ export default function Roi() {
                   <li key={r.key} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{r.short}: Save ₹{inr(r.saving)} ({r.p}%)</li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm text-slate-500">Based on the reductions you assume. It is not a promise of results, and not a result from a past client. Final savings depend on architecture, scale, support model and migration scope.</p>
+              <p className="mt-4 text-sm text-slate-500">An estimate, not a quote, based on the reductions you assume. Not a promise of results or a past client’s result. Final savings depend on architecture, scale, support and migration scope.</p>
               <div className="mt-5"><Link to={`/contact?intent=call&size=${encodeURIComponent(size)}#enquiry`} className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">{CTA_LABELS.discoveryCall}</Link></div>
             </CardContent>
           </Card>
@@ -100,11 +100,11 @@ export default function Roi() {
         <div className="container grid gap-6 md:grid-cols-2">
           <Card><CardContent>
             <CardTitle>How we calculate it</CardTitle>
-            <p className="mt-2 text-slate-600">There is no headline saving on this page. The result comes from your own spend and the reductions you assume. For a VMware to Proxmox move, we compare your current annual VMware subscription with a Proxmox VE support subscription for the same number of CPU sockets, before one-time migration effort, using your actual renewal quote, edition and core count. Some environments depend on VMware-specific features and are not good candidates for a move.</p>
+            <p className="mt-2 text-slate-600">There is no headline saving on this page. The result comes from your own spend and the reductions you assume. For a VMware to Proxmox move, we compare your annual VMware subscription with a Proxmox VE support subscription for the same number of CPU sockets. Use your actual renewal quote, edition and core count. One-time migration effort is not included. Some environments depend on VMware-specific features and are poor candidates for a move.</p>
           </CardContent></Card>
           <Card><CardContent>
             <CardTitle>What it leaves out</CardTitle>
-            <p className="mt-2 text-slate-600">One-time migration and setup effort, training, hardware changes, downtime risk, GST, and any change in how much you use. These can move the real number up or down. This calculator is best used as an early planning baseline; it does not replace architecture review, migration planning or rollout costing.</p>
+            <p className="mt-2 text-slate-600">One-time migration and setup effort, training, hardware changes, downtime risk, GST, and any change in how much you use. These can move the real number up or down. Use this calculator as an early planning baseline. It does not replace architecture review, migration planning or rollout costing.</p>
           </CardContent></Card>
         </div>
       </section>
@@ -114,7 +114,7 @@ export default function Roi() {
           <FaqList items={faq} />
         </div>
       </section>
-      <CtaBanner text="We can turn this rough estimate into a practical recommendation with migration phases, budget range, rollout risks and operational support options." />
+      <CtaBanner text="We can turn this rough estimate into a practical plan with migration phases, a budget range, rollout risks and support options." />
     </Layout>
   )
 }

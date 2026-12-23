@@ -118,10 +118,10 @@ export type IconName = keyof typeof icons
 const warned: Set<string> | null = import.meta.env.DEV ? new Set() : null
 
 const TONES = {
-  blue: 'border-blue-200/80 bg-gradient-to-br from-blue-50 via-white to-cyan-50/80 text-brand shadow-[0_2px_10px_-3px_rgba(37,99,235,0.22)]',
-  amber: 'border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/80 text-amber-600 shadow-[0_2px_10px_-3px_rgba(217,119,6,0.2)]',
-  indigo: 'border-indigo-200/80 bg-gradient-to-br from-indigo-50 via-white to-blue-50/80 text-indigo-600 shadow-[0_2px_10px_-3px_rgba(79,70,229,0.2)]',
-  emerald: 'border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-teal-50/80 text-emerald-600 shadow-[0_2px_10px_-3px_rgba(5,150,105,0.2)]',
+  blue: 'border-blue-200/80 bg-gradient-to-br from-blue-50 via-white to-cyan-50/80 text-brand shadow-sm',
+  amber: 'border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/80 text-amber-600 shadow-sm',
+  indigo: 'border-indigo-200/80 bg-gradient-to-br from-indigo-50 via-white to-blue-50/80 text-indigo-600 shadow-sm',
+  emerald: 'border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-teal-50/80 text-emerald-600 shadow-sm',
 } as const
 
 const SIZES = {

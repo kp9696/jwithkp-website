@@ -36,7 +36,7 @@ export default function Contact() {
 
   return (
     <Layout>
-      <PageHero eyebrow="Contact JwithKP Technology" title="Tell us what you need" lead="Book a free 30-minute call, or send a message with what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between." crumbs={[{ label: 'Contact' }]} visual={<FreeCall30 className="w-full max-w-xs" />} />
+      <PageHero eyebrow="Contact JwithKP Technology" title="Tell us what you need" lead="Book a free 30-minute call, or send us a message. Tell us what you are starting or working on. You talk directly to the engineer who would do the work, with no sales layer in between. We work remotely with customers in India and internationally, and visit on site by arrangement." crumbs={[{ label: 'Contact' }]} visual={<FreeCall30 className="w-full max-w-xs" />} />
       <section className="section scroll-mt-20" id="enquiry">
         <div className="container grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-5">
@@ -50,9 +50,9 @@ export default function Contact() {
             <Card><CardContent className="text-sm text-slate-600">
               <p className="font-semibold text-navy">What happens next</p>
               <ol className="mt-2 list-decimal space-y-1 pl-5">
-                <li>We read your enquiry and reply by email.</li>
-                <li>A free 30-minute call to understand your needs.</li>
-                <li>A written scope and estimate before any work starts.</li>
+                <li>Write one line on what you need. We reply by email.</li>
+                <li>A free 30-minute call, where we learn your needs.</li>
+                <li>You get a written scope and estimate before work starts.</li>
               </ol>
             </CardContent></Card>
           </div>
@@ -60,29 +60,29 @@ export default function Contact() {
           <Card>
             <CardContent className="p-6 sm:p-8">
               {form.status === 'sent' ? (
-                <div role="status" className="py-10 text-center">
+                <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="py-10 text-center outline-none">
                   <SuccessHero className="mx-auto mb-4 w-full max-w-sm" />
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
                   <h2 className="mt-4 text-2xl">Thank you, we have your enquiry.</h2>
                   {form.reference && <p className="mt-3 inline-block rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-navy">Your reference: {form.reference}</p>}
-                  <p className="lead mt-3">We will reply by email, usually within 24 business hours.</p>
+                  <p className="lead mt-3">Our first reply by email comes within 24 business hours (Monday to Saturday, 10 AM to 7 PM IST).</p>
                 </div>
               ) : (
                 <form onSubmit={onSubmit} noValidate aria-label="Enquiry form" className="grid gap-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <FormField id="name" label="Name" error={form.errors.name}><input id="name" className={formFieldClass} autoComplete="name" value={form.data.name} onChange={form.set('name')} required {...form.err('name')} /></FormField>
                     <FormField id="company" label="Company name" optional><input id="company" className={formFieldClass} autoComplete="organization" value={form.data.company} onChange={form.set('company')} /></FormField>
-                    <FormField id="email" label="Business email" error={form.errors.email}><input id="email" type="email" className={formFieldClass} autoComplete="email" value={form.data.email} onChange={form.set('email')} required {...form.err('email')} /></FormField>
+                    <FormField id="email" label="Work email" error={form.errors.email}><input id="email" type="email" className={formFieldClass} autoComplete="email" value={form.data.email} onChange={form.set('email')} required {...form.err('email')} /></FormField>
                     <FormField id="phone" label="Phone number" optional error={form.errors.phone}><input id="phone" type="tel" className={formFieldClass} autoComplete="tel" value={form.data.phone} onChange={form.set('phone')} {...form.err('phone')} /></FormField>
                   </div>
                   <div className="grid gap-5 sm:grid-cols-3">
-                    <FormField id="service" label="Service required" error={form.errors.service}>
+                    <FormField id="service" label="Service you need" error={form.errors.service}>
                       <select id="service" className={formFieldClass} value={form.data.service} onChange={form.set('service')} required {...form.err('service')}>
-                        <option value="" disabled>Choose one</option>
+                        <option value="" disabled>Choose a service</option>
                         {serviceOptions.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                       </select>
                     </FormField>
-                    <FormField id="budget" label="Project budget" optional>
+                    <FormField id="budget" label="Budget" optional>
                       <select id="budget" className={formFieldClass} value={form.data.budget} onChange={form.set('budget')}>
                         <option value="">Choose one</option>
                         {budgetOptions.map((b) => <option key={b} value={b}>{b}</option>)}
@@ -95,17 +95,17 @@ export default function Contact() {
                       </select>
                     </FormField>
                   </div>
-                  <FormField id="message" label="Project description" error={form.errors.message}>
+                  <FormField id="message" label="What do you need?" error={form.errors.message}>
                     <textarea id="message" rows={5} className={formFieldClass} placeholder="For example: a team of 5 launching in two months, needing email, laptops, a firewall and backups." value={form.data.message} onChange={form.set('message')} required {...form.err('message')} />
                   </FormField>
                   {/* Honeypot: hidden from people, filled by bots */}
                   <div className="absolute -left-[9999px]" aria-hidden="true">
                     <label>Website<input tabIndex={-1} autoComplete="off" value={form.data.website} onChange={form.set('website')} /></label>
                   </div>
-                  <p className="text-sm text-slate-500">We use your details only to reply to this enquiry. See our <a className="underline" href="/privacy-policy">Privacy Policy</a>.</p>
+                  <p className="text-sm text-slate-500">We use your details only to reply to this enquiry. Read our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
                   <Turnstile onToken={form.setToken} />
                   {form.serverMessage && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{form.serverMessage}</p>}
-                  {form.status === 'failed' && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Sorry, something went wrong. Please email {site.email} or call {site.phone}.</p>}
+                  {form.status === 'failed' && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Sorry, that did not send. Email {site.email} or call {site.phone}.</p>}
                   <Button type="submit" size="lg" disabled={form.status === 'sending'}>{form.status === 'sending' ? 'Sending…' : 'Send enquiry'}</Button>
                 </form>
               )}

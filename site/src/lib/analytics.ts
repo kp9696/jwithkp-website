@@ -39,13 +39,6 @@ export function trackContactClick(method: 'whatsapp' | 'phone' | 'email', locati
   pushEvent({ event: 'contact_click', method, location })
 }
 
-export function trackToolInteraction(
-  tool: 'it_cost_estimator' | 'roi_calculator' | 'startup_it_checklist',
-  action = 'complete',
-): void {
-  pushEvent({ event: 'tool_interaction', tool, action }, 1500)
-}
-
 export function trackCtaClick(location: 'hero' | 'challenges' | 'faq' | 'bottom_cta', label: string): void {
   pushEvent({ event: 'cta_click', location, label })
 }

@@ -84,7 +84,7 @@ export const FreeCall30 = ({ className }: P) => (
     <rect className="hx-fill-blue" x={20} y={26} width={88} height={20} rx={6} /><path className="hx-fill-blue" d="M20 40h88v6H20z" /><L d="M20 46h88M40 20v14M88 20v14" n={1} />
     <path className="hx-fill-mint" d="M44 68c-2-4 0-6 3-7l6 10-4 3a20 20 0 009 9l3-4 10 6c-1 3-3 5-7 5-14 0-24-12-20-22z" transform="translate(6 2) scale(.92)" /><L d="M52 70c-2-3 0-5 3-6l5 9-3 3a16 16 0 007 7l3-3 8 5c-1 3-3 4-6 4-12 0-21-10-17-19z" n={2} />
     <path className="hx-o hx-dotpulse" d="M82 66q7 7 0 14M90 62q12 11 0 22" style={{ stroke: "#34d399", strokeWidth: 2.2 }} />
-    <g className="hx-badge-pop"><circle className="hx-fill-coral" cx={118} cy={104} r={24} /><circle {...D} cx={118} cy={104} r={24} style={dl(3)} /><Txt x={118} y={103} t="30" s={20} c="#fff" /><Txt x={118} y={116} t="MIN" s={9} c="#fff" /></g>
+    <g className="hx-badge-pop"><circle className="hx-fill-mint" cx={118} cy={104} r={24} /><circle {...D} cx={118} cy={104} r={24} style={dl(3)} /><Txt x={118} y={103} t="30" s={20} c="#fff" /><Txt x={118} y={116} t="MIN" s={9} c="#fff" /></g>
     <Sparks x={134} y={34} />
   </Spot>
 );

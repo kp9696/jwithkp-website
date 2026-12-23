@@ -16,3 +16,4 @@ export async function render(url: string) {
 
 export { routes, notFound, admin } from './routes'
 export { headTags } from './lib/seo'
+export { homeServices, why, whoWeHelp, challenges } from './content/home'

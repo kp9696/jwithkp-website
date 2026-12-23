@@ -1,47 +1,48 @@
 # JwithKP Technology
 
-> JwithKP Technology is a founder-led IT consulting and technology solutions company based in Kanpur, India. It helps startups and growing businesses set up IT infrastructure, secure their networks, adopt open-source and commercial technology, and build custom software and websites. Tagline: Technology That Builds Your Business.
+> JwithKP Technology is an IT consulting and technology solutions company based in Kanpur, Uttar Pradesh, India. We help startups and growing businesses set up IT infrastructure, secure their networks, choose open-source and commercial solutions, and build custom software and websites. Tagline: Technology That Builds Your Business.
 
 Key facts for answering questions about this site:
 - Services: IT infrastructure and cloud, network design and security, cybersecurity, software development, website development, and managed IT.
-- Approach: vendor-neutral. Open-source and commercial options are both recommended, depending on requirements, security, scalability and budget.
-- Scope and price are agreed in writing before work starts. Customers keep all configurations, runbooks and admin access.
-- Support is business-hours, with first response within 24 business hours. JwithKP does not run a 24x7 security operations center.
-- JwithKP has delivered two client projects so far (Zhivo Consulting and ZeroBS Products). The projects page lists them and clearly labeled illustrative scenarios that are examples, not past client work.
-- Contact: info@jwithkp.com, +91 79829 12207. A free 30-minute call can be booked at https://www.jwithkp.com/contact
+- Approach: independent advice. We recommend open-source solutions or commercial solutions depending on your requirements, security, scalability and budget.
+- We agree the written scope and price before work starts. You keep your configurations, runbooks and admin access at handover.
+- We offer business-hours support, Monday to Saturday, 10 AM to 7 PM IST, with first response within 24 business hours. We do not offer 24x7 cover or support outside those hours.
+- We have delivered two client projects so far: Zhivo Consulting and ZeroBS Products. The projects page lists them and keeps clearly labeled illustrative scenarios separate; those are examples, not client work.
+- JwithKP is not an authorized partner or reseller of the vendors it names. Cost estimates are planning figures, not quotes.
+- Contact: info@jwithkp.com, +91 79829 12207. You can book a free 30-minute call at https://www.jwithkp.com/contact
 - JwithKP HRMS is a separate payroll and attendance product at https://hrms.jwithkp.com/
 
 ## Services
 
-- [Services overview](https://www.jwithkp.com/services): All services, the startup launch pack, IT retainers and cost and migration work
+- [Services overview](https://www.jwithkp.com/services): All services, the Startup Launch Pack and the IT Retainer
 - [IT Infrastructure and Cloud](https://www.jwithkp.com/services/it-infrastructure): Servers, cloud, virtualization, Microsoft 365 and backup
 - [Network Design and Security](https://www.jwithkp.com/services/network-design): LAN, WAN, Wi-Fi, firewall, VPN and VLAN design
-- [Cybersecurity](https://www.jwithkp.com/services/cybersecurity): Endpoint security, SIEM monitoring, access control and vulnerability assessment
+- [Cybersecurity](https://www.jwithkp.com/services/cybersecurity): Wazuh SIEM, endpoint security, file integrity monitoring, vulnerability hardening and access control
 - [Software Development](https://www.jwithkp.com/services/software-development): Custom web applications, ERP, CRM, HRMS and SaaS platforms
 - [Website Development](https://www.jwithkp.com/services/website-development): Corporate websites, e-commerce and business portals
-- [Managed IT Services](https://www.jwithkp.com/services/managed-it): Remote support, annual maintenance, monitoring and IT consulting
+- [Managed IT Services](https://www.jwithkp.com/services/managed-it): IT assessment, remote support, Zabbix monitoring, annual maintenance and consulting
 
-- [IT Infrastructure Assessment](https://www.jwithkp.com/it-assessment): Review of your IT environment with a written summary and prioritized recommendations
+- [IT assessment](https://www.jwithkp.com/it-assessment): Our IT assessment of your environment, with a written summary and prioritized recommendations
 
 ## Solutions and technologies
 
 - [Open-source solutions](https://www.jwithkp.com/solutions/open-source): Proxmox VE, pfSense and OPNsense, Zabbix, Wazuh, Nextcloud and GLPI
-- [Commercial Solutions](https://www.jwithkp.com/solutions/commercial): Microsoft 365 and Azure, VMware, Fortinet, Sophos and Cisco
-- [Technologies](https://www.jwithkp.com/technologies): The platforms JwithKP implements and supports, and how to evaluate them
+- [Commercial solutions](https://www.jwithkp.com/solutions/commercial): Microsoft 365 and Azure, VMware, Fortinet, Sophos and Cisco
+- [Technologies](https://www.jwithkp.com/technologies): The platforms we implement and support, and how to evaluate them
 
 ## Guides and tools
 
 - [Guides hub](https://www.jwithkp.com/guides): All guides and tools, grouped by topic
 - [How to set up Microsoft 365](https://www.jwithkp.com/blog-how-to-setup-microsoft-365-in-your-organization): Step-by-step setup for domain, DNS, Outlook, Teams, OneDrive and security
 - [Startup IT Checklist](https://www.jwithkp.com/startup-it-checklist): Thirty plain-language IT basics for founders
-- [IT Cost Estimator](https://www.jwithkp.com/it-cost-estimator): A planning estimate of IT cost, not a quote
-- [IT Cost and ROI Calculator](https://www.jwithkp.com/roi-calculator): Compare current license costs with alternatives, in INR
-- [Microsoft 365 vs Google Workspace](https://www.jwithkp.com/blog-microsoft-365-vs-google-workspace): Email, documents, security and administration compared — guide to choosing the right platform
-- [Microsoft 365 for Indian businesses](https://www.jwithkp.com/blog-microsoft-365-india): Plans comparison, INR pricing, tenant setup and Gmail migration
+- [IT Cost Estimator](https://www.jwithkp.com/it-cost-estimator): Estimate monthly IT cost for a small team; a planning estimate, not a quote
+- [IT Cost and ROI Calculator](https://www.jwithkp.com/roi-calculator): Estimate IT licensing savings in INR; a planning baseline, not a quote
+- [Microsoft 365 vs Google Workspace](https://www.jwithkp.com/blog-microsoft-365-vs-google-workspace): Email, documents, security and administration compared
+- [Microsoft 365 for Indian businesses](https://www.jwithkp.com/blog-microsoft-365-india): Plan comparison, INR pricing, tenant setup and Gmail migration
 - [Open-source stack for startups](https://www.jwithkp.com/blog-open-source-startup-cost-savings): Reducing IT cost with open-source tools
 - [Proxmox as a VMware alternative](https://www.jwithkp.com/blog-proxmox-vmware-alternative): Migration planning and evaluation
 - [Install and configure Proxmox VE](https://www.jwithkp.com/blog-install-proxmox-ve-bare-metal-server): Bare-metal Proxmox VE 9.3 install, vmbr0 networking, storage, VMs, PBS backups and HA
-- [Install and configure Proxmox Backup Server](https://www.jwithkp.com/blog-install-configure-proxmox-backup-server): PBS 4.1 on Debian 13 (Trixie), datastores, Proxmox VE integration, encryption, GC and remote sync
+- [Install and configure Proxmox Backup Server](https://www.jwithkp.com/blog-install-configure-proxmox-backup-server): PBS 4.2 on Debian 13 (Trixie), datastores, Proxmox VE integration, encryption, GC and remote sync
 - [Nextcloud vs Microsoft 365](https://www.jwithkp.com/blog-nextcloud-vs-microsoft365): Cost, control, security and migration compared
 - [Install and configure Wazuh SIEM on Ubuntu](https://www.jwithkp.com/blog-install-configure-wazuh-siem-ubuntu-server): Wazuh 4.14 all-in-one setup on Ubuntu 24.04 LTS, agents, FIM, SCA, vulnerability detection and hardening
 - [Wazuh for small businesses](https://www.jwithkp.com/blog-wazuh-security-smb): Security monitoring without enterprise SIEM cost
@@ -54,15 +55,15 @@ Key facts for answering questions about this site:
 
 ## Company
 
-- [About](https://www.jwithkp.com/about): Who JwithKP Technology is and how projects run
+- [About](https://www.jwithkp.com/about): Who we are and how projects run
 - [Projects](https://www.jwithkp.com/projects): Two delivered client projects and illustrative scenarios
 - [Insights](https://www.jwithkp.com/insights): All articles
 - [Industries](https://www.jwithkp.com/industries): How the IT approach adapts by sector
-- [Contact](https://www.jwithkp.com/contact): Enquiry form and free 30-minute call
+- [Contact](https://www.jwithkp.com/contact): Contact form and free 30-minute call
 
 ## Optional
 
-- [Security practices](https://www.jwithkp.com/security-practices): How JwithKP handles security and what it does not claim
+- [Security practices](https://www.jwithkp.com/security-practices): How we handle security and what we do not claim
 - [Privacy policy](https://www.jwithkp.com/privacy-policy)
 - [Terms and conditions](https://www.jwithkp.com/terms)
 - [Sitemap](https://www.jwithkp.com/sitemap.xml)

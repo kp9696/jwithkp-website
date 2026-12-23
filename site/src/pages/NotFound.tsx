@@ -10,8 +10,8 @@ export default function NotFound() {
         <div className="container max-w-xl text-center">
           <NotFoundHero className="mx-auto mb-8 w-full max-w-md" />
           <p className="eyebrow">Error 404</p>
-          <h1 className="text-[2rem] leading-[1.1] sm:text-5xl sm:leading-[1.1]">Page not found</h1>
-          <p className="lead mt-4">The page you are looking for does not exist or has moved. Try one of these instead.</p>
+          <h1 className="h1-fluid">Page not found</h1>
+          <p className="lead mt-4">We can’t find that page. It may have moved. Start from one of these pages instead.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild><Link to="/">Home</Link></Button>
             <Button asChild variant="secondary"><Link to="/services">Services</Link></Button>

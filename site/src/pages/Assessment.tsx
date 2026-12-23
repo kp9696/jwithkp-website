@@ -4,6 +4,7 @@ import { CheckCircle2 } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { PageHero } from '@/components/sections/common'
 import { TeamBoardHero } from '@/components/illustrations/HeroLibrary2'
 import { RunbookDocs } from '@/components/illustrations/SpotLibraryITSvc2'
 import { ScopeExclusions, FreeCall30 } from '@/components/illustrations/SpotLibraryJwithkp2'
@@ -25,13 +26,21 @@ const assessmentAreas = [
 ]
 
 const coverageItems = [
-  { title: 'Infrastructure & servers', text: 'Server health, OS versions, patch status, documentation and admin access.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
-  { title: 'Network & firewall', text: 'Firewall configuration, network segmentation, VPN setup and device inventory.', to: '/services/network-design', link: 'Network Design' },
-  { title: 'Security controls', text: 'Endpoint protection, access controls, MFA enforcement and security monitoring.', to: '/services/cybersecurity', link: 'Cybersecurity' },
-  { title: 'Microsoft 365', text: 'Tenant setup, security baseline, user management, MFA and admin practices.', to: '/solutions/commercial', link: 'Cloud & Microsoft 365' },
-  { title: 'Backup & recovery', text: 'Backup coverage, restore testing, recovery documentation and DR readiness.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
-  { title: 'Cloud environment', text: 'Cloud resource inventory, security configuration, cost visibility and documentation.', to: '/services/it-infrastructure', link: 'IT Infrastructure' },
+  { title: 'Infrastructure & servers', text: 'Server health, OS versions, missing updates (patches), documentation, admin access.', to: '/services/it-infrastructure', link: 'IT infrastructure' },
+  { title: 'Network & firewall', text: 'Firewall settings, network segmentation (separate zones), VPN, device list.', to: '/services/network-design', link: 'Network design' },
+  { title: 'Security controls', text: 'Endpoint protection, access controls, MFA (multi-factor sign-in) enforcement, security monitoring.', to: '/services/cybersecurity', link: 'Cybersecurity' },
+  { title: 'Microsoft 365', text: 'Account (tenant) setup, security baseline, user management, MFA and admin practices.', to: '/solutions/commercial', link: 'Cloud & Microsoft 365' },
+  { title: 'Backup & recovery', text: 'Backup coverage, restore tests, recovery documents, disaster-recovery readiness.', to: '/services/it-infrastructure', link: 'IT infrastructure' },
+  { title: 'Cloud environment', text: 'Cloud resource list, security settings, cost visibility and documentation.', to: '/services/it-infrastructure', link: 'IT infrastructure' },
 ]
+
+const fitOptions = [
+  { title: 'Open source', text: 'No license fee. You pay for setup, hosting, maintenance and skills. A good fit when you have, or can get, the skills to run it.' },
+  { title: 'Commercial', text: 'Licensed software with vendor support and roadmaps. A good fit when you need vendor-backed support or must integrate with a tool you already use.' },
+  { title: 'Hybrid', text: 'Open source where it fits and commercial where it matters. Often the practical answer when needs differ by system.' },
+]
+
+const fitCosts = ['Licensing', 'Implementation', 'Hosting', 'Maintenance', 'Support', 'Training', 'Migration']
 
 const empty: EnquiryInput = { name: '', company: '', email: '', phone: '', service: 'it-assessment', budget: '', message: '', website: '', startedAt: 0 }
 
@@ -51,28 +60,19 @@ export default function Assessment() {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-navy bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.35),transparent_55%)] py-16 sm:py-20">
-        <div className="container grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="min-w-0 max-w-3xl">
-          <span className="eyebrow eyebrow-dark">IT Infrastructure Assessment</span>
-          <h1 className="text-[2rem] leading-[1.1] text-white sm:text-5xl sm:leading-[1.1]">
-            Understand Your IT Infrastructure{' '}
-            <span className="text-cyan2">Before It Becomes a Business Problem.</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-            We review your IT environment and give you a practical written summary of what is working, what is a risk and what to prioritize — so you have a clear picture before spending on fixes.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <a href="#request">Request an Assessment</a>
-            </Button>
-          </div>
-          <p className="mt-4 text-sm text-slate-300">Typical turnaround: 3–5 working days · Quote confirmed in writing after scope discussion</p>
-        </div>
-        <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8" aria-hidden="true"><TeamBoardHero className="w-full" /></div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="IT infrastructure assessment"
+        title="Understand your IT infrastructure"
+        accent="Before it becomes a business problem."
+        lead="We review your IT environment. You get a written summary of what works, what is a risk and what to fix first, so you can see clearly before spending money."
+        crumbs={[{ label: 'IT assessment' }]}
+        visual={<TeamBoardHero className="w-full max-w-[420px]" />}
+      >
+        <Button asChild size="lg">
+          <a href="#request">Request an IT assessment</a>
+        </Button>
+        <p className="w-full pt-1 text-sm text-slate-300">Typical turnaround: 3–5 working days · Quote confirmed in writing after scope discussion · Remote across India and internationally, on-site by arrangement</p>
+      </PageHero>
 
       {/* What we assess */}
       <section className="section bg-slate-50">
@@ -93,6 +93,30 @@ export default function Assessment() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Technology fit */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <span className="eyebrow">Technology fit</span>
+            <h2 className="h2">Open source, commercial or hybrid: we compare all three</h2>
+            <p className="lead mt-4">
+              We are vendor-neutral. Where a decision is open, we compare the options against your needs, so you do not pay for licenses or lock-in you do not need. We do not promise fixed savings. The numbers come from your environment.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {fitOptions.map((o) => (
+              <div key={o.title} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+                <h3 className="mb-2 font-semibold text-navy">{o.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{o.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-600">
+            For each option we compare: {fitCosts.join(', ').toLowerCase()}. We also review security, scalability, integration and how your team will run it day to day. You get a written recommendation and an implementation roadmap. See <Link to="/solutions/open-source" className="font-semibold text-brand hover:underline">open-source solutions</Link> and <Link to="/solutions/commercial" className="font-semibold text-brand hover:underline">commercial solutions</Link>.
+          </p>
         </div>
       </section>
 
@@ -134,22 +158,22 @@ export default function Assessment() {
             <Card>
               <CardContent className="p-6 sm:p-8">
                 {form.status === 'sent' ? (
-                  <div role="status" className="py-10 text-center">
+                  <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="py-10 text-center outline-none">
                     <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
-                    <h3 className="mt-4 text-2xl">Thank you for your enquiry.</h3>
+                    <h3 className="mt-4 text-2xl">Thank you, we have your request.</h3>
                     {form.reference && <p className="mt-3 inline-block rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold text-navy">Your reference: {form.reference}</p>}
-                    <p className="lead mt-3">Your assessment request has been received. We will review your requirements and reply within 24 business hours.</p>
+                    <p className="lead mt-3">We have your assessment request. Our first reply by email comes within 24 business hours (Monday to Saturday, 10 AM to 7 PM IST), to confirm scope and next steps.</p>
                   </div>
                 ) : (
-                  <form onSubmit={onSubmit} noValidate aria-label="IT Assessment request form" className="grid gap-5">
+                  <form onSubmit={onSubmit} noValidate aria-label="IT assessment request form" className="grid gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <FormField id="name" label="Full name" error={form.errors.name}>
+                      <FormField id="name" label="Name" error={form.errors.name}>
                         <input id="name" className={formFieldClass} autoComplete="name" value={form.data.name} onChange={form.set('name')} required {...form.err('name')} />
                       </FormField>
-                      <FormField id="company" label="Company name">
+                      <FormField id="company" label="Company name" optional>
                         <input id="company" className={formFieldClass} autoComplete="organization" value={form.data.company} onChange={form.set('company')} />
                       </FormField>
-                      <FormField id="email" label="Business email" error={form.errors.email}>
+                      <FormField id="email" label="Work email" error={form.errors.email}>
                         <input id="email" type="email" className={formFieldClass} autoComplete="email" value={form.data.email} onChange={form.set('email')} required {...form.err('email')} />
                       </FormField>
                       <FormField id="phone" label="Phone number" optional error={form.errors.phone}>
@@ -157,14 +181,14 @@ export default function Assessment() {
                       </FormField>
                     </div>
 
-                    <FormField id="area" label="Area of focus" optional>
+                    <FormField id="area" label="Area to focus on" optional>
                       <select id="area" className={formFieldClass} value={area} onChange={(e) => setArea(e.target.value)}>
-                        <option value="">Choose an area (or leave for overall review)</option>
+                        <option value="">Overall review</option>
                         {assessmentAreas.map((a) => <option key={a} value={a}>{a}</option>)}
                       </select>
                     </FormField>
 
-                    <FormField id="message" label="Tell us about your environment" error={form.errors.message}>
+                    <FormField id="message" label="Your IT setup" error={form.errors.message}>
                       <textarea
                         id="message"
                         rows={5}
@@ -183,16 +207,16 @@ export default function Assessment() {
                     </div>
 
                     <p className="text-sm text-slate-500">
-                      We use your details only to reply to this enquiry. See our <Link className="underline" to="/privacy-policy">Privacy Policy</Link>.
+                      We use your details only to reply to this enquiry. Read our <Link className="underline" to="/privacy-policy">privacy policy</Link>.
                     </p>
                     <Turnstile onToken={form.setToken} />
                     {(form.serverMessage || form.status === 'failed') && (
                       <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
-                        {form.serverMessage || `Sorry, something went wrong. Please email ${site.email} or call ${site.phone}.`}
+                        {form.serverMessage || `Sorry, that did not send. Email ${site.email} or call ${site.phone}.`}
                       </p>
                     )}
                     <Button type="submit" size="lg" disabled={form.status === 'sending'}>
-                      {form.status === 'sending' ? 'Sending…' : 'Request an Assessment'}
+                      {form.status === 'sending' ? 'Sending…' : 'Request an IT assessment'}
                     </Button>
                   </form>
                 )}

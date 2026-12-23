@@ -2,7 +2,7 @@
 import { SERVICE_IDS, isServiceId, type ServiceId } from '../../shared/serviceIds.ts'
 
 const serviceLabels: Record<ServiceId, string> = {
-  call: 'A free 30-minute call (not sure yet)',
+  call: 'Free 30-minute call (not sure yet)',
   'it-assessment': 'IT Infrastructure Assessment (Custom Scope Review)',
   'it-infrastructure-assessment': 'IT Infrastructure & Security Assessment (3–5 Day Package)',
   'startup-it-launch-pack': 'Startup IT Launch Pack (Package)',
@@ -71,11 +71,11 @@ export type EnquiryErrors = Partial<Record<'name' | 'email' | 'service' | 'messa
 
 export function validate(d: EnquiryInput): EnquiryErrors {
   const e: EnquiryErrors = {}
-  if (d.name.trim().length < 2) e.name = 'Please enter your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = 'Please enter a valid business email.'
-  if (d.phone.trim() && !/^[+\d][\d\s()-]{6,}$/.test(d.phone.trim())) e.phone = 'Please enter a valid phone number.'
-  if (!d.service) e.service = 'Please choose a service.'
-  if (d.message.trim().length < 10) e.message = 'Please describe your requirement in a sentence or two.'
+  if (d.name.trim().length < 2) e.name = 'Enter your name.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = 'Enter a work email like name@company.com.'
+  if (d.phone.trim() && !/^[+\d][\d\s()-]{6,}$/.test(d.phone.trim())) e.phone = 'Enter a phone number, for example +91 98765 43210.'
+  if (!d.service) e.service = 'Choose a service.'
+  if (d.message.trim().length < 10) e.message = 'Describe what you need in a sentence or two.'
   return e
 }
 
@@ -95,7 +95,7 @@ export async function submitEnquiry(d: EnquiryInput, turnstileToken = ''): Promi
     })
     const data = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; error?: string; fields?: EnquiryErrors }
     if (res.ok && data.ok) return { status: 'ok', reference: data.reference }
-    if (res.status === 400 || res.status === 403 || res.status === 429) return { status: 'invalid', message: data.error ?? 'Please check the form and try again.', fields: data.fields }
+    if (res.status === 400 || res.status === 403 || res.status === 429) return { status: 'invalid', message: data.error ?? 'Check the form and try again.', fields: data.fields }
     return { status: 'failed' }
   } catch {
     return { status: 'failed' }

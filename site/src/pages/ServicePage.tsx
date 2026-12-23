@@ -4,17 +4,18 @@ import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { Icon, IconBadge } from '@/components/Icon'
+import { CTA_LABELS } from '@/content/conventions'
 import { CtaBanner, FaqList, PageHero, SectionHead } from '@/components/sections/common'
 import type { ServicePageData } from '@/content/servicePages'
 import type { ComponentType } from 'react'
-import { ServerRack, Firewall, CodeEditor, ApiConnect } from '@/components/illustrations/SpotLibraryIT'
-import { MonitoringDashboard, VpnTunnel } from '@/components/illustrations/SpotLibraryIT2'
+import { ServerRack, Firewall, NetworkNodes, BugFix, DeployRocket } from '@/components/illustrations/SpotLibraryIT'
+import { MonitoringDashboard, VpnTunnel, HelpdeskTicket, SslLock, CiCdPipeline, DevDesk } from '@/components/illustrations/SpotLibraryIT2'
 import { OpenSourceSolutionsArt, CommercialSolutionsArt } from '@/components/illustrations/SpotLibrarySolutions'
-import { NetworkTopology, NetworkSwitch } from '@/components/illustrations/SpotLibraryNet'
-import { WebsiteBuild, FileIntegrity, AssessmentReview, SaasPlatform } from '@/components/illustrations/SpotLibraryJwithkp'
-import { DualIsp } from '@/components/illustrations/SpotLibraryJwithkp2'
-import { EndpointProtection, PatchManagement, MigrationCutover, RunbookDocs, SmartAlerts, RemoteSupport } from '@/components/illustrations/SpotLibraryITSvc2'
-import { AuditLogs, AccessControl, IncidentAlert } from '@/components/illustrations/SpotLibraryIT3'
+import { NetworkTopology, NetworkSwitch, AccessPoint } from '@/components/illustrations/SpotLibraryNet'
+import { WebsiteBuild, EcommerceStore, FileIntegrity, AssessmentReview } from '@/components/illustrations/SpotLibraryJwithkp'
+import { DualIsp, VmwareToProxmox, SelfHostedFiles, EmailMigration, IncidentReport6h } from '@/components/illustrations/SpotLibraryJwithkp2'
+import { VirtualMachines, Backup321, ActiveDirectory, CloudRightSizing, EndpointProtection, PatchManagement, MigrationCutover, RunbookDocs, SmartAlerts } from '@/components/illustrations/SpotLibraryITSvc2'
+import { AuditLogs, AccessControl, CloudStorage, K8sCluster, ApiGateway, DnsDomain } from '@/components/illustrations/SpotLibraryIT3'
 import { QuotationPricing, ContractRenewal, DealPipeline, OnboardingChecklist } from '@/components/illustrations/SpotLibraryOps'
 
 const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
@@ -22,20 +23,28 @@ const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
   'network-design': NetworkTopology,
   cybersecurity: Firewall,
   'managed-it': MonitoringDashboard,
-  'software-development': CodeEditor,
+  'software-development': DevDesk,
   'website-development': WebsiteBuild,
   'open-source': OpenSourceSolutionsArt,
   commercial: CommercialSolutionsArt,
 }
 
 const CARD_SPOTS: Record<string, Record<string, ComponentType<{ className?: string }>>> = {
+  'it-infrastructure': {
+    'Virtualization & Private Cloud': VirtualMachines,
+    'Microsoft 365 & Business IT': ActiveDirectory,
+    'Backup & Disaster Recovery': Backup321,
+    'Cloud Solutions': CloudRightSizing,
+    'Infrastructure Monitoring': MonitoringDashboard,
+    'Documentation & Handover': RunbookDocs,
+  },
   'network-design': {
     'Network Architecture': NetworkTopology,
     'Firewall Installation & Management': Firewall,
     'VLAN & Network Segmentation': NetworkSwitch,
     'VPN & Secure Connectivity': VpnTunnel,
     'WAN Failover & Optimization': DualIsp,
-    'Network Monitoring & Traffic Analysis': MonitoringDashboard,
+    'Network Monitoring & Traffic Analysis': NetworkNodes,
   },
   cybersecurity: {
     'Endpoint Security': EndpointProtection,
@@ -43,25 +52,49 @@ const CARD_SPOTS: Record<string, Record<string, ComponentType<{ className?: stri
     'File Integrity Monitoring': FileIntegrity,
     'Access Control & Identity': AccessControl,
     'Vulnerability Assessment & Hardening': PatchManagement,
-    'Security Event Investigation': IncidentAlert,
+    'Security Event Investigation': IncidentReport6h,
     'Security Policies & Baseline': RunbookDocs,
   },
   'software-development': {
-    'Custom Web Applications': CodeEditor,
+    'Custom Web Applications': DevDesk,
     'ERP & CRM Systems': DealPipeline,
     'HRMS (Ready-Made or Custom)': OnboardingChecklist,
-    'SaaS Platforms': SaasPlatform,
-    'Integrations & APIs': ApiConnect,
-    'Maintenance & Support': RemoteSupport,
+    'SaaS Platforms': K8sCluster,
+    'Integrations & APIs': ApiGateway,
+    'Maintenance & Support': BugFix,
+  },
+  'website-development': {
+    'Corporate websites': WebsiteBuild,
+    'E-commerce': EcommerceStore,
+    'Business portals': CiCdPipeline,
+    'SEO foundations': DnsDomain,
+    'Performance & hosting': SslLock,
+    'Ongoing care': DeployRocket,
   },
   'managed-it': {
     'IT Infrastructure Assessment': AssessmentReview,
-    'Remote Support': RemoteSupport,
+    'Remote Support': HelpdeskTicket,
     'Annual Maintenance': ContractRenewal,
     'Monitoring & Alerting': SmartAlerts,
     'Patching & Maintenance': PatchManagement,
     'IT Consulting & Migration Planning': MigrationCutover,
     'Onboarding & Offboarding': OnboardingChecklist,
+  },
+  'open-source': {
+    'Proxmox VE': VirtualMachines,
+    'pfSense / OPNsense': Firewall,
+    Zabbix: MonitoringDashboard,
+    Wazuh: AuditLogs,
+    Nextcloud: SelfHostedFiles,
+    GLPI: HelpdeskTicket,
+  },
+  commercial: {
+    'Microsoft 365': EmailMigration,
+    'Microsoft Azure': CloudStorage,
+    VMware: VmwareToProxmox,
+    Fortinet: Firewall,
+    Sophos: EndpointProtection,
+    'Cisco & Aruba': AccessPoint,
   },
 }
 
@@ -89,10 +122,10 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
     <Layout>
       <PageHero eyebrow={page.badge} title={page.h1[0]} accent={page.h1[1]} lead={page.lede} crumbs={[parent, { label: page.crumb }]} visual={Art ? <Art className="w-full" /> : undefined}>
         <Button asChild size="lg">
-          <Link to={`/contact?service=${page.key}#enquiry`}>Let’s talk IT <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to={`/contact?service=${page.key}#enquiry`}>{CTA_LABELS.secondaryContact} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>
         <Button asChild size="lg" variant="onDark">
-          <Link to="/it-assessment">Request IT Assessment</Link>
+          <Link to="/it-assessment">{CTA_LABELS.assessment}</Link>
         </Button>
       </PageHero>
 

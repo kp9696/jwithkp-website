@@ -63,15 +63,15 @@ const lm = (path: string) => lastmodByPath[path] ?? TODAY
 
 const base: RouteDef[] = [
   {
-    meta: { path: '/', title: 'JwithKP Technology | IT Consulting & Software Solutions', description: 'IT consulting, network infrastructure, cybersecurity, open-source and commercial solutions, web apps and websites for startups and growing businesses in India.' },
+    meta: { path: '/', title: 'JwithKP Technology | IT Consulting for Startups and SMBs', description: 'We cover IT infrastructure, cloud, cybersecurity, networking, Microsoft 365 and custom software for startups and growing businesses in India. Book a free call.' },
     element: <Home />,
     lastmod: lm('/'),
   },
   {
     meta: {
       path: '/about',
-      title: 'About JwithKP Technology: IT for Startups | JwithKP',
-      description: 'JwithKP Technology helps startups and SMBs in India build reliable IT infrastructure, cloud and security. Request an IT Assessment or book a free call.',
+      title: 'About Us: IT for Growing Businesses | JwithKP',
+      description: 'We help startups and growing businesses in India build reliable IT infrastructure, cloud and security. Request an IT assessment or book a free call.',
       breadcrumbs: [{ name: 'About', path: '/about' }],
       jsonLd: [{
         '@type': 'AboutPage',
@@ -86,17 +86,17 @@ const base: RouteDef[] = [
     lastmod: lm('/about'),
   },
   {
-    meta: { path: '/services', title: 'IT Services: Infrastructure, Security & Software | JwithKP', description: 'IT infrastructure, network design, cybersecurity, software and website development, plus managed IT for startups and growing businesses. Book a free call.', breadcrumbs: [{ name: 'Services', path: '/services' }] },
+    meta: { path: '/services', title: 'Eight IT Services for Startups and SMBs | JwithKP', description: 'Eight IT services: infrastructure, cloud, networking, cybersecurity, backup, software and managed IT, using open-source or commercial tools. Book a free call.', breadcrumbs: [{ name: 'Services', path: '/services' }] },
     element: <Services />,
     lastmod: lm('/services'),
   },
   {
-    meta: { path: '/contact', title: 'Book a Free 30-Minute Call | JwithKP', description: 'Book a free 30-minute call with the engineer who would do the work. Tell us what you are starting or working on; first response within 24 business hours.', breadcrumbs: [{ name: 'Contact', path: '/contact' }] },
+    meta: { path: '/contact', title: 'Contact Us: Book a Free 30-Minute Call | JwithKP', description: 'Book a free 30-minute call with the engineer who would do the work. Tell us what you are working on. First response within 24 business hours.', breadcrumbs: [{ name: 'Contact', path: '/contact' }] },
     element: <Contact />,
     lastmod: lm('/contact'),
   },
   {
-    meta: { path: '/it-assessment', title: 'IT Infrastructure Assessment | JwithKP', description: 'A written review of your IT environment: infrastructure, network, security, Microsoft 365, backup and cloud — with prioritized recommendations.', breadcrumbs: [{ name: 'IT Assessment', path: '/it-assessment' }] },
+    meta: { path: '/it-assessment', title: 'IT Assessment: A Written Review of Your IT | JwithKP', description: 'We review your IT environment and give you a written summary of what works, what is a risk and what to fix first. Request an IT assessment.', breadcrumbs: [{ name: 'IT assessment', path: '/it-assessment' }] },
     element: <Assessment />,
     lastmod: lm('/it-assessment'),
   },
@@ -116,11 +116,11 @@ const service: RouteDef[] = servicePages.map((p) => ({
 }))
 
 const tools: RouteDef[] = [
-  { meta: { path: '/it-consultancy-packages', ...pageMeta['it-consultancy-packages'], breadcrumbs: [{ name: 'Services', path: '/services' }, { name: 'IT Consultancy Packages', path: '/it-consultancy-packages' }] }, element: <ConsultancyPackages />, lastmod: TODAY },
+  { meta: { path: '/it-consultancy-packages', ...pageMeta['it-consultancy-packages'], breadcrumbs: [{ name: 'Services', path: '/services' }, { name: 'IT consultancy packages', path: '/it-consultancy-packages' }] }, element: <ConsultancyPackages />, lastmod: TODAY },
   { meta: { path: '/guides', ...pageMeta.guides, breadcrumbs: [{ name: 'Guides', path: '/guides' }] }, element: <Guides />, lastmod: lm('/guides') },
-  { meta: { path: '/it-cost-estimator', ...pageMeta['it-cost-estimator'], breadcrumbs: [{ name: 'IT Cost Estimator', path: '/it-cost-estimator' }] }, element: <Estimator />, lastmod: lm('/it-cost-estimator') },
-  { meta: { path: '/roi-calculator', ...pageMeta['roi-calculator'], breadcrumbs: [{ name: 'ROI Calculator', path: '/roi-calculator' }] }, element: <Roi />, lastmod: lm('/roi-calculator') },
-  { meta: { path: '/startup-it-checklist', ...pageMeta['startup-it-checklist'], breadcrumbs: [{ name: 'Startup IT Checklist', path: '/startup-it-checklist' }] }, element: <Checklist />, lastmod: lm('/startup-it-checklist') },
+  { meta: { path: '/it-cost-estimator', ...pageMeta['it-cost-estimator'], breadcrumbs: [{ name: 'IT cost estimator', path: '/it-cost-estimator' }] }, element: <Estimator />, lastmod: lm('/it-cost-estimator') },
+  { meta: { path: '/roi-calculator', ...pageMeta['roi-calculator'], breadcrumbs: [{ name: 'ROI calculator', path: '/roi-calculator' }] }, element: <Roi />, lastmod: lm('/roi-calculator') },
+  { meta: { path: '/startup-it-checklist', ...pageMeta['startup-it-checklist'], breadcrumbs: [{ name: 'Startup IT checklist', path: '/startup-it-checklist' }] }, element: <Checklist />, lastmod: lm('/startup-it-checklist') },
   { meta: { path: '/insights', ...pageMeta.insights, breadcrumbs: [{ name: 'Insights', path: '/insights' }] }, element: <Insights />, lastmod: lm('/insights') },
 ]
 
@@ -129,9 +129,9 @@ const converted: { slug: string; crumb: string; cta?: boolean }[] = [
   { slug: 'projects', crumb: 'Projects' },
   { slug: 'technologies', crumb: 'Technologies' },
   { slug: 'industries', crumb: 'Industries' },
-  { slug: 'security-practices', crumb: 'Security Practices' },
-  { slug: 'privacy-policy', crumb: 'Privacy Policy', cta: false },
-  { slug: 'terms', crumb: 'Terms & Conditions', cta: false },
+  { slug: 'security-practices', crumb: 'Security practices' },
+  { slug: 'privacy-policy', crumb: 'Privacy policy', cta: false },
+  { slug: 'terms', crumb: 'Terms and conditions', cta: false },
 ]
 const contentRoutes: RouteDef[] = converted.map((c) => {
   const d = docs[c.slug]
@@ -194,7 +194,7 @@ export const admin: RouteDef = {
 }
 
 export const notFound: RouteDef = {
-  meta: { path: '/404', title: 'Page Not Found', description: 'The page you are looking for does not exist or has moved.', noindex: true },
+  meta: { path: '/404', title: 'Page Not Found | JwithKP', description: 'We can’t find that page. It may have moved. Start from our home page, services or contact page to find what you need at JwithKP Technology.', noindex: true },
   element: <NotFound />,
   lastmod: TODAY,
 }

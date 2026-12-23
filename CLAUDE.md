@@ -10,6 +10,7 @@ React + Vite + TypeScript + Tailwind site in `site/`, prerendered to static HTML
 ## Structure
 - Pages: `site/src/pages`. Routes and SEO metadata (title, description, schema) per URL: `site/src/routes.tsx`. Shared UI: `src/components` (Shadcn-style primitives in `ui/`). Icons: add the Lucide name to `src/components/Icon.tsx`.
 - Content: `src/content/*.ts` (site facts in `site.ts`, service and solution pages in `servicePages.ts`, home sections in `home.ts`, nav in `nav.ts`). Do not hard-code phone, email, address or GSTIN elsewhere; empty `address`/`gstin` are hidden.
+- Home sections choose items by `featured` flags in `src/content/home.ts`, never by matching display text.
 - Long-form pages (blog posts, projects, technologies, industries, security, privacy, terms): body HTML in `src/content/generated/<slug>.json`, metadata in `generated/index.json`. Edit those JSON files directly. Bodies load on demand (`src/lib/content.ts`).
 - Adding a page: add a route in `routes.tsx` (and `content` slug if it has a generated body); the sitemap and prerender pick it up. Also add it to `public/llms.txt` and nav/footer if needed. Title at most 60 chars, description 120-160.
 - Keep every existing URL (extensionless). Renames are 301s in `public/_redirects`: `/blog`, `/technology-stack`, `/case-studies`. Blog posts stay `/blog-*`. `public/_headers` holds security headers and cache rules.
@@ -49,3 +50,7 @@ React + Vite + TypeScript + Tailwind site in `site/`, prerendered to static HTML
 - Punctuation: typographic apostrophe ’ in rendered prose, never mixed with straight '; spaced em dash " — ". Do not change inside code, JSON keys, attribute values or product names.
 - Related posts: share a topic or tag with the current post; showing two is fine, never fill slots with unrelated posts just to reach three.
 - Support wording: business-hours support only; "first response within 24 business hours"; never imply a 24x7 SOC.
+- Voice: write to the reader ("we" and "you"), short sentences (aim for under 22 words), active verbs, plain words. Say what happens and what the reader gets. Avoid buzzwords and unsupported superlatives.
+- Fixed terms (use exactly): "IT assessment", "written scope", "handover", "business-hours support", "open-source solutions", "commercial solutions", "managed IT".
+- Labels: navigation, footer, breadcrumb, button and link labels use sentence case ("IT cost estimator", "Privacy policy", "Accept all"). Estimator CTA: "Get a cost estimate". Generic labels ("Learn more", "Read more", "Click here", "Submit", "Get started") are not allowed; name the object instead ("See backup services").
+- Banned phrases and labels live in `site/src/content/conventions.ts` (`BANNED_PHRASES`, `BANNED_LABELS`) and are enforced by `npm test` (`src/lib/wording.test.mjs`). Add to those lists instead of repeating them here.

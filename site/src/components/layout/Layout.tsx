@@ -7,7 +7,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" className="pb-20 lg:pb-0">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>{children}</Suspense>
         <Floaters />
       </main>

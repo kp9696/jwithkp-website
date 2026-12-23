@@ -16,6 +16,7 @@ export function Header() {
   const { pathname } = useLocation()
 
   useEffect(() => { setOpen(false); setOpenDropdown(null) }, [pathname])
+  useEffect(() => { window.dispatchEvent(new CustomEvent('jwithkp:menu', { detail: open })) }, [open])
 
   // Close on Escape or pointer-down outside the nav
   useEffect(() => {
@@ -38,7 +39,7 @@ export function Header() {
   }, [openDropdown])
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    cn('rounded-md px-3 py-2 text-sm font-medium transition-colors', isActive ? 'text-cyan2' : 'text-slate-200 hover:text-white')
+    cn('inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors', isActive ? 'text-cyan2' : 'text-slate-200 hover:text-white')
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/95 backdrop-blur">
@@ -58,7 +59,7 @@ export function Header() {
                   aria-haspopup="true"
                   onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                    'inline-flex min-h-[44px] items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors',
                     pathname.startsWith(item.to) ? 'text-cyan2' : 'text-slate-200 hover:text-white',
                   )}
                 >
@@ -102,7 +103,7 @@ export function Header() {
           <button
             ref={menuBtnRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 text-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}

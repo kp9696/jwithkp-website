@@ -13,17 +13,17 @@ const values = [
   {
     icon: 'Search',
     title: 'Clarity before code or configuration',
-    text: 'We start by understanding how your team actually works, where bottlenecks live, and what risks matter most. Every recommendation ties back to real business needs.',
+    text: 'We start by learning how your team works, where bottlenecks sit and which risks matter most. Every recommendation ties back to a real business need.',
   },
   {
     icon: 'Layers',
     title: 'Pragmatic architecture',
-    text: 'We favor simple, reliable and affordable setups over bloated stacks or unnecessary lock-in, spanning infrastructure, cloud, networking, security, virtualization, backup and disaster recovery, and custom development.',
+    text: 'We favor simple, reliable and affordable setups over bloated stacks and lock-in. That covers infrastructure, cloud, networking, security, virtualization, backup and disaster recovery, and custom development.',
   },
   {
     icon: 'ClipboardList',
     title: 'Accountable execution',
-    text: 'From initial assessment and migration planning through ongoing monitoring and support, you get direct, structured follow-through and care for your environment.',
+    text: 'From the first IT assessment and migration plan through monitoring and business-hours support, you get direct, structured follow-through.',
   },
 ]
 
@@ -31,24 +31,24 @@ const values = [
 const promises = [
   { svg: '/images/icons/it-services/no-lock-in-icon-rich.svg', title: 'No lock-in', text: 'At handover you get every configuration, runbook and admin login, so you never depend on us.' },
   { svg: '/images/icons/it-services/no-unnecessary-tools-icon-rich.svg', title: 'No unnecessary tools', text: 'We only recommend what your stage and budget need. If a free or cheaper option does the job, we say so.' },
-  { svg: '/images/icons/it-services/no-borrowed-proof-icon-rich.svg', title: 'No borrowed proof', text: 'We do not create client logos or fabricate testimonials. Our delivered projects are listed on the Projects page; the scenarios are marked as illustrations.' },
-  { svg: '/images/icons/it-services/no-overpromising-icon-rich.svg', title: 'No overpromising', text: 'We do not guarantee zero incidents. Our monitoring follows agreed escalation windows and our first response is within 24 business hours. We state only what we can commit to in your agreement.' },
+  { svg: '/images/icons/it-services/no-borrowed-proof-icon-rich.svg', title: 'No borrowed proof', text: 'We do not invent client logos or testimonials. Delivered projects are listed on the Projects page, and scenarios there are marked as illustrations.' },
+  { svg: '/images/icons/it-services/no-overpromising-icon-rich.svg', title: 'No overpromising', text: 'We do not promise zero incidents. First response is within 24 business hours (Monday to Saturday, 10 AM to 7 PM IST). We commit only to what your agreement states.' },
 ]
 
 const audiences = [
   { svg: '/images/icons/it-services/getting-started-icon-rich.svg', title: 'Getting started', text: 'Build the right IT foundation from day one without over-engineering.' },
   { svg: '/images/icons/it-services/scale-icon-rich.svg', title: 'Scale', text: 'Scale technology reliably as headcount and complexity grow.' },
   { svg: '/images/icons/it-services/modernize-icon-rich.svg', title: 'Modernize', text: 'Modernize, secure and document existing environments.' },
-  { svg: '/images/icons/it-services/founders-icon-rich.svg', title: 'Founders', text: 'Senior technical judgment without building a full internal team.' },
-  { svg: '/images/icons/it-services/operations-icon-rich.svg', title: 'Operations', text: 'A capable partner for projects, overflow work and specialist areas.' },
+  { svg: '/images/icons/it-services/founders-icon-rich.svg', title: 'Founders', text: 'Experienced technical advice without building a full internal team.' },
+  { svg: '/images/icons/it-services/operations-icon-rich.svg', title: 'Operations', text: 'Extra hands for projects, overflow work and specialist areas.' },
   { svg: '/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg', title: 'Cloud & apps', text: 'Reliable cloud hosting, CI/CD, security hardening and infrastructure support.' },
 ]
 
 const techLayers = [
-  { Art: CloudSync, label: 'Cloud & Infrastructure', sub: 'Azure · AWS · Proxmox' },
-  { Art: Firewall, label: 'Network & Security', sub: 'Firewall · VPN · Monitoring' },
-  { Art: BackupRestore, label: 'Backup & Recovery', sub: 'Tested · Documented · Ready' },
-  { Art: CodeEditor, label: 'Apps & Software', sub: 'Web · ERP · Custom builds' },
+  { Art: CloudSync, label: 'Cloud & infrastructure', sub: 'Azure · AWS · Proxmox' },
+  { Art: Firewall, label: 'Network & security', sub: 'Firewall · VPN · Monitoring' },
+  { Art: BackupRestore, label: 'Backup & recovery', sub: 'Backup · Restore · Runbooks' },
+  { Art: CodeEditor, label: 'Apps & software', sub: 'Web · ERP · Custom builds' },
 ]
 
 function TechLayersVisual() {
@@ -80,13 +80,13 @@ export default function About() {
       {/* ── 1. Hero ── */}
       <PageHero
         eyebrow="About JwithKP Technology"
-        title="Built for Reliability,"
-        accent="Not Guesswork"
-        lead="JwithKP Technology helps startups and growing businesses in India build reliable IT infrastructure, cloud and security. Request an IT Assessment or book a free call."
+        title="Built for reliability,"
+        accent="not guesswork"
+        lead="Based in India, we deliver remote consulting and implementation internationally, with on-site engagements available by arrangement. The founder leads each customer assessment and the technical delivery. Request an IT assessment or book a free call."
         crumbs={[{ label: 'About' }]}
       >
         <Button asChild size="lg" variant="accent">
-          <Link to="/it-assessment">Request an IT Assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to="/it-assessment">Request an IT assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>
       </PageHero>
 
@@ -97,17 +97,17 @@ export default function About() {
             <span className="eyebrow">Who we are</span>
             <h2 className="h2">Technology that works <span className="text-brand">around your business</span></h2>
             <p className="lead mt-4">
-              Whether you are launching a new venture, stabilizing{' '}
+              Whether you are launching a venture, fixing{' '}
               <Link to="/services/it-infrastructure" className="font-semibold text-brand hover:underline">core infrastructure</Link>,
-              moving workloads to the cloud, or building custom software and web platforms, we focus on practical engineering, clear documentation, and long-term maintainability. At JwithKP, knowledge drives decisions and we deliver reliable IT environments that support your operations and growth.
+              moving to the cloud or building custom software, we focus on practical engineering and clear documentation. You get a setup your team can run and maintain long after we finish.
             </p>
             <p className="mt-4 text-slate-600">
-              JwithKP Technology focuses on knowledge-driven practice. We help businesses make informed technology decisions and build reliable IT environments that support their operations and growth. We recommend{' '}
-              <Link to="/solutions/commercial" className="font-semibold text-brand hover:underline">commercial platforms</Link>{' '}
+              We help you make informed technology decisions and build IT that supports your operations and growth. We explain each choice in plain words. We recommend{' '}
+              <Link to="/solutions/commercial" className="font-semibold text-brand hover:underline">commercial solutions</Link>{' '}
               such as <Link to="/blog-how-to-setup-microsoft-365-in-your-organization" className="font-semibold text-brand hover:underline">Microsoft 365</Link>,{' '}
               <Link to="/blog-deploy-fortigate-firewall-smb-200-users" className="font-semibold text-brand hover:underline">Fortinet</Link>{' '}
               or Cisco when they fit, and{' '}
-              <Link to="/solutions/open-source" className="font-semibold text-brand hover:underline">open-source options</Link>{' '}
+              <Link to="/solutions/open-source" className="font-semibold text-brand hover:underline">open-source solutions</Link>{' '}
               like <Link to="/blog-install-proxmox-ve-bare-metal-server" className="font-semibold text-brand hover:underline">Proxmox</Link>,{' '}
               <Link to="/blog-install-configure-wazuh-siem-ubuntu-server" className="font-semibold text-brand hover:underline">Wazuh</Link>{' '}
               or <Link to="/blog-install-configure-nextcloud-ubuntu" className="font-semibold text-brand hover:underline">Nextcloud</Link>{' '}
@@ -155,7 +155,7 @@ export default function About() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="Who we serve" title="Built for growing businesses" accent="and operational teams">
-            Startups, SMBs, and operational teams that need senior technical judgment without a full internal team.
+            Startups, small businesses and operations teams that need practical technical advice without a full internal team.
           </SectionHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {audiences.map((a) => (
@@ -180,8 +180,9 @@ export default function About() {
             <h2 className="mb-3 text-base font-semibold">Company details</h2>
             <dl className="space-y-2">
               <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Legal name</dt><dd>{site.legalName}</dd></div>
-              <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Tagline</dt><dd>{site.tagline}</dd></div>
-              <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Sub-tagline</dt><dd>{site.subTagline}</dd></div>
+              <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Location</dt><dd>{site.city}, {site.region}</dd></div>
+              <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Email</dt><dd><a href={`mailto:${site.email}`} className="text-brand hover:underline">{site.email}</a></dd></div>
+              <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Phone</dt><dd><a href={`tel:${site.phoneE164}`} className="text-brand hover:underline">{site.phone}</a></dd></div>
               {site.gstin && <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">GSTIN</dt><dd>{site.gstin}</dd></div>}
               {site.address && <div className="flex flex-col sm:flex-row sm:gap-3"><dt className="w-28 shrink-0 font-medium text-navy">Address</dt><dd>{site.address}</dd></div>}
             </dl>
@@ -189,7 +190,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBanner text="Looking for an engineering-led IT partner? Book a free call to discuss your infrastructure, security or software goals." />
+      <CtaBanner text="Want a clear plan for your IT? Book a free call to talk through your infrastructure, security or software goals." />
     </Layout>
   )
 }

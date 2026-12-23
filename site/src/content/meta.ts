@@ -1,28 +1,28 @@
 // Page metadata for pages whose body is a component, plus the last-modified dates carried over from the previous sitemap.
 export const pageMeta = {
   "insights": {
-    "title": "Insights: IT Cost, Security & Infrastructure | JwithKP",
-    "description": "Plain-language notes on Proxmox, Wazuh, Nextcloud, IT cost and security for startups and small teams in India. Read the latest JwithKP posts."
+    "title": "Insights: IT Cost, Security and Tools | JwithKP",
+    "description": "Plain-language notes on IT cost, security and infrastructure for startups and growing businesses, including Proxmox, Wazuh and Nextcloud."
   },
   "guides": {
-    "title": "IT Guides: Open Source, Security & Migration | JwithKP",
-    "description": "Practical IT guides and tools for startups and growing businesses: open source, VMware migration, security monitoring, collaboration and HR software."
+    "title": "IT Guides and Tools for Better Decisions | JwithKP",
+    "description": "Plain-language IT guides for founders and small IT teams on open-source infrastructure, migration planning, security, collaboration and HR software."
   },
   "it-cost-estimator": {
     "title": "IT Cost Estimator for Startups | JwithKP",
-    "description": "Estimate monthly IT costs for a startup or small team: enterprise vs open-source tools, using published vendor prices in INR, with every assumption shown."
+    "description": "Estimate monthly IT costs for a startup or small team, comparing enterprise and open-source tools at vendors’ published list prices. An estimate, not a quote."
   },
   "roi-calculator": {
-    "title": "IT Cost & ROI Calculator for Startups | JwithKP",
-    "description": "Estimate your IT licensing savings in INR across virtualization, security, firewalls and collaboration tools. A planning baseline, not a quote."
+    "title": "ROI Calculator for IT Licenses | JwithKP",
+    "description": "Enter your yearly IT licensing spend and the savings you expect after a change. You get an estimate in INR from your own numbers, not a quote."
   },
   "startup-it-checklist": {
     "title": "Startup IT Checklist for Founders | JwithKP",
-    "description": "A plain-language IT checklist for startups and small teams in India: accounts, email, MFA, devices, backups and everyday security. Tick items off as you go."
+    "description": "Thirty plain-language IT items for founders: owning your accounts, email sign-in, devices, backups and everyday security. Your ticks stay in this browser."
   },
   "it-consultancy-packages": {
-    "title": "IT Consultancy Packages: Assessment & Managed IT | JwithKP",
-    "description": "Structured IT consultancy packages for startups and SMBs in India: IT Infrastructure & Security Assessment, Startup IT Launch Pack and Managed IT Retainer."
+    "title": "IT Consultancy Packages for Startups | JwithKP",
+    "description": "Three packages with a written scope and clear exclusions: IT Infrastructure & Security Assessment, Startup IT Launch Pack and Managed IT Retainer."
   }
 } as const
 

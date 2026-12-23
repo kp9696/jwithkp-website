@@ -4,30 +4,31 @@ export const CTA_LABELS = {
   discoveryCall: 'Book a free call',
   discoveryCallCompact: 'Book a free call',
   secondaryContact: 'Contact us',
-  assessment: 'Request an IT Assessment',
-  estimator: 'Get a Cost Estimate',
+  assessment: 'Request an IT assessment',
+  estimator: 'Get a cost estimate',
   readArticle: 'Read article',
 } as const
 
-export const BRAND_CONVENTIONS = {
-  name: 'JwithKP Technology',
-  short: 'JwithKP',
-  microsoftProduct: 'Microsoft 365',
-  audiencePrimary: 'startups and growing businesses',
-  audienceShort: 'SMBs',
-} as const
+/** Phrases that must not appear in site copy (case-insensitive). Enforced by `src/lib/wording.test.mjs`. */
+export const BANNED_PHRASES = [
+  'synergy',
+  'synergies',
+  'cutting-edge',
+  'best-in-class',
+  'world-class',
+  'state-of-the-art',
+  'holistic',
+  'turnkey',
+  'one-stop',
+  'game-changing',
+  'unlock the power',
+  'empower your',
+] as const
 
-export const WORDS_PER_MINUTE = 200
-
-/** Calculate reading time from prose only (excluding code blocks and tables). */
-export function calculateReadingTime(html: string, wpm = WORDS_PER_MINUTE): number {
-  const prose = html
-    .replace(/<pre[\s\S]*?<\/pre>/gi, ' ')
-    .replace(/<code[\s\S]*?<\/code>/gi, ' ')
-    .replace(/<table[\s\S]*?<\/table>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-  const words = prose ? prose.split(/\s+/).length : 0
-  return Math.max(1, Math.ceil(words / wpm))
-}
+/** Button and link labels that must not appear (exact case, as rendered text). */
+export const BANNED_LABELS = [
+  'Learn more', 'Learn More', 'Read more', 'Read More', 'Click here', 'Submit', 'Get started', 'Get Started',
+  'Book a Call', 'Talk to us', 'Get in touch', 'Free consultation',
+  'Request an IT Assessment', 'Request IT Assessment', 'Request an Assessment',
+  'Get a Cost Estimate', 'Accept All', 'Necessary Only', 'Call Us',
+] as const

@@ -19,11 +19,11 @@ export default function ConsultancyPackages() {
   return (
     <Layout>
       <PageHero
-        eyebrow="IT Consultancy Packages"
-        title="IT Solutions That Fit"
-        accent="Your Business"
-        lead="Clear, structured consultancy packages for assessments, day-one startup IT setup and ongoing managed IT administration — with written scope, transparent exclusions and no proprietary-platform lock-in (the Managed IT Retainer has an agreed initial term defined in your written proposal)."
-        crumbs={[{ label: 'Services', to: '/services' }, { label: 'IT Consultancy Packages' }]}
+        eyebrow="IT consultancy packages"
+        title="IT solutions that fit"
+        accent="your business"
+        lead="Start with a project: an IT assessment or a day-one startup setup. Each has a written scope and clear exclusions, with no proprietary-platform lock-in. Ongoing managed IT is optional support after a project, with an initial term set in your written proposal."
+        crumbs={[{ label: 'Services', to: '/services' }, { label: 'IT consultancy packages' }]}
         visual={<LaunchHero className="w-full" />}
       >
         <Button asChild size="lg">
@@ -32,15 +32,15 @@ export default function ConsultancyPackages() {
           </Link>
         </Button>
         <Button asChild size="lg" variant="onDark">
-          <Link to="/it-cost-estimator">Estimate IT Cost</Link>
+          <Link to="/it-cost-estimator">Get a cost estimate</Link>
         </Button>
       </PageHero>
 
       {/* Three Package Overview Cards */}
       <section className="section bg-slate-50">
         <div className="container">
-          <SectionHead eyebrow="Packages" title="Three structured ways" accent="to engage">
-            Choose a one-time assessment, a day-one startup setup or ongoing business-hours IT management.
+          <SectionHead eyebrow="Packages" title="Three ways" accent="to engage">
+            Pick a one-time assessment, a day-one startup setup or ongoing business-hours managed IT.
           </SectionHead>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {consultancyPackages.map((pkg) => (
@@ -75,8 +75,8 @@ export default function ConsultancyPackages() {
       {/* Detailed Package Sections */}
       <section className="section">
         <div className="container space-y-10">
-          <SectionHead eyebrow="Detailed Scope" title="What is included" accent="and excluded">
-            Every engagement is confirmed in writing before work starts. Hardware, third-party licenses and cloud subscriptions are billed separately.
+          <SectionHead eyebrow="Detailed scope" title="What is included" accent="and excluded">
+            We confirm every engagement in writing before work starts. Each package lists what you get and what you don’t.
           </SectionHead>
           {consultancyPackages.map((pkg) => (
             <Card key={pkg.id} id={pkg.id} className="scroll-mt-24">
@@ -84,7 +84,7 @@ export default function ConsultancyPackages() {
                 <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
                   <div>
                     <span className="text-sm font-semibold uppercase tracking-wider text-brand">{pkg.type}</span>
-                    <h3 className="mt-1 text-2xl font-bold text-navy">{pkg.name} — scope &amp; deliverables</h3>
+                    <h3 className="mt-1 text-2xl font-bold text-navy">{pkg.name} — scope and deliverables</h3>
                     <p className="mt-1 text-slate-600">Estimated timeline: {pkg.duration}</p>
                   </div>
                   <div className="shrink-0">
@@ -110,7 +110,7 @@ export default function ConsultancyPackages() {
                   </div>
 
                   <div>
-                    <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-navy"><span className="sr-only">{pkg.name}: </span>Customer deliverables</h4>
+                    <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-navy"><span className="sr-only">{pkg.name}: </span>What you get</h4>
                     <ul className="space-y-2 text-sm text-slate-600">
                       {pkg.deliverables.map((item) => (
                         <li key={item} className="flex items-start gap-2">
@@ -176,7 +176,7 @@ export default function ConsultancyPackages() {
       {/* How We Work */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Engagement Lifecycle" title="How we" accent="work" />
+          <SectionHead eyebrow="Our process" title="How we" accent="work" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {packageProcess.map((step, i) => {
               const StepSpot = PROCESS_SPOTS[i]
@@ -205,16 +205,16 @@ export default function ConsultancyPackages() {
           <FaqList items={packageFaq} />
           <p className="mt-8 text-center text-sm text-slate-600">
             Related:{' '}
-            <Link to="/services" className="font-semibold text-brand hover:underline">All Services</Link>
+            <Link to="/services" className="font-semibold text-brand hover:underline">All services</Link>
             {' · '}
-            <Link to="/it-cost-estimator" className="font-semibold text-brand hover:underline">IT Cost Estimator</Link>
+            <Link to="/it-cost-estimator" className="font-semibold text-brand hover:underline">IT cost estimator</Link>
             {' · '}
-            <Link to="/security-practices" className="font-semibold text-brand hover:underline">Security Practices</Link>
+            <Link to="/security-practices" className="font-semibold text-brand hover:underline">Security practices</Link>
           </p>
         </div>
       </section>
 
-      <CtaBanner text="Need help choosing between an Assessment, Startup Pack or Managed IT Retainer?" />
+      <CtaBanner text="Not sure which package fits? We can help you choose." />
     </Layout>
   )
 }

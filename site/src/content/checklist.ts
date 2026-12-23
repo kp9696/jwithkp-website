@@ -13,7 +13,7 @@ export const checklist: CheckGroup[] = [
    },
    {
     "id": "own-two-admins",
-    "html": "<strong>Have at least two admins on every important account: email, domain, cloud, payments.</strong><small>One person on holiday, ill or leaving should never lock the business out.</small>"
+    "html": "<strong>Have at least two admins on every important account: email, domain, cloud, payments.</strong><small>One person on holiday, ill or leaving should not lock the business out.</small>"
    },
    {
     "id": "own-company-email",
@@ -57,7 +57,7 @@ export const checklist: CheckGroup[] = [
    },
    {
     "id": "dev-updates-lock",
-    "html": "<strong>Switch on automatic updates and a screen lock.</strong><small>Most attacks use known problems that an update already fixes.</small>"
+    "html": "<strong>Switch on automatic updates and a screen lock.</strong><small>Many attacks use known flaws that an update already fixes.</small>"
    },
    {
     "id": "dev-protection",
@@ -83,11 +83,11 @@ export const checklist: CheckGroup[] = [
    },
    {
     "id": "ppl-leaver",
-    "html": "<strong>Write a short leaver checklist: disable email, remove tool access, collect devices, change shared secrets.</strong><small>Most access problems come from accounts that nobody remembered to switch off.</small>"
+    "html": "<strong>Write a short leaver checklist: disable email, remove tool access, collect devices, change shared secrets.</strong><small>Many access problems come from accounts that nobody remembered to switch off.</small>"
    },
    {
     "id": "ppl-review",
-    "html": "<strong>Review who has admin access every few months.</strong><small>Put it in the calendar. Access tends to build up and never shrink.</small>"
+    "html": "<strong>Review who has admin access every few months.</strong><small>Put it in the calendar. Access tends to build up and rarely shrinks.</small>"
    }
   ]
  },
@@ -105,7 +105,7 @@ export const checklist: CheckGroup[] = [
    },
    {
     "id": "bkp-restore",
-    "html": "<strong>Test a restore, not just the backup.</strong><small>A backup you have never restored is only a hope.</small>"
+    "html": "<strong>Test a restore, not just the backup.</strong><small>A backup you have never restored may not work when you need it.</small>"
    },
    {
     "id": "bkp-saas",
@@ -123,7 +123,7 @@ export const checklist: CheckGroup[] = [
    },
    {
     "id": "sec-phishing",
-    "html": "<strong>Tell the team what phishing looks like, and make it easy to report a suspicious message.</strong><small>People who feel safe reporting a mistake early save you the most damage.</small>"
+    "html": "<strong>Tell the team what phishing looks like, and make it easy to report a suspicious message.</strong><small>People who feel safe reporting a mistake early help limit the damage.</small>"
    },
    {
     "id": "sec-admin-accounts",

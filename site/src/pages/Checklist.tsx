@@ -9,7 +9,7 @@ import { CHECKLIST_KEY, checklist } from '@/content/checklist'
 const total = checklist.reduce((a, g) => a + g.items.length, 0)
 const faq = [
   { q: 'Is this a security audit?', a: 'No. It is a general checklist of basics, not an assessment of your business. It does not replace advice about the rules that apply to your sector.' },
-  { q: 'Do I need to do everything at once?', a: 'No. Start with owning your accounts, email sign-in and backups. Those protect you from the most damaging problems. Work through the rest as the team grows.' },
+  { q: 'Do I need to do everything at once?', a: 'No. Start with owning your accounts, email sign-in and backups. Those cover the problems that hurt most. Work through the rest as the team grows.' },
   { q: 'Is my progress saved or shared?', a: 'Your ticks are stored only in this browser on this device. They are not sent to us or anyone else, and clearing your browser data removes them.' },
   { q: 'Can you set this up for me?', a: 'Yes. The Startup Launch Pack covers many of these basics for small teams: business email, device security, a password manager and two-step sign-in, backups and written handover. Scope and price are agreed in writing.' },
   { q: 'Want a second pair of eyes on your setup?', a: 'Book a free 30-minute call. Tell us what you use today and we will point out the gaps that matter most.' },
@@ -48,7 +48,7 @@ export default function Checklist() {
               <Button size="sm" variant="ghost" onClick={() => { setDone({}); save({}) }}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Clear ticks</Button>
             </div>
           </div>
-          <p className="mb-8 text-slate-600">You do not need all of this on day one. If you only have an hour, start with the first two groups, then backups. Those protect you from the problems that hurt soonest.</p>
+          <p className="mb-8 text-slate-600">You do not need all of this on day one. If you only have an hour, start with the first two groups, then backups. Those cover the problems that tend to hurt soonest.</p>
           {checklist.map((g) => {
             const n = g.items.filter((i) => done[i.id]).length
             return (

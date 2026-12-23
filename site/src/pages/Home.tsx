@@ -14,37 +14,29 @@ import { QuotationPricing } from '@/components/illustrations/SpotLibraryOps'
 import { CTA_LABELS } from '@/content/conventions'
 import { challenges, homeFaq, homeServices, whoWeHelp, why } from '@/content/home'
 
-const featuredServices = homeServices.filter(({ title }) =>
-  ['IT Infrastructure', 'Microsoft 365 & Cloud', 'Network & Firewall', 'Cybersecurity', 'Software Development'].includes(title),
-)
+const featuredServices = homeServices.filter((s) => s.featured)
 
-const featuredChallenges = challenges.filter(({ title }) =>
-  ['Unreliable infrastructure', 'Security blind spots', 'Backup uncertainty'].includes(title),
-)
+const featuredChallenges = challenges.filter((c) => c.featured)
 
-const featuredAudiences = whoWeHelp.filter(({ title }) =>
-  ['Small & Medium Businesses', 'Startups', 'Growing Companies', 'Multi-site Organizations'].includes(title),
-)
+const featuredAudiences = whoWeHelp.filter((a) => a.featured)
 
-const featuredWhy = why.filter(({ title }) =>
-  ['One Technology Partner', 'Practical Cost Planning', 'Security and Backup Planning', 'Documentation and Handover'].includes(title),
-)
+const featuredWhy = why.filter((w) => w.featured)
 
 export default function Home() {
   return (
     <Layout>
       <div className="home-page">
         {/* Hero */}
-        <section className="bg-navy bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.4),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.12),transparent_50%)]">
+        <section className="bg-hero-navy">
           <div className="container grid items-center gap-8 py-10 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-20">
             <div>
               <span className="eyebrow eyebrow-dark">IT consulting and solutions in India</span>
-              <h1 className="text-[2rem] font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-5xl sm:leading-[1.12] lg:text-[3.25rem] lg:leading-[1.12]">
+              <h1 className="h1-fluid font-bold text-white">
                 You focus on your business.{' '}
                 <span className="text-cyan2">We take care of your IT.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-[1.6] text-slate-300 sm:text-lg sm:leading-[1.6]">
-                From IT infrastructure and cloud to cybersecurity, networking, Microsoft 365 and custom software. Clear scope, clear documentation, and tools you are free to take with you.
+                We cover IT infrastructure, cloud, cybersecurity, networking, Microsoft 365 and custom software. Based in India, we deliver remote consulting and implementation internationally, with on-site engagements available by arrangement. You get a written scope, documentation and admin access at handover.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg">
@@ -80,7 +72,7 @@ export default function Home() {
                     <span className="inline-flex h-12 shrink-0 items-center justify-center rounded-lg bg-slate-600 px-3.5 py-1.5 sm:h-14">
                       <img
                         src="/images/sized/client-zhivo-320.webp"
-                        alt={i === 0 ? 'Zhivo Consulting' : ''}
+                        alt={i === 0 ? 'Zhivo Consulting logo' : ''}
                         width={320}
                         height={125}
                         loading="lazy"
@@ -90,7 +82,7 @@ export default function Home() {
                     </span>
                     <img
                       src="/images/client-zerobsproducts.svg"
-                      alt={i === 0 ? 'ZeroBS Products' : ''}
+                      alt={i === 0 ? 'ZeroBS Products logo' : ''}
                       width={1080}
                       height={1080}
                       loading="lazy"
@@ -108,14 +100,14 @@ export default function Home() {
         <section className="section bg-slate-50">
           <div className="container">
             <SectionHead eyebrow="Services" title="Complete IT solutions" accent="for your business">
-              From setting up your first server to deploying enterprise security monitoring — we provide the technology services your business needs to run reliably.
+              From your first server to security monitoring, we provide the IT services your business needs to run reliably.
             </SectionHead>
             <ul className="divide-y divide-slate-200 border-y border-slate-200">
               {featuredServices.map((s) => (
                 <li key={s.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
                   <h3 className="text-base font-semibold text-navy sm:w-56 sm:shrink-0">{s.title}</h3>
                   <p className="flex-1 text-base leading-[1.6] text-slate-600">{s.text}</p>
-                  <Link to={s.to} className="shrink-0 text-sm font-semibold text-brand hover:underline">View {s.title}</Link>
+                  <Link to={s.to} className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-brand hover:underline">View {s.title}</Link>
                 </li>
               ))}
             </ul>
@@ -132,7 +124,7 @@ export default function Home() {
           <div className="container flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
             <div>
               <p className="font-semibold text-navy">Not sure where your IT stands?</p>
-              <p className="mt-1 text-sm text-slate-600">Get a written review of your infrastructure, security, Microsoft 365 and backup — with prioritized recommendations.</p>
+              <p className="mt-1 text-sm text-slate-600">Get a written review of your infrastructure, security, Microsoft 365 and backup, with prioritized recommendations.</p>
             </div>
             <Button asChild size="lg" className="shrink-0">
               <Link to="/it-assessment">{CTA_LABELS.assessment}</Link>
@@ -145,7 +137,7 @@ export default function Home() {
           <div className="container grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
             <div>
               <SectionHead center={false} eyebrow="Common IT challenges" title="Is your IT holding" accent="your business back?">
-                Businesses rely on IT every day. When something is missing, broken or not set up properly, it creates friction, risk and cost that compounds over time.
+                Your business relies on IT every day. When something is missing or set up badly, it costs you time, money and security.
               </SectionHead>
               <Button asChild variant="secondary">
                 <Link to="/it-assessment" onClick={() => trackCtaClick('challenges', 'Get a quick IT check')}>
@@ -186,14 +178,14 @@ export default function Home() {
         {/* How we work */}
         <section className="section bg-slate-50">
           <div className="container">
-            <SectionHead eyebrow="How we work" title="Simple, transparent" accent="delivery">
-              Clear steps from the first conversation to a documented setup your team owns.
+            <SectionHead eyebrow="How we work" title="From first call" accent="to handover">
+              Three steps take you from the first conversation to a documented setup your team owns.
             </SectionHead>
             <div className="grid gap-6 md:grid-cols-3">
               {[
                 { step: '01', Art: FreeCall30, title: 'Free 30-min call', text: 'Understand your setup and goals.' },
-                { step: '02', Art: QuotationPricing, title: 'Written scope & price', text: 'Clear deliverables, zero surprises.' },
-                { step: '03', Art: RunbookDocs, title: 'Build, document & hand over', text: 'Clean setup you own completely.' },
+                { step: '02', Art: QuotationPricing, title: 'Written scope & price', text: 'We agree a written scope and price before work starts.' },
+                { step: '03', Art: RunbookDocs, title: 'Build, document & hand over', text: 'You receive documentation and admin access at handover.' },
               ].map((item) => (
                 <Card key={item.step}>
                   <CardContent>
@@ -228,8 +220,8 @@ export default function Home() {
         {/* Open source vs commercial */}
         <section className="section bg-white">
           <div className="container">
-            <SectionHead eyebrow="Open source & commercial" title="The right technology." accent="The right investment.">
-              We help businesses choose between open-source and commercial technology based on their requirements, security, scalability and budget.
+            <SectionHead eyebrow="Open source & commercial" title="Open-source or commercial," accent="chosen on your needs">
+              We recommend open-source or commercial solutions based on your requirements, security needs, growth plans and budget.
             </SectionHead>
             <div className="grid gap-6 md:grid-cols-2">
               {[
@@ -289,7 +281,7 @@ export default function Home() {
                         </dd>
                       </div>
                     </dl>
-                    <Link to={c.to} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
+                    <Link to={c.to} className="mt-4 inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-brand hover:underline">
                       {c.cta}
                     </Link>
                   </CardContent>
@@ -306,7 +298,7 @@ export default function Home() {
         <section className="section bg-slate-50">
           <div className="container">
             <SectionHead eyebrow="FAQ" title="Questions we" accent="often hear">
-              Short, honest answers. If yours is not here, ask on a free call.
+              Short answers. If yours is not here, ask on a free call.
             </SectionHead>
             <FaqList items={homeFaq} />
             <p className="mt-6 text-center text-sm text-slate-600">
@@ -316,7 +308,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick('whatsapp', 'faq')}
-                className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand hover:underline"
               >
                 Ask us on WhatsApp
               </a>
@@ -328,7 +320,7 @@ export default function Home() {
           <div className="container flex flex-col items-stretch gap-5 py-10 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-center sm:text-left">
               <h2 className="text-2xl font-semibold leading-[1.2] text-white sm:text-3xl sm:leading-[1.2]">Need help planning your IT?</h2>
-              <p className="mt-1.5 text-base leading-[1.6] text-slate-300">Book a free 30-minute call or estimate your IT costs.</p>
+              <p className="mt-1.5 text-base leading-[1.6] text-slate-300">Book a free 30-minute call or get a cost estimate.</p>
             </div>
             <div className="grid w-full grid-cols-1 gap-3 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:justify-end">
               <Button asChild size="lg" variant="accent" className="w-full sm:w-auto">

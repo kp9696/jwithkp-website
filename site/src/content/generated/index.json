@@ -2,15 +2,15 @@
   "docs": {
     "blog-how-to-setup-microsoft-365-in-your-organization": {
       "meta": {
-        "title": "How to Set Up Microsoft 365 for Your Business",
-        "description": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
+        "title": "Set Up Microsoft 365 for Your Business | JwithKP",
+        "description": "Set up Microsoft 365 for your business: buy a subscription, verify your domain, add DNS records, create users and switch on MFA, Teams and OneDrive.",
         "image": "/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
       },
       "hero": {
         "badge": "Microsoft 365",
         "h1": [
           "How to Set Up Microsoft 365 in Your Organization:",
-          "A Complete Step-by-Step Guide"
+          "A Step-by-Step Guide"
         ],
         "lead": "From choosing the right subscription and verifying your custom domain to configuring DNS, Exchange Online, Teams, OneDrive, SharePoint, and MFA security.",
         "meta": "Published December 7, 2026 | 7 min read",
@@ -22,15 +22,15 @@
       "article": {
         "datePublished": "2026-12-07",
         "dateModified": "2026-12-07",
-        "headline": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
+        "headline": "How to Set Up Microsoft 365 in Your Organization: A Step-by-Step Guide",
         "image": "https://www.jwithkp.com/images/og-blog-how-to-setup-microsoft-365-in-your-organization-1200x630.webp"
       },
       "faq": []
     },
     "blog-microsoft-365-vs-google-workspace": {
       "meta": {
-        "title": "Microsoft 365 vs Google Workspace: Business Guide | JwithKP",
-        "description": "Compare Microsoft 365 vs Google Workspace for small businesses across Outlook vs Gmail, Docs, Teams, Drive, security, pricing tiers, and migration.",
+        "title": "Microsoft 365 vs Google Workspace for Business | JwithKP",
+        "description": "Choose between Microsoft 365 and Google Workspace by comparing email, desktop and browser apps, security, licensing and migration for a small business.",
         "image": "/images/og-blog-microsoft-365-vs-google-workspace-1200x630.webp"
       },
       "hero": {
@@ -77,8 +77,8 @@
     },
     "blog-microsoft-365-india": {
       "meta": {
-        "title": "Microsoft 365 for Indian Businesses: Plans & Setup | JwithKP",
-        "description": "Compare Microsoft 365 Business Basic, Standard and Premium for Indian businesses. INR pricing, GST, tenant setup, email migration and security explained.",
+        "title": "Microsoft 365 Plans and Setup in India | JwithKP",
+        "description": "Pick a Microsoft 365 plan for your Indian business, plan the tenant setup, move email from Gmail and check the licensing and GST points before you buy.",
         "image": "/images/og-blog-microsoft-365-india-1200x630.webp"
       },
       "hero": {
@@ -122,7 +122,7 @@
     "blog-cybersecurity-best-practices-2026": {
       "meta": {
         "title": "10 Cybersecurity Best Practices for 2026 | JwithKP",
-        "description": "Discover 10 cybersecurity best practices for businesses in 2026, including MFA, endpoint security, ransomware protection, network security, and monitoring.",
+        "description": "Put 10 cybersecurity practices in place in 2026: MFA, endpoint security, ransomware protection, network security, monitoring and incident response.",
         "image": "/images/og-blog-cybersecurity-best-practices-2026-1200x630.webp"
       },
       "hero": {
@@ -168,17 +168,17 @@
     },
     "blog-jwithkp-hrms-pricing": {
       "meta": {
-        "title": "HRMS Pricing: Simple, Transparent Plans | JwithKP",
-        "description": "Explore JwithKP HRMS pricing across Free, Growth, Scale and Enterprise plans, with clear features and employee limits. Compare plans.",
+        "title": "JwithKP HRMS Plans and Pricing | JwithKP",
+        "description": "Compare the JwithKP HRMS Free, Growth, Scale and Enterprise plans, their employee limits and features, and see which plan fits your headcount.",
         "image": "/images/og-blog-jwithkp-hrms-pricing-1200x630.webp"
       },
       "hero": {
-        "badge": "HRMS Pricing",
+        "badge": "HRMS",
         "h1": [
           "JwithKP HRMS Pricing: Simple, Transparent Plans",
           ""
         ],
-        "lead": "Choosing an HRMS should not feel like solving a puzzle. We built JwithKP HRMS to give growing teams powerful HR tools with clear, predictable pricing.",
+        "lead": "Choosing an HRMS should not feel like solving a puzzle. We built JwithKP HRMS to give growing teams practical HR tools with clear, predictable pricing.",
         "meta": "Published April 27, 2026 | 4 min read",
         "topics": [
           "hrms"
@@ -224,7 +224,7 @@
     "blog-nextcloud-vs-microsoft365": {
       "meta": {
         "title": "Nextcloud vs Microsoft 365 for Indian Businesses | JwithKP",
-        "description": "Compare Nextcloud and Microsoft 365 from a business perspective including cost, control, collaboration experience, and support considerations.",
+        "description": "Compare Nextcloud and Microsoft 365 on data control, recurring cost, collaboration and support effort, so you can choose what suits your business.",
         "image": "/images/og-blog-nextcloud-vs-microsoft365-1200x630.webp"
       },
       "hero": {
@@ -269,14 +269,14 @@
     },
     "blog-ntopng-network-monitoring": {
       "meta": {
-        "title": "ntopng: Network Traffic Monitoring Guide | JwithKP",
-        "description": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify unusual activity, and improve visibility across modern IT environments.",
+        "title": "ntopng Network Traffic Monitoring for Business | JwithKP",
+        "description": "See what ntopng shows about your network traffic, bandwidth use and top talkers, and decide whether it suits your business network.",
         "image": "/images/og-blog-ntopng-network-monitoring-1200x630.webp"
       },
       "hero": {
-        "badge": "Network Monitoring",
+        "badge": "Network monitoring",
         "h1": [
-          "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
+          "ntopng: A Network Traffic Monitoring and Analysis Tool",
           ""
         ],
         "lead": "For businesses that want better visibility into their network, ntopng is a practical way to monitor traffic, analyze bandwidth, identify top talkers, and improve operational awareness without stepping into unnecessary complexity.",
@@ -289,7 +289,7 @@
       "article": {
         "datePublished": "2026-04-06",
         "dateModified": "2026-04-06",
-        "headline": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
+        "headline": "ntopng: A Network Traffic Monitoring and Analysis Tool",
         "image": "https://www.jwithkp.com/images/og-blog-ntopng-network-monitoring-1200x630.webp"
       },
       "faq": [
@@ -317,14 +317,14 @@
     },
     "blog-open-source-startup-cost-savings": {
       "meta": {
-        "title": "How Open Source Helps Startups Cut IT Costs | JwithKP",
-        "description": "Learn how startups can reduce software and infrastructure costs with open-source tools while maintaining security, flexibility, and scalability.",
+        "title": "Open-source Solutions for Startup IT Costs | JwithKP",
+        "description": "Decide where open-source solutions can lower a startup's software and infrastructure costs, and where they cannot, without weakening security or performance.",
         "image": "/images/og-blog-open-source-startup-cost-savings-1200x630.webp"
       },
       "hero": {
-        "badge": "Cost Optimization",
+        "badge": "Cost optimization",
         "h1": [
-          "How Open Source Helps Startups Save Costs Without Cutting Corners",
+          "How Open-source Solutions Help Startups Save Costs Without Cutting Corners",
           ""
         ],
         "lead": "Startups rarely have the luxury of waste. Every software decision affects runway, hiring flexibility, and speed of execution. Open-source tools can reduce cost pressure significantly, but the bigger advantage is that they often give startups more control, faster experimentation, and better long-term flexibility when used properly.",
@@ -344,8 +344,8 @@
     },
     "blog-proxmox-vmware-alternative": {
       "meta": {
-        "title": "Why Proxmox Is a Strong VMware Alternative | JwithKP",
-        "description": "Learn when Proxmox is a strong VMware alternative, what to evaluate before migration, and how Indian businesses can think about virtualization cost and control.",
+        "title": "Proxmox as a VMware Alternative in India | JwithKP",
+        "description": "Decide whether Proxmox can replace VMware in your business: where it fits, what to check before you migrate and how to look at savings beyond the license.",
         "image": "/images/og-blog-proxmox-vmware-alternative-1200x630.webp"
       },
       "hero": {
@@ -369,8 +369,8 @@
       },
       "faq": [
         {
-          "q": "Can Proxmox completely replace VMware ESXi in production?",
-          "a": "Yes. Proxmox VE combines enterprise KVM virtualization, LXC containers, High-Availability clustering, and native Proxmox Backup Server integration, matching VMware capabilities for SMBs and mid-market enterprises."
+          "q": "Can Proxmox replace VMware ESXi in production?",
+          "a": "For many SMB and mid-market workloads, yes. Proxmox VE combines KVM virtualization, LXC containers, high-availability clustering and Proxmox Backup Server integration. Check your own requirements, such as storage, support and tooling, before you commit."
         },
         {
           "q": "How much can Indian businesses save by migrating from VMware to Proxmox?",
@@ -384,8 +384,8 @@
     },
     "blog-top-15-hrms-features": {
       "meta": {
-        "title": "Top 15 HRMS Features Every Company Needs | JwithKP",
-        "description": "Discover 15 essential HRMS features for 2026, including payroll, attendance, leave management, cloud HRMS, and compliance tools for growing businesses.",
+        "title": "Top 15 HRMS Features to Look For | JwithKP",
+        "description": "Pick the HRMS features you need from a list of 15, from payroll, attendance and leave to recruitment, performance, compliance and security.",
         "image": "/images/og-blog-top-15-hrms-features-1200x630.webp"
       },
       "hero": {
@@ -394,7 +394,7 @@
           "Top 15 HRMS Features Every Company Needs in 2026",
           ""
         ],
-        "lead": "A complete guide for modern businesses evaluating HR software — covering the features that separate a capable HRMS from one that simply adds another layer of admin work.",
+        "lead": "A guide for modern businesses evaluating HR software — covering the features that separate a capable HRMS from one that simply adds another layer of admin work.",
         "meta": "Published July 16, 2026 | 8 min read",
         "topics": [
           "hrms"
@@ -431,8 +431,8 @@
     },
     "blog-wazuh-security-smb": {
       "meta": {
-        "title": "How Wazuh Improves SMB Security Affordably | JwithKP",
-        "description": "A practical guide to using Wazuh for security visibility, alerting and monitoring in a small business, without the cost of larger SIEM platforms.",
+        "title": "Wazuh for SMB Security Monitoring | JwithKP",
+        "description": "Decide whether Wazuh fits your business and how to roll it out: endpoint visibility, alerting and file integrity monitoring, plus the planning it needs.",
         "image": "/images/og-blog-wazuh-security-smb-1200x630.webp"
       },
       "hero": {
@@ -498,8 +498,8 @@
     },
     "technologies": {
       "meta": {
-        "title": "Technologies: Enterprise & Open Source | JwithKP",
-        "description": "Explore JwithKP technologies for virtualization, security, collaboration, monitoring, networking, backup, analytics, and business systems.",
+        "title": "Technologies: Open Source and Commercial | JwithKP",
+        "description": "The open-source and commercial technologies we use for virtualization, security, collaboration, monitoring, networking, backup and business systems.",
         "image": "/images/tech-visual-2.webp"
       },
       "hero": {
@@ -639,8 +639,8 @@
     },
     "blog-create-azure-network-connection-windows-365": {
       "meta": {
-        "title": "Create an Azure Network Connection for Windows 365 | JwithKP",
-        "description": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Intune: prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
+        "title": "Azure Network Connection for Windows 365 | JwithKP",
+        "description": "Create an Azure Network Connection in Intune so Windows 365 Cloud PCs reach your VNet: prerequisites, subnet setup, Hybrid Entra Join and health checks.",
         "image": "/images/w365-anc-overview.webp"
       },
       "hero": {
@@ -660,24 +660,24 @@
       "article": {
         "datePublished": "2026-12-09",
         "dateModified": "2026-12-09",
-        "headline": "How to Create an Azure Network Connection (ANC) for Windows 365 Cloud PCs",
+        "headline": "How to Create an Azure Network Connection for Windows 365 Cloud PCs",
         "image": "/images/w365-anc-overview.webp"
       },
       "faq": []
     },
     "blog-install-configure-nextcloud-ubuntu": {
       "meta": {
-        "title": "Install & Configure Nextcloud on Ubuntu Server | JwithKP",
-        "description": "Complete step-by-step guide to installing Nextcloud 35.0.3 on Ubuntu Server 24.04 LTS with Apache, PHP, MariaDB, Redis caching, HTTPS and security hardening.",
+        "title": "Install Nextcloud on Ubuntu Server 24.04 | JwithKP",
+        "description": "Install Nextcloud 35.0.3 on Ubuntu Server 24.04 LTS with Apache, PHP, MariaDB, Redis and Let’s Encrypt HTTPS, then back it up and harden it.",
         "image": "/images/nextcloud-featured.webp"
       },
       "hero": {
-        "badge": "Open Source · Private Cloud",
+        "badge": "Open source · Private cloud",
         "h1": [
           "How to Install and Configure Nextcloud",
           "on Ubuntu Server 24.04 LTS"
         ],
-        "lead": "Complete step-by-step guide covering Nextcloud 35.0.3 prerequisites, SHA256 verification, Apache, PHP, MariaDB, HTTPS, Redis caching, backups and hardening.",
+        "lead": "A step-by-step guide covering Nextcloud 35.0.3 prerequisites, SHA256 verification, Apache, PHP, MariaDB, HTTPS, Redis caching, backups and hardening.",
         "meta": "Published December 10, 2026 | 4 min read",
         "topics": [
           "open-source",
@@ -688,24 +688,24 @@
       "article": {
         "datePublished": "2026-12-10",
         "dateModified": "2026-12-10",
-        "headline": "How to Install and Configure Nextcloud on Ubuntu Server – Complete Step-by-Step Guide",
+        "headline": "How to Install and Configure Nextcloud on Ubuntu Server 24.04 LTS",
         "image": "/images/nextcloud-featured.webp"
       },
       "faq": []
     },
     "blog-install-proxmox-ve-bare-metal-server": {
       "meta": {
-        "title": "Install & Configure Proxmox VE on Bare Metal | JwithKP",
-        "description": "Install Proxmox VE 9.3 on bare metal: ISO checks, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA. Step-by-step admin guide.",
+        "title": "Install Proxmox VE 9.3 on a Bare-Metal Server | JwithKP",
+        "description": "Install Proxmox VE 9.3 on bare metal, set up vmbr0 networking and LVM-thin or ZFS storage, create VMs, run PBS backups and build a 3-node HA cluster.",
         "image": "/images/proxmox-featured.webp"
       },
       "hero": {
-        "badge": "Virtualization · Open Source",
+        "badge": "Virtualization · Open source",
         "h1": [
           "How to Install and Configure Proxmox VE",
           "on a Bare-Metal Server"
         ],
-        "lead": "Complete step-by-step administrator guide covering Proxmox VE 9.3 installation, Linux bridges (vmbr0), LVM-thin/ZFS storage, VM templates, PBS backups and 3-node HA.",
+        "lead": "A step-by-step administrator guide covering Proxmox VE 9.3 installation, Linux bridges (vmbr0), LVM-thin/ZFS storage, VM templates, PBS backups and 3-node HA.",
         "meta": "Published December 10, 2026 | Updated December 11, 2026 | 14 min read",
         "topics": [
           "virtualization",
@@ -715,24 +715,24 @@
       "article": {
         "datePublished": "2026-12-10",
         "dateModified": "2026-12-11",
-        "headline": "How to Install and Configure Proxmox VE on a Bare-Metal Server – Complete Step-by-Step Guide",
+        "headline": "How to Install and Configure Proxmox VE on a Bare-Metal Server",
         "image": "/images/proxmox-featured.webp"
       },
       "faq": []
     },
     "blog-install-configure-wazuh-siem-ubuntu-server": {
       "meta": {
-        "title": "Install & Configure Wazuh SIEM on Ubuntu 24.04 | JwithKP",
-        "description": "Install and configure Wazuh 4.14 SIEM on Ubuntu 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+        "title": "Install Wazuh SIEM on Ubuntu 24.04 | JwithKP",
+        "description": "Install Wazuh 4.14 on one Ubuntu 24.04 LTS server, add Linux and Windows agents, and set up FIM, SCA, vulnerability detection and hardening.",
         "image": "/images/wazuh-featured.webp"
       },
       "hero": {
-        "badge": "Cybersecurity · Open Source",
+        "badge": "Cybersecurity · Open source",
         "h1": [
           "How to Install and Configure Wazuh SIEM",
           "on Ubuntu Server 24.04"
         ],
-        "lead": "Complete step-by-step guide covering Wazuh 4.14 all-in-one installation on Ubuntu 24.04 LTS, Linux and Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+        "lead": "A step-by-step guide covering Wazuh 4.14 all-in-one installation on Ubuntu 24.04 LTS, Linux and Windows agents, FIM, SCA, vulnerability detection, and hardening.",
         "meta": "Published December 14, 2026 | 10 min read",
         "topics": [
           "security",
@@ -743,7 +743,7 @@
       "article": {
         "datePublished": "2026-12-14",
         "dateModified": "2026-12-14",
-        "headline": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04 – Complete Step-by-Step Guide",
+        "headline": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04",
         "image": "/images/wazuh-featured.webp"
       },
       "faq": [
@@ -771,17 +771,17 @@
     },
     "blog-install-configure-proxmox-backup-server": {
       "meta": {
-        "title": "Install Proxmox Backup Server on Debian | JwithKP",
-        "description": "Install Proxmox Backup Server 4.2 on Debian 13 (Trixie): ISO vs Debian APT, datastores, Proxmox VE integration, encryption, verify, prune, GC, and remote sync.",
+        "title": "Install Proxmox Backup Server 4.2 on Debian 13 | JwithKP",
+        "description": "Install Proxmox Backup Server 4.2 on Debian 13, add datastores, connect Proxmox VE, then set up encryption, verify, prune, GC and remote sync jobs.",
         "image": "/images/pbs-featured.webp"
       },
       "hero": {
-        "badge": "Virtualization · Open Source",
+        "badge": "Virtualization · Open source",
         "h1": [
           "How to Install and Configure Proxmox Backup Server",
           "on Debian"
         ],
-        "lead": "Complete step-by-step administrator guide covering PBS 4.2 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
+        "lead": "A step-by-step administrator guide covering PBS 4.2 on Debian 13 (Trixie), dedicated datastores, Proxmox VE integration, verification, pruning, GC, encryption, and off-site sync.",
         "meta": "Published December 14, 2026 | 11 min read",
         "topics": [
           "virtualization",
@@ -792,7 +792,7 @@
       "article": {
         "datePublished": "2026-12-14",
         "dateModified": "2026-12-14",
-        "headline": "How to Install and Configure Proxmox Backup Server on Debian – Complete Step-by-Step Guide",
+        "headline": "How to Install and Configure Proxmox Backup Server on Debian",
         "image": "/images/pbs-featured.webp"
       },
       "faq": [
@@ -820,17 +820,17 @@
     },
     "blog-install-configure-zabbix-ubuntu-server": {
       "meta": {
-        "title": "Install Zabbix on Ubuntu 24.04: Complete Guide",
-        "description": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
+        "title": "Install Zabbix 8.0 LTS on Ubuntu 24.04 | JwithKP",
+        "description": "Install Zabbix 8.0 LTS on Ubuntu 24.04, add Linux and Windows hosts, set up triggers and alerts, build dashboards and harden the server.",
         "image": "/images/zabbix-featured.webp"
       },
       "hero": {
-        "badge": "Monitoring · Open Source",
+        "badge": "Monitoring · Open source",
         "h1": [
           "How to Install and Configure Zabbix",
           "on Ubuntu Server 24.04"
         ],
-        "lead": "Complete step-by-step Zabbix 8.0 LTS guide on Ubuntu 24.04 with MariaDB, Apache, Linux & Windows Agent setup, triggers, dashboards, and hardening.",
+        "lead": "Step-by-step Zabbix 8.0 LTS guide on Ubuntu 24.04 with MariaDB, Apache, Linux & Windows Agent setup, triggers, dashboards, and hardening.",
         "meta": "Published December 14, 2026 | 22 min read",
         "topics": [
           "monitoring",
@@ -880,12 +880,12 @@
     },
     "blog-deploy-fortigate-firewall-smb-200-users": {
       "meta": {
-        "title": "FortiGate Firewall for SMBs: 200-User Deployment",
-        "description": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
+        "title": "FortiGate Firewall Deployment for 200 Users | JwithKP",
+        "description": "Plan a FortiGate deployment for up to 200 users: choose the model, set up VLANs and policies, add IPsec VPN, SD-WAN and HA, and test before go-live.",
         "image": "/images/fortigate-smb-featured.webp"
       },
       "hero": {
-        "badge": "Network Security · Fortinet",
+        "badge": "Network security · Fortinet",
         "h1": [
           "How to Deploy FortiGate Firewall",
           "for a Small Business with Up to 200 Users"
@@ -943,10 +943,10 @@
   "cards": [
     {
       "slug": "blog-deploy-fortigate-firewall-smb-200-users",
-      "tag": "Network Security · Fortinet",
+      "tag": "Network security · Fortinet",
       "meta": "69 min read",
       "title": "How to Deploy FortiGate Firewall for SMBs (Up to 200 Users)",
-      "excerpt": "Learn how to deploy FortiGate firewall for SMBs with up to 200 users. Explore model selection, VLANs, VPN, security policies, SD-WAN and HA.",
+      "excerpt": "Plan a FortiGate firewall for up to 200 users: model, VLANs, policy, IPsec VPN, SD-WAN and HA.",
       "image": "/images/fortigate-smb-featured.webp",
       "alt": "Isometric illustration of a FortiGate firewall protecting employee, guest, server, and internet network segments for a small business",
       "topics": [
@@ -957,10 +957,10 @@
     },
     {
       "slug": "blog-install-configure-zabbix-ubuntu-server",
-      "tag": "Monitoring · Open Source",
+      "tag": "Monitoring · Open source",
       "meta": "22 min read",
       "title": "How to Install and Configure Zabbix on Ubuntu Server 24.04",
-      "excerpt": "Learn how to install Zabbix on Ubuntu Server 24.04, configure monitoring, connect Linux and Windows agents, set alerts and secure your infrastructure.",
+      "excerpt": "Install Zabbix 8.0 LTS on Ubuntu 24.04, monitor hosts and send alerts when something fails.",
       "image": "/images/zabbix-featured.webp",
       "alt": "Isometric illustration of a central Zabbix monitoring server on Ubuntu collecting metrics from Linux, Windows, and network devices",
       "topics": [
@@ -970,10 +970,10 @@
     },
     {
       "slug": "blog-install-configure-proxmox-backup-server",
-      "tag": "Virtualization · Open Source",
+      "tag": "Virtualization · Open source",
       "meta": "11 min read",
       "title": "How to Install and Configure Proxmox Backup Server on Debian",
-      "excerpt": "Step-by-step Proxmox Backup Server 4.2 setup on Debian 13 (Trixie): datastores, Proxmox VE integration, verify, prune, GC, encryption, and remote sync.",
+      "excerpt": "Install PBS 4.2 on Debian 13 with datastores, Proxmox VE integration, encryption and remote sync.",
       "image": "/images/pbs-featured.webp",
       "alt": "Isometric illustration of a Proxmox VE virtualization cluster sending encrypted backup chunks over TLS to a dedicated Proxmox Backup Server on Debian",
       "topics": [
@@ -984,10 +984,10 @@
     },
     {
       "slug": "blog-install-configure-wazuh-siem-ubuntu-server",
-      "tag": "Cybersecurity · Open Source",
+      "tag": "Cybersecurity · Open source",
       "meta": "10 min read",
       "title": "How to Install and Configure Wazuh SIEM on Ubuntu Server 24.04",
-      "excerpt": "Step-by-step Wazuh 4.14 installation on Ubuntu 24.04 LTS: all-in-one setup, Linux & Windows agents, FIM, SCA, vulnerability detection, and hardening.",
+      "excerpt": "Install Wazuh 4.14 on Ubuntu 24.04 with Linux and Windows agents, FIM, SCA and hardening.",
       "image": "/images/wazuh-featured.webp",
       "alt": "Isometric illustration of a central Wazuh SIEM server on Ubuntu receiving encrypted security telemetry from Linux, Windows, and cloud endpoints",
       "topics": [
@@ -998,10 +998,10 @@
     },
     {
       "slug": "blog-install-proxmox-ve-bare-metal-server",
-      "tag": "Virtualization · Open Source",
+      "tag": "Virtualization · Open source",
       "meta": "14 min read",
       "title": "How to Install and Configure Proxmox VE on a Bare-Metal Server",
-      "excerpt": "Step-by-step Proxmox VE 9.3 bare-metal install: ISO check, vmbr0 networking, LVM-thin/ZFS storage, VMs, PBS backups, and 3-node HA.",
+      "excerpt": "Install Proxmox VE 9.3 on bare metal with vmbr0 networking, storage, VMs, PBS backups and 3-node HA.",
       "image": "/images/proxmox-featured.webp",
       "alt": "Proxmox VE bare-metal virtualization server running VMs and containers",
       "topics": [
@@ -1011,10 +1011,10 @@
     },
     {
       "slug": "blog-install-configure-nextcloud-ubuntu",
-      "tag": "Open Source · Private Cloud",
+      "tag": "Open source · Private cloud",
       "meta": "December 10, 2026 · 4 min read",
       "title": "How to Install and Configure Nextcloud on Ubuntu Server",
-      "excerpt": "Step-by-step Nextcloud 35.0.3 deployment on Ubuntu 24.04 LTS with Apache, PHP, MariaDB, Redis caching, Let’s Encrypt HTTPS and backup hardening.",
+      "excerpt": "Install Nextcloud 35.0.3 on Ubuntu 24.04 LTS with Apache, PHP, MariaDB, Redis and HTTPS.",
       "image": "/images/nextcloud-featured.webp",
       "alt": "Nextcloud private cloud architecture on Ubuntu Server 24.04 LTS",
       "topics": [
@@ -1028,7 +1028,7 @@
       "tag": "Microsoft Azure · Windows 365",
       "meta": "December 9, 2026 · 5 min read",
       "title": "How to Create an Azure Network Connection for Windows 365",
-      "excerpt": "Configure an Azure Network Connection (ANC) for Windows 365 Cloud PCs in Microsoft Intune — prerequisites, VNet/subnet setup, Hybrid Join and health checks.",
+      "excerpt": "Set up an Azure Network Connection in Intune so Cloud PCs can reach your VNet.",
       "image": "/images/w365-anc-overview.webp",
       "alt": "Windows 365 Cloud PC connected to an Azure Virtual Network via Azure Network Connection",
       "topics": [
@@ -1041,8 +1041,8 @@
       "slug": "blog-how-to-setup-microsoft-365-in-your-organization",
       "tag": "Microsoft 365",
       "meta": "Microsoft 365 December 7, 2026",
-      "title": "How to Set Up Microsoft 365 in Your Organization: A Complete Step-by-Step Guide",
-      "excerpt": "Learn how to set up Microsoft 365 for your organization, including domain, DNS, business email, users, Teams, OneDrive, and security.",
+      "title": "How to Set Up Microsoft 365 in Your Organization: A Step-by-Step Guide",
+      "excerpt": "Buy a plan, verify your domain, set up DNS, users, Teams and OneDrive, and turn on MFA.",
       "image": "/images/m365-guide-hero-1200.webp",
       "alt": "Microsoft 365 business productivity environment showing a professional office workspace",
       "topics": [
@@ -1055,7 +1055,7 @@
       "tag": "Productivity",
       "meta": "Productivity December 2, 2026",
       "title": "Microsoft 365 vs Google Workspace: Which Is Better for Small Businesses?",
-      "excerpt": "Compare Microsoft 365 vs Google Workspace on email, desktop vs browser apps, security, licensing, and migration.",
+      "excerpt": "Compare Microsoft 365 and Google Workspace on email, apps, security, licensing and migration.",
       "image": "/images/m365-vs-gw-hero-1200.webp",
       "alt": "Microsoft 365 vs Google Workspace comparison overview",
       "topics": [
@@ -1068,7 +1068,7 @@
       "tag": "Microsoft 365",
       "meta": "Microsoft 365 December 1, 2026",
       "title": "Microsoft 365 for Indian Businesses: Plans, Setup and Migration",
-      "excerpt": "Which plan fits your team, what a proper setup covers, how to migrate from Gmail without losing email, and what to watch for on licensing and compliance.",
+      "excerpt": "Choose a plan, set up your tenant, move email from Gmail and check licensing and GST.",
       "image": "/images/custom-cloud-collab-800.webp",
       "alt": "Microsoft 365 collaboration tools for Indian businesses",
       "topics": [
@@ -1081,7 +1081,7 @@
       "tag": "Cybersecurity",
       "meta": "Cybersecurity July 17, 2026",
       "title": "Top 10 Cybersecurity Best Practices Every Business Should Follow in 2026",
-      "excerpt": "From MFA and endpoint security to ransomware protection and incident response — a complete cybersecurity guide for businesses of all sizes.",
+      "excerpt": "Ten practices to put in place in 2026, from MFA and endpoint security to ransomware protection.",
       "image": "/images/custom-security-ops-1400.webp",
       "alt": "Top 10 cybersecurity best practices for businesses in 2026",
       "topics": [
@@ -1093,7 +1093,7 @@
       "tag": "HRMS",
       "meta": "HRMS July 16, 2026",
       "title": "Top 15 HRMS Features Every Company Needs in 2026",
-      "excerpt": "A complete guide to the must-have HRMS features — covering payroll, attendance, leave, recruitment, performance management, compliance, and security for modern businesses.",
+      "excerpt": "The 15 HRMS features to check, from payroll and attendance to compliance and security.",
       "image": "/images/tech-visual-2-960.webp",
       "alt": "Top 15 HRMS features every company needs in 2026",
       "topics": [
@@ -1105,7 +1105,7 @@
       "tag": "HRMS",
       "meta": "HRMS April 27, 2026",
       "title": "JwithKP HRMS Pricing: Simple, Transparent Plans",
-      "excerpt": "A complete breakdown of Free, Growth, Scale, and Enterprise plans with clear features, employee limits, and no surprise add-ons.",
+      "excerpt": "Free, Growth, Scale and Enterprise plans with features and employee limits.",
       "image": "/images/custom-hero-security-1200.webp",
       "alt": "HRMS pricing and workforce management overview",
       "topics": [
@@ -1114,10 +1114,10 @@
     },
     {
       "slug": "blog-ntopng-network-monitoring",
-      "tag": "Network Monitoring",
+      "tag": "Network monitoring",
       "meta": "Network Monitoring April 6, 2026",
-      "title": "ntopng: A Powerful Network Traffic Monitoring and Analysis Tool",
-      "excerpt": "Learn how ntopng helps businesses monitor network traffic, analyze bandwidth, identify top talkers, and improve operational visibility.",
+      "title": "ntopng: A Network Traffic Monitoring and Analysis Tool",
+      "excerpt": "See traffic flows, bandwidth use and top talkers on your network, and decide if ntopng fits.",
       "image": "/images/custom-traffic-monitor-1200.webp",
       "alt": "ntopng traffic analytics dashboard screenshot",
       "topics": [
@@ -1127,10 +1127,10 @@
     },
     {
       "slug": "blog-open-source-startup-cost-savings",
-      "tag": "Cost Optimization",
+      "tag": "Cost optimization",
       "meta": "Cost Optimization April 2, 2026",
       "title": "How Open-source Solutions Help Startups Save Costs Without Cutting Corners",
-      "excerpt": "A startup-focused look at where open-source tools reduce software spend, improve flexibility, and support secure scaling without unnecessary license overhead.",
+      "excerpt": "Where open-source solutions lower software spend for a startup, and where they do not.",
       "image": "/images/custom-cloud-collab-800.webp",
       "alt": "Startup team working with open-source infrastructure",
       "topics": [
@@ -1143,7 +1143,7 @@
       "tag": "Infrastructure",
       "meta": "Infrastructure March 30, 2026",
       "title": "Why Proxmox Is a Strong VMware Alternative for Indian Businesses",
-      "excerpt": "A practical look at where Proxmox fits best, what businesses should evaluate before migration, and how to think about savings beyond the license line item.",
+      "excerpt": "Decide if Proxmox can replace VMware: where it fits and what to check before you migrate.",
       "image": "/images/custom-hero-infra-1200.webp",
       "alt": "Virtualization server infrastructure",
       "topics": [
@@ -1156,7 +1156,7 @@
       "tag": "Security",
       "meta": "Security March 30, 2026",
       "title": "How Wazuh Helps SMBs Improve Security Without Splunk-Level Spend",
-      "excerpt": "Understand where Wazuh adds value, where it needs planning, and how to approach SIEM and endpoint visibility with realistic operational expectations.",
+      "excerpt": "Decide whether Wazuh fits your business and what it takes to roll out and keep alerts useful.",
       "image": "/images/wazuh.webp",
       "alt": "Security monitoring dashboards",
       "topics": [
@@ -1169,7 +1169,7 @@
       "tag": "Collaboration",
       "meta": "Collaboration March 30, 2026",
       "title": "Nextcloud vs Microsoft 365 for Indian Businesses: How to Choose",
-      "excerpt": "A business-first comparison of data control, recurring cost, collaboration experience, user expectations, and support complexity.",
+      "excerpt": "Compare data control, recurring cost, collaboration and support effort before you choose.",
       "image": "/images/nextcloud.jpg",
       "alt": "Cloud and self-hosted collaboration systems",
       "topics": [

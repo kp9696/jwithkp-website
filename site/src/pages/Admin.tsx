@@ -167,7 +167,7 @@ function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
                   <textarea rows={4} className={`${field} mt-1`} value={notes} onChange={(e) => setNotes(e.target.value)} />
                 </label>
                 <div className="flex items-center gap-3"><Button size="sm" onClick={() => patch({ notes })}>Save notes</Button><span role="status" className="text-slate-500">{saved}</span></div>
-                {open.updated_by && <p className="text-xs text-slate-400">Last updated by {open.updated_by}, {when(open.updated_at)}</p>}
+                {open.updated_by && <p className="text-xs text-slate-600">Last updated by {open.updated_by}, {when(open.updated_at)}</p>}
               </div>
             )}
           </CardContent>

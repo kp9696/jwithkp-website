@@ -1,13 +1,30 @@
+import type { ComponentType } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { HtmlContent } from '@/components/HtmlContent'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CtaBanner, FaqList, PageHero } from '@/components/sections/common'
+import { Firewall, NetworkNodes } from '@/components/illustrations/SpotLibraryIT'
+import { MonitoringDashboard } from '@/components/illustrations/SpotLibraryIT2'
+import { Backup321, VirtualMachines } from '@/components/illustrations/SpotLibraryITSvc2'
+import { EmailMigration, IncidentReport6h, SelfHostedFiles } from '@/components/illustrations/SpotLibraryJwithkp2'
 import { CTA_LABELS } from '@/content/conventions'
 import { docs, postCards, postSlugs } from '@/content/docs'
 import { useHtml } from '@/lib/content'
 import NotFound from '@/pages/NotFound'
+
+const HEADER_SPOTS: Record<string, ComponentType<{ className?: string }>> = {
+  'blog-install-configure-nextcloud-ubuntu': SelfHostedFiles,
+  'blog-install-proxmox-ve-bare-metal-server': VirtualMachines,
+  'blog-install-configure-proxmox-backup-server': Backup321,
+  'blog-microsoft-365-india': EmailMigration,
+  'blog-how-to-setup-microsoft-365-in-your-organization': EmailMigration,
+  'blog-ntopng-network-monitoring': NetworkNodes,
+  'blog-install-configure-wazuh-siem-ubuntu-server': IncidentReport6h,
+  'blog-deploy-fortigate-firewall-smb-200-users': Firewall,
+  'blog-install-configure-zabbix-ubuntu-server': MonitoringDashboard,
+}
 
 const ENHANCED_CODE_SLUGS = new Set([
   'blog-install-proxmox-ve-bare-metal-server',
@@ -73,14 +90,15 @@ export default function BlogPost({ slug }: { slug: string }) {
     .map((x) => x.c)
 
   const h1 = d.hero.h1 ?? [(d.article.headline ?? d.meta.title).replace(/\s*\|\s*JwithKP$/i, ''), '']
+  const HeaderSpot = HEADER_SPOTS[slug]
   return (
     <Layout>
-      <PageHero eyebrow={d.hero.badge || 'Insights'} title={`${h1[0]} ${h1[1]}`.trim()} lead={d.hero.lead ?? d.meta.description} crumbs={[{ label: 'Insights', to: '/insights' }, { label: h1[0].length > 48 ? `${h1[0].slice(0, 45)}…` : h1[0] }]}>
+      <PageHero eyebrow={d.hero.badge || 'Insights'} title={`${h1[0]} ${h1[1]}`.trim()} lead={d.hero.lead ?? d.meta.description} crumbs={[{ label: 'Insights', to: '/insights' }, { label: h1[0].length > 48 ? `${h1[0].slice(0, 45)}…` : h1[0] }]} visual={HeaderSpot ? <HeaderSpot className="w-full max-w-[200px]" /> : undefined}>
         {d.hero.meta && <p className="text-sm text-slate-400">{d.hero.meta}</p>}
       </PageHero>
       <article className="section">
         <div className="container max-w-3xl">
-          <Link to="/insights" className="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand">
+          <Link to="/insights" className="mb-6 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All articles
           </Link>
           {html ? (

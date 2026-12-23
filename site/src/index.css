@@ -4,16 +4,23 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-white font-sans text-slate-700 antialiased; }
-  h1, h2, h3, h4 { @apply font-semibold tracking-tight text-navy; }
+  body { @apply bg-surface font-sans text-base leading-[1.6] text-slate-700 antialiased; }
+  h1, h2 { @apply font-bold tracking-tight text-navy; text-wrap: balance; }
+  h3, h4 { @apply font-semibold tracking-tight text-navy; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  label { @apply font-medium; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+  .bg-navy :focus-visible, header :focus-visible, footer :focus-visible { @apply outline-cyan2; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 }
 @layer components {
   .section { @apply py-16 sm:py-20; }
-  .eyebrow { @apply mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-brand; }
+  .bg-hero-navy { background-color: #0B1428; background-image: radial-gradient(ellipse at top right, rgb(37 99 235 / 0.35), transparent 55%); }
+  .bg-banner-navy { background-color: #0B1428; background-image: radial-gradient(ellipse at top left, rgb(34 211 238 / 0.22), transparent 50%); }
+  .eyebrow { @apply mb-3 inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand; }
   .eyebrow-dark { @apply text-cyan2; }
-  .h2 { @apply text-3xl font-semibold leading-[1.2] md:text-4xl md:leading-[1.2]; }
+  .h1-fluid { font-size: clamp(2rem, 1.53rem + 2vw, 3.25rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .h2 { font-size: clamp(1.75rem, 1.45rem + 1.25vw, 2.25rem); line-height: 1.2; @apply font-bold; }
   .lead { @apply text-base leading-[1.6] text-slate-600 sm:text-lg sm:leading-[1.6]; }
 }
 
@@ -30,7 +37,8 @@
 /* Converted long-form content (blog posts, projects, legal pages ...): typography plus a few card/grid helpers. */
 @layer components {
   .legacy { @apply prose prose-lg prose-slate max-w-none prose-headings:scroll-mt-24 prose-headings:text-navy prose-a:text-brand prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-th:text-navy; }
-  .legacy h2 { @apply mt-12 text-3xl font-semibold leading-tight sm:text-4xl; }
+  .legacy > p, .legacy > ul, .legacy > ol, .legacy > div > p, .legacy > div > ul, .legacy > div > ol { max-width: 70ch; }
+  .legacy h2 { @apply mt-12 text-3xl font-bold leading-tight sm:text-4xl; }
   .legacy .c-head { @apply mx-auto my-12 max-w-3xl text-center; }
   .legacy .c-head h2 { @apply mt-0 text-3xl font-semibold text-navy sm:text-4xl; }
   .legacy .c-head p { @apply mt-3 text-lg text-slate-600; }
@@ -62,7 +70,8 @@
   .legacy .c-btn { @apply inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-brand-dark hover:no-underline; }
   .legacy .c-checks { @apply list-none pl-0; }
   .legacy figure, .legacy img { @apply max-w-full; }
-  .legacy :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; }
+  .legacy :not(pre) > code { @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.875em] text-navy; overflow-wrap: anywhere; word-break: break-word; }
+  .legacy a { overflow-wrap: anywhere; }
 }
 
 /* Mobile: fade the right edge of sideways-scrolling tables to hint at more columns */
