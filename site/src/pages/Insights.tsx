@@ -16,10 +16,33 @@ const allTags = ['All', ...Array.from(new Set(postCards.map((c) => c.tag)))]
 
 const PROXMOX_SLUG = 'blog-install-proxmox-ve-bare-metal-server'
 const PROXMOX_THUMB_ALT = 'Proxmox VE logo'
-const cardImage = (slug: string, image: string): { src: string; width?: number; height?: number; contain?: boolean; alt?: string } =>
-  slug === PROXMOX_SLUG
-    ? { src: '/images/sized/proxmox-240.webp', width: 240, height: 133, contain: true, alt: PROXMOX_THUMB_ALT }
-    : { src: image }
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/fortigate-smb-featured.webp': { width: 1200, height: 675 },
+  '/images/zabbix-featured.webp': { width: 1200, height: 675 },
+  '/images/pbs-featured.webp': { width: 1200, height: 675 },
+  '/images/wazuh-featured.webp': { width: 1200, height: 675 },
+  '/images/sized/proxmox-240.webp': { width: 240, height: 133 },
+  '/images/nextcloud-featured.webp': { width: 1200, height: 675 },
+  '/images/w365-anc-overview.webp': { width: 1200, height: 675 },
+  '/images/m365-guide-hero-1200.webp': { width: 1200, height: 675 },
+  '/images/m365-vs-gw-hero-1200.webp': { width: 1200, height: 675 },
+  '/images/custom-cloud-collab-800.webp': { width: 800, height: 597 },
+  '/images/custom-security-ops-1400.webp': { width: 1400, height: 781 },
+  '/images/tech-visual-2-960.webp': { width: 960, height: 524 },
+  '/images/custom-hero-security-1200.webp': { width: 1200, height: 670 },
+  '/images/custom-traffic-monitor-1200.webp': { width: 1200, height: 896 },
+  '/images/custom-hero-infra-1200.webp': { width: 1200, height: 670 },
+  '/images/wazuh.webp': { width: 1080, height: 690 },
+  '/images/nextcloud.jpg': { width: 1280, height: 720 },
+}
+
+const cardImage = (slug: string, image: string): { src: string; width?: number; height?: number; contain?: boolean; alt?: string } => {
+  if (slug === PROXMOX_SLUG) {
+    return { src: '/images/sized/proxmox-240.webp', width: 240, height: 133, contain: true, alt: PROXMOX_THUMB_ALT }
+  }
+  const dims = IMAGE_DIMENSIONS[image]
+  return dims ? { src: image, width: dims.width, height: dims.height } : { src: image }
+}
 
 export default function Insights() {
   const [active, setActive] = useState('All')
