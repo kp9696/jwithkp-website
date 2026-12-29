@@ -7,6 +7,14 @@ import { PartTimeItHead, ProfessionalServices, StartupLaunchKit, VmwareToProxmox
 import { CTA_LABELS } from '@/content/conventions'
 import { homeServices } from '@/content/home'
 
+const servicePageDescriptions: Record<string, string> = {
+  'IT infrastructure': 'Server builds, Active Directory, DNS/DHCP clean-up, and virtualization migrations scoped in writing, deployed in planned windows, and handed over with runbooks, diagrams, and admin access.',
+  'Microsoft 365 & cloud': 'Tenant configuration, MFA and Conditional Access baselines, Intune policies, and email migrations delivered to an agreed scope, with admin access and onboarding guides at handover.',
+  'Network & firewall': 'IP/subnet planning, VLAN segmentation, firewall rules, site-to-site VPNs, and dual-ISP failover configured and tested at cutover, with network diagrams and rule documentation handed over.',
+  Cybersecurity: 'Endpoint baselines, CIS-aligned server hardening, MFA/access clean-up, and Wazuh SIEM alert tuning implemented against written scope, with dashboards, policies, and triage runbooks.',
+  'Software development': 'Custom web apps, portals, API integrations, and ERP/CRM/HRMS builds scoped by milestone, tested with your team before cutover, and delivered with source code and documentation.',
+}
+
 const extras = [
   { Art: StartupLaunchKit, title: 'Startup Launch Pack', text: 'Day-1 IT setup for new teams: email, devices, sign-in, backups and the basics done right. Scope and price agreed in writing.', to: '/it-consultancy-packages#startup-it-launch-pack' },
   { Art: PartTimeItHead, title: 'Optional support retainer', text: 'Ongoing business-hours IT help after a project, with support terms agreed in writing.', to: '/it-consultancy-packages#managed-it-retainer' },
@@ -58,7 +66,7 @@ export default function Services() {
             {homeServices.map((s) => (
               <li key={s.title} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-10">
                 <h3 className="font-semibold text-navy sm:w-56 sm:shrink-0">{s.title}</h3>
-                <p className="flex-1 text-sm leading-relaxed text-slate-600">{s.text}</p>
+                <p className="flex-1 text-sm leading-relaxed text-slate-600">{servicePageDescriptions[s.title] ?? s.text}</p>
                 <Link to={s.to} className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-brand hover:underline">View {s.title}</Link>
               </li>
             ))}

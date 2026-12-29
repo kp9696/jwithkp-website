@@ -138,7 +138,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Which Microsoft 365 plan should we choose?",
-        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps, enough for teams that work in the browser. Business Standard (₹860/user/month) adds desktop Word, Excel and Outlook. Business Premium (₹1,830/user/month) adds Defender for Business endpoint security and Entra ID P1 for Conditional Access. We recommend by role, not one plan for everyone. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plans."
+        "a": "We match plans by user role rather than putting everyone on one tier — Business Basic for web and mobile users, Business Standard for desktop Office apps, and Business Premium for Defender endpoint security and Entra ID Conditional Access. See our Microsoft 365 for Indian businesses guide below for current INR pricing and plan comparisons."
       },
       {
         "q": "Can you migrate our email from Gmail to Microsoft 365?",
@@ -826,41 +826,41 @@ export const servicePages: ServicePageData[] = [
     ],
     "lede": "We set up and support open-source tools for virtualization, firewalls, monitoring, security and collaboration. You avoid per-seat licensing where it makes sense.",
     "h2": [
-      "The open-source stack",
-      "we implement"
+      "How open-source",
+      "solutions work"
     ],
-    "sub": "Licensing costs are lower or nil, but you still need setup, updates and support. We provide that.",
-    "howWeWork": "We agree the scope in writing before work starts: what we will set up, what you provide and what handover includes. We document the configuration and hand over admin access and runbooks (step-by-step guides). We provide business-hours support, with a first response within 24 business hours. The software has no per-seat license fee; vendor support or managed maintenance is optional.",
+    "sub": "You avoid per-seat license fees while planning realistically for hosting, setup, updates, and ongoing maintenance.",
+    "howWeWork": "Before deployment, we agree in writing which open-source platforms we will set up, where they will be hosted, and how updates and backups will be handled. At handover you receive full admin access, architecture notes, and step-by-step runbooks.",
     "cards": [
       {
-        "icon": "Layers",
-        "title": "Proxmox VE",
-        "text": "Virtualization and backup on your own hardware, a common alternative to VMware."
+        "icon": "Wallet",
+        "title": "No per-seat licensing",
+        "text": "Community editions of tools such as Proxmox VE, Zabbix, Wazuh, and Nextcloud carry no per-user license fees, while optional paid enterprise subscriptions and vendor support plans remain separate if you need them."
       },
       {
-        "icon": "Flame",
-        "title": "pfSense / OPNsense",
-        "text": "Flexible firewall and VPN on standard hardware."
+        "icon": "KeyRound",
+        "title": "Direct ownership & portability",
+        "text": "You own your servers, configurations, and data formats, so you can move workloads or switch support providers without proprietary lock-in."
       },
       {
-        "icon": "LineChart",
-        "title": "Zabbix",
-        "text": "Monitoring for servers, network devices and services."
+        "icon": "Server",
+        "title": "Flexible hosting options",
+        "text": "Run workloads on your own office servers, colocation hardware, or rented cloud VMs, sized to actual CPU, RAM, and storage requirements."
       },
       {
-        "icon": "ShieldCheck",
-        "title": "Wazuh",
-        "text": "Security monitoring, log analysis and alerting."
+        "icon": "Wrench",
+        "title": "Setup & ongoing maintenance",
+        "text": "Open-source software still requires hardening, patching, backup verification, and version upgrades, which we scope cleanly before work starts."
       },
       {
-        "icon": "Cloud",
-        "title": "Nextcloud",
-        "text": "File sync, sharing and collaboration on servers you control."
+        "icon": "Headset",
+        "title": "Business-hours support",
+        "text": "Optional managed support covers monitoring, alert review, and troubleshooting Monday to Saturday, 10 AM to 7 PM IST, with a first response within 24 business hours."
       },
       {
-        "icon": "Ticket",
-        "title": "GLPI",
-        "text": "IT asset management and a service desk."
+        "icon": "GitMerge",
+        "title": "When open source fits",
+        "text": "Best suited to teams that want lower recurring licensing, control over where data lives, and a documented stack their staff or partner can maintain."
       }
     ],
     "open": null,
@@ -920,41 +920,41 @@ export const servicePages: ServicePageData[] = [
     ],
     "lede": "JwithKP is an independent IT consultancy. We deploy, configure, migrate and support Microsoft 365, Azure, VMware, Fortinet, Sophos and Cisco, based on the scope you agree.",
     "h2": [
-      "What we do",
-      "for commercial platforms"
+      "Evaluating and supporting",
+      "commercial platforms"
     ],
-    "sub": "You buy licenses from the vendor or an authorized reseller; we do not resell them. We are an independent consultancy, not an authorized partner or reseller of these vendors.",
-    "howWeWork": "We agree the scope in writing before work starts: what we will configure or migrate, what stays as it is, and what handover includes. We document the setup and hand over admin access. We provide business-hours support, with a first response within 24 business hours.",
+    "sub": "You buy licenses directly from the vendor or an authorized reseller; we are an independent consultancy, not an authorized partner or reseller of these vendors.",
+    "howWeWork": "We review your existing subscriptions, hardware, and integration needs before recommending tiers or changes. Work proceeds under a written scope with clear deliverables, and you retain full tenant and device admin access at handover, with optional business-hours support afterward.",
     "cards": [
       {
-        "icon": "Mail",
-        "title": "Microsoft 365",
-        "text": "Email, collaboration, identity and device management."
+        "icon": "Wallet",
+        "title": "Transparent licensing costs",
+        "text": "Licensing models vary by vendor and product — commonly per user, device, socket, or usage; we size plans to each role and workload so you do not overpay for unused tiers."
       },
       {
-        "icon": "Cloud",
-        "title": "Microsoft Azure",
-        "text": "Cloud infrastructure and services for fast-changing workloads."
+        "icon": "Building2",
+        "title": "Direct vendor ownership",
+        "text": "You purchase licenses directly from Microsoft, Fortinet, Sophos, Cisco, or an authorized reseller in your own company name — we never resell or mark up licenses."
+      },
+      {
+        "icon": "LifeBuoy",
+        "title": "Vendor-backed support & SLAs",
+        "text": "Appropriate when your operations require manufacturer hardware replacement, vendor TAC escalation, or published product roadmaps."
       },
       {
         "icon": "Layers",
-        "title": "VMware",
-        "text": "Virtualization where an existing environment or vendor requirement calls for it."
+        "title": "Native ecosystem integrations",
+        "text": "Ideal when teams depend on desktop Office apps, Entra ID, Intune device policies, or native integrations across cloud and branch hardware."
       },
       {
-        "icon": "Flame",
-        "title": "Fortinet",
-        "text": "Firewall, VPN and VLAN segmentation, with firmware updates and a policy review."
+        "icon": "Plug",
+        "title": "Independent implementation",
+        "text": "We configure, migrate, harden, and troubleshoot commercial platforms to an agreed written scope, without vendor sales pressure."
       },
       {
         "icon": "ShieldCheck",
-        "title": "Sophos",
-        "text": "Firewall and endpoint protection setup and policy tuning."
-      },
-      {
-        "icon": "Network",
-        "title": "Cisco & Aruba",
-        "text": "Enterprise switching and wireless networks: deployment, configuration and troubleshooting."
+        "title": "When commercial fits best",
+        "text": "Best suited to organizations standardizing on Microsoft 365, Azure, or enterprise firewalls where vendor support contracts and vendor-managed workflows outweigh license cost."
       }
     ],
     "open": null,
@@ -966,7 +966,7 @@ export const servicePages: ServicePageData[] = [
       },
       {
         "q": "Which Microsoft 365 plan is right for an Indian business?",
-        "a": "Business Basic (₹170/user/month) covers email, Teams and web apps. Business Standard (₹860/user/month) adds desktop Office apps. Business Premium (₹1,830/user/month) includes Defender for Business endpoint security and Entra ID P1 for Conditional Access (sign-in rules). We help you match the plan to each role rather than putting everyone on the same tier. Prices are Microsoft India list rates for annual commitments, paid yearly, checked on 18 December 2026. GST extra. Microsoft may change pricing and plan availability."
+        "a": "It depends on each role’s need for desktop Office apps, device management, identity and endpoint security. We size Business Basic, Standard and Premium across your team so you do not overpay for unused features. We configure MFA and tenant security baselines, with Conditional Access where the selected license supports it. See our Microsoft 365 for Indian businesses guide below for current INR pricing."
       },
       {
         "q": "Can you help us reduce licensing costs?",

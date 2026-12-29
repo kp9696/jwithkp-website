@@ -11,11 +11,11 @@ import type { ComponentType } from 'react'
 import { ServerRack, Firewall, NetworkNodes, BugFix, DeployRocket } from '@/components/illustrations/SpotLibraryIT'
 import { MonitoringDashboard, VpnTunnel, HelpdeskTicket, SslLock, CiCdPipeline, DevDesk } from '@/components/illustrations/SpotLibraryIT2'
 import { OpenSourceSolutionsArt, CommercialSolutionsArt } from '@/components/illustrations/SpotLibrarySolutions'
-import { NetworkTopology, NetworkSwitch, AccessPoint } from '@/components/illustrations/SpotLibraryNet'
+import { NetworkTopology, NetworkSwitch } from '@/components/illustrations/SpotLibraryNet'
 import { WebsiteBuild, EcommerceStore, FileIntegrity, AssessmentReview } from '@/components/illustrations/SpotLibraryJwithkp'
-import { DualIsp, VmwareToProxmox, SelfHostedFiles, EmailMigration, IncidentReport6h } from '@/components/illustrations/SpotLibraryJwithkp2'
+import { DualIsp, IncidentReport6h } from '@/components/illustrations/SpotLibraryJwithkp2'
 import { VirtualMachines, Backup321, ActiveDirectory, CloudRightSizing, EndpointProtection, PatchManagement, MigrationCutover, RunbookDocs, SmartAlerts } from '@/components/illustrations/SpotLibraryITSvc2'
-import { AuditLogs, AccessControl, CloudStorage, K8sCluster, ApiGateway, DnsDomain } from '@/components/illustrations/SpotLibraryIT3'
+import { AuditLogs, AccessControl, K8sCluster, ApiGateway, DnsDomain } from '@/components/illustrations/SpotLibraryIT3'
 import { QuotationPricing, ContractRenewal, DealPipeline, OnboardingChecklist } from '@/components/illustrations/SpotLibraryOps'
 
 const ILLUSTRATIONS: Record<string, ComponentType<{ className?: string }>> = {
@@ -81,20 +81,20 @@ const CARD_SPOTS: Record<string, Record<string, ComponentType<{ className?: stri
     'Onboarding & Offboarding': OnboardingChecklist,
   },
   'open-source': {
-    'Proxmox VE': VirtualMachines,
-    'pfSense / OPNsense': Firewall,
-    Zabbix: MonitoringDashboard,
-    Wazuh: AuditLogs,
-    Nextcloud: SelfHostedFiles,
-    GLPI: HelpdeskTicket,
+    'No per-seat licensing': QuotationPricing,
+    'Direct ownership & portability': RunbookDocs,
+    'Flexible hosting options': VirtualMachines,
+    'Setup & ongoing maintenance': PatchManagement,
+    'Business-hours support': HelpdeskTicket,
+    'When open source fits': OpenSourceSolutionsArt,
   },
   commercial: {
-    'Microsoft 365': EmailMigration,
-    'Microsoft Azure': CloudStorage,
-    VMware: VmwareToProxmox,
-    Fortinet: Firewall,
-    Sophos: EndpointProtection,
-    'Cisco & Aruba': AccessPoint,
+    'Transparent licensing costs': QuotationPricing,
+    'Direct vendor ownership': ContractRenewal,
+    'Vendor-backed support & SLAs': HelpdeskTicket,
+    'Native ecosystem integrations': ApiGateway,
+    'Independent implementation': MigrationCutover,
+    'When commercial fits best': CommercialSolutionsArt,
   },
 }
 

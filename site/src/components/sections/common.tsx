@@ -45,7 +45,7 @@ export function PageHero({ eyebrow, title, accent, lead, crumbs, children, visua
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <span className="eyebrow eyebrow-dark">{eyebrow}</span>}
         <h1 className="h1-fluid max-w-3xl text-white">
-          {title} {accent && <span className="text-cyan2">{accent}</span>}
+          {title + (accent ? ' ' : '')}{accent && <span className="text-cyan2">{accent}</span>}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}

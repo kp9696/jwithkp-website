@@ -3,25 +3,26 @@ import { ArrowRight } from 'lucide-react'
 import { Layout } from '@/components/layout/Layout'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
-import { IconBadge } from '@/components/Icon'
 import { CtaBanner, PageHero, SectionHead } from '@/components/sections/common'
 import { CloudSync, CodeEditor, Firewall } from '@/components/illustrations/SpotLibraryIT'
-import { BackupRestore } from '@/components/illustrations/SpotLibraryIT2'
+import { BackupRestore, Containers } from '@/components/illustrations/SpotLibraryIT2'
+import { AssessmentReview, OnePartner } from '@/components/illustrations/SpotLibraryJwithkp'
+import { RunbookDocs } from '@/components/illustrations/SpotLibraryITSvc2'
 import { site } from '@/content/site'
 
 const values = [
   {
-    icon: 'Search',
+    Art: AssessmentReview,
     title: 'Clarity before code or configuration',
     text: 'We start by learning how your team works, where bottlenecks sit and which risks matter most. Every recommendation ties back to a real business need.',
   },
   {
-    icon: 'Layers',
+    Art: Containers,
     title: 'Pragmatic architecture',
     text: 'We favor simple, reliable and affordable setups over bloated stacks and lock-in. That covers infrastructure, cloud, networking, security, virtualization, backup and disaster recovery, and custom development.',
   },
   {
-    icon: 'ClipboardList',
+    Art: RunbookDocs,
     title: 'Accountable execution',
     text: 'From the first IT assessment and migration plan through monitoring and business-hours support, you get direct, structured follow-through.',
   },
@@ -36,12 +37,12 @@ const promises = [
 ]
 
 const audiences = [
-  { svg: '/images/icons/it-services/getting-started-icon-rich.svg', title: 'Getting started', text: 'Build the right IT foundation from day one without over-engineering.' },
-  { svg: '/images/icons/it-services/scale-icon-rich.svg', title: 'Scale', text: 'Scale technology reliably as headcount and complexity grow.' },
-  { svg: '/images/icons/it-services/modernize-icon-rich.svg', title: 'Modernize', text: 'Modernize, secure and document existing environments.' },
-  { svg: '/images/icons/it-services/founders-icon-rich.svg', title: 'Founders', text: 'Experienced technical advice without building a full internal team.' },
-  { svg: '/images/icons/it-services/operations-icon-rich.svg', title: 'Operations', text: 'Extra hands for projects, overflow work and specialist areas.' },
-  { svg: '/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg', title: 'Cloud & apps', text: 'Reliable cloud hosting, CI/CD, security hardening and infrastructure support.' },
+  { svg: '/images/icons/it-services/getting-started-icon-rich.svg', title: 'Early-stage startups', text: 'Build secure, cost-conscious IT foundations without unnecessary complexity.' },
+  { svg: '/images/icons/it-services/scale-icon-rich.svg', title: 'Growing businesses', text: 'Scale infrastructure, cloud and business systems as your organization expands.' },
+  { svg: '/images/icons/it-services/modernize-icon-rich.svg', title: 'Established businesses', text: 'Modernize existing systems, strengthen security and improve IT operations.' },
+  { svg: '/images/icons/it-services/founders-icon-rich.svg', title: 'Founders without an IT team', text: 'Get experienced technical guidance without building a full internal IT department.' },
+  { svg: '/images/icons/it-services/operations-icon-rich.svg', title: 'Operations teams', text: 'Improve the reliability, visibility and management of business technology.' },
+  { svg: '/images/icons/platform-and-it/cloud-infrastructure-icon-rich.svg', title: 'Internal IT teams', text: 'Get specialist support for infrastructure, security, migration and modernization projects.' },
 ]
 
 const techLayers = [
@@ -82,8 +83,9 @@ export default function About() {
         eyebrow="About JwithKP Technology"
         title="Built for reliability,"
         accent="not guesswork"
-        lead="Based in India, we deliver remote consulting and implementation internationally, with on-site engagements available by arrangement. The founder leads each customer assessment and the technical delivery. Request an IT assessment or book a free call."
+        lead="We help businesses build reliable IT environments through practical engineering, clear documentation and founder-led technical delivery. We work remotely across India and internationally, with on-site engagements by arrangement."
         crumbs={[{ label: 'About' }]}
+        visual={<OnePartner className="w-full max-w-[240px]" />}
       >
         <Button asChild size="lg" variant="accent">
           <Link to="/it-assessment">Request an IT assessment <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -126,7 +128,9 @@ export default function About() {
             {values.map((v) => (
               <Card key={v.title}>
                 <CardContent className="flex h-full flex-col">
-                  <IconBadge name={v.icon} size="lg" className="mb-4" />
+                  <div className="mb-4 h-16 w-16" aria-hidden="true">
+                    <v.Art className="h-full w-full" />
+                  </div>
                   <CardTitle>{v.title}</CardTitle>
                   <p className="mt-3 flex-1 text-slate-600">{v.text}</p>
                 </CardContent>
@@ -159,12 +163,12 @@ export default function About() {
           </SectionHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {audiences.map((a) => (
-              <Card key={a.title}>
-                <CardContent className="flex items-start gap-4">
-                  <img src={a.svg} alt="" aria-hidden="true" width={52} height={52} loading="lazy" decoding="async" className="h-13 w-13 shrink-0 object-contain" />
+              <Card key={a.title} className="h-full">
+                <CardContent className="flex h-full items-start gap-4">
+                  <img src={a.svg} alt="" aria-hidden="true" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 object-contain" />
                   <div>
                     <CardTitle className="text-base">{a.title}</CardTitle>
-                    <p className="mt-1 text-sm text-slate-600">{a.text}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{a.text}</p>
                   </div>
                 </CardContent>
               </Card>
