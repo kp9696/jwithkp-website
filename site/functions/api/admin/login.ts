@@ -9,6 +9,11 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   const password = typeof body?.password === 'string' ? body.password.slice(0, 200) : ''
   if (!email || !password) return fail(400, 'Enter your email and password.')
 
+  if (!env.IP_SALT) {
+    console.error('Admin login unavailable: IP_SALT is not configured')
+    return fail(503, 'Sign-in is temporarily unavailable.')
+  }
+
   // 5 attempts per 15 minutes per connection and email.
   const ipHash = await hashIp(request, env)
   if (!(await withinLimit(env.DB, `login:${ipHash}:${email}`, 5, 900))) return fail(429, 'Too many attempts. Try again in a few minutes.')

@@ -92,5 +92,9 @@ export async function withinLimit(db: D1Database, key: string, limit: number, wi
     )
     .bind(key, now + windowSec, now)
     .first<{ count: number }>()
+  // Tidy expired rate-limit rows occasionally so the table stays bounded.
+  if (Math.random() < 0.05) {
+    await db.prepare('DELETE FROM jwithkp_website_rate_limits WHERE reset_at < ?1').bind(now).run()
+  }
   return (row?.count ?? 1) <= limit
 }
