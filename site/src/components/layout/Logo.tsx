@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 /** The JK mark. `onDark` picks the white-and-orange version for the navy header and footer. */
 export function LogoMark({ onDark = true, className = 'h-10 w-auto' }: { onDark?: boolean; className?: string }) {
-  return <img src={onDark ? '/images/jk-mark-on-dark.webp' : '/images/jk-mark.webp'} width={400} height={326} alt="" className={className} decoding="async" />
+  return <img src={onDark ? '/images/sized/jk-mark-on-dark-98.webp' : '/images/sized/jk-mark-98.webp'} width={98} height={80} alt="" className={className} decoding="async" />
 }
 
 export function Logo({ light = true }: { light?: boolean }) {
